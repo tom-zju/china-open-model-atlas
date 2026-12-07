@@ -88,10 +88,26 @@
 npm ci
 npm run build
 npm test
+```
+
+日常访问请使用顶部的 **[在线体验](https://earnest-pavlova-9c3930.netlify.app/)**。下面是开发者在自己的电脑上启动源码的方式，不是公开网站入口。
+
+为避免与原版服务占用的 4173 端口混淆，新版本地预览示例使用 4180。请在本仓库目录中运行：
+
+Windows PowerShell：
+
+```powershell
+$env:MODEL_ATLAS_PORT = '4180'
 npm start
 ```
 
-打开 http://127.0.0.1:4173/ 。本地预览只提供 `dist` 中的公开网站文件，不暴露研究资料。
+macOS / Linux：
+
+```sh
+MODEL_ATLAS_PORT=4180 npm start
+```
+
+启动成功后打开 `http://127.0.0.1:4180/`。`127.0.0.1` 只指向当前电脑，地址本身不决定版本；请以当前启动服务输出的地址为准。未设置端口时 `npm start` 默认使用 4173，若已有旧服务占用，应更换端口。本地预览只提供 `dist` 中的公开网站文件，不暴露研究资料。
 
 浏览器检查：
 

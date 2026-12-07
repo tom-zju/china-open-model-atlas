@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const out=path.join(root,'dist');
-const assets=['index.html','styles.css','favicon.svg','data.js','architecture-principles.js','architecture-terms.js','architecture.js','lineage.js','evolution-data.js','evolution.js','evolution.css','deployment-data.js','deployment-engine.js','deployment-theory-data.js','deployment-theory-engine.js','deployment-v5.js','deployment-worker.js','deployment.js','deployment.css','mechanism-data.js','mechanism-engine.js','mechanisms.js','mechanisms.css','app.js'];
+const assets=['index.html','styles.css','favicon.svg','data.js','parameter-display.js','architecture-principles.js','architecture-terms.js','architecture.js','lineage.js','evolution-data.js','evolution.js','evolution.css','deployment-data.js','deployment-engine.js','deployment-theory-data.js','deployment-theory-engine.js','deployment-v5.js','deployment-worker.js','deployment.js','deployment.css','mechanism-data.js','mechanism-engine.js','mechanisms.js','mechanisms.css','app.js'];
 const generated=['_headers','robots.txt','404.html','release-manifest.json'];
 const siteArg=process.argv.find(arg=>arg.startsWith('--site-url='));
 let siteUrl=null;

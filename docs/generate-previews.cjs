@@ -1,4 +1,4 @@
-// Render the actual built website, keeping the model data and UI unchanged.
+// Render the actual built website for the README.
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
@@ -54,7 +54,8 @@ async function main() {
       capturesMetadata.push({file:capture.name, route:capture.hash, width:1680, source:'actual built website'});
     }
     assert.deepEqual(errors, []);
-    fs.writeFileSync(path.join(output, 'manifest.json'), JSON.stringify({edition:'V6.2', snapshot:'2026-12-06', generatedAt:new Date().toISOString(), captures:capturesMetadata}, null, 2) + '\n');
+    const parameterReview=await page.evaluate(()=>window.ATLAS.parameterReview.updated);
+    fs.writeFileSync(path.join(output, 'manifest.json'), JSON.stringify({edition:'V6.2', snapshot:'2026-12-06', parameterReview, generatedAt:new Date().toISOString(), captures:capturesMetadata}, null, 2) + '\n');
     console.log('Saved seven complete website panoramas to docs/images.');
   } finally {
     if (browser) await browser.close();

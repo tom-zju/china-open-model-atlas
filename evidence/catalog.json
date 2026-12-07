@@ -1,7 +1,8 @@
 {
   "snapshots": {
     "history": "2026-12-06",
-    "deployment": "2026-12-07"
+    "deployment": "2026-12-07",
+    "parameters": "2026-12-07"
   },
   "files": [
     {
@@ -206,8 +207,18 @@
     },
     {
       "path": "evidence/README.md",
-      "bytes": 894,
-      "sha256": "7f1ba138c2fa404b8088402465960240840d0914247a6c2af54aaee9c6499557"
+      "bytes": 1116,
+      "sha256": "05e860683c6afdef17f49784cc1a7aba3d47a405b37292d5e6f67cae674bc3b6"
+    },
+    {
+      "path": "evidence/configs/deepseek-ai__DeepSeek-R1__config.json",
+      "bytes": 1660,
+      "sha256": "79ddea672a62e95d3f0be27be434375538e1988975971cffcf87c96c1de84a65"
+    },
+    {
+      "path": "evidence/parameter-review-2026-12-07.json",
+      "bytes": 85809,
+      "sha256": "5f07cc66acf039b4a360260ed92bd426ce5ff3b118bff2c18cab3dd7f36690f8"
     }
   ],
   "references": {

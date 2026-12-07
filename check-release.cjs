@@ -49,6 +49,33 @@ async function main(){
       await page.goto(`${url}/#${route}?model=ds-v3`);await page.waitForSelector('#main h1');
       assert((await page.locator('#main').innerText()).length>100,'Empty deployed route '+route);
     }
+    for(const model of sandbox.window.ATLAS.models){
+      await page.goto(`${url}/#parameters?model=${model.id}`);
+      await page.waitForSelector('.parameter-scope');
+      const format=n=>n.toLocaleString('en-US',{maximumFractionDigits:1});
+      assert((await page.locator('.metric-grid .metric').nth(0).innerText()).includes(format(model.total)),model.id+' total not displayed');
+      assert((await page.locator('.metric-grid .metric').nth(1).innerText()).includes(format(model.active)),model.id+' active not displayed');
+      assert(await page.locator(`.parameter-scope[data-parameter-basis="${model.parameterBasis}"]`).count()>0,model.id+' source basis missing');
+      await page.locator('.parameter-scope summary').first().click();
+      assert((await page.locator('.parameter-scope').first().innerText()).includes(model.parameterNote),model.id+' scope missing');
+      if(!model.moe){
+        assert((await page.locator('.parameter-scope').first().innerText()).includes('100%'),model.id+' Dense convention missing');
+        assert(!(await page.locator('.part-description strong').innerText()).includes('MoE'),model.id+' nonexistent expert selected');
+      }
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),model.id+' parameter page overflows');
+    }
+    await page.goto(`${url}/#lineage?model=glm4`);
+    for(const [id,number] of [['chatglm2','6.2'],['glm4','9.4']]){
+      const card=page.locator(`[data-lineage-node="${id}"]`);
+      assert((await card.locator('.lineage-scale').innerText()).includes(number+'B'),id+' lineage precision missing');
+      assert((await card.locator('.parameter-scope summary').innerText()).includes('Dense 总量 = 激活量'),id+' lineage convention missing');
+    }
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(`${url}/#parameters?model=glm4`);await page.waitForSelector('.parameter-scope');
+    await page.locator('.parameter-scope summary').first().click();
+    assert((await page.locator('.metric-grid').innerText()).includes('8K'),'GLM-4 base context not corrected');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'GLM-4 mobile parameters overflow');
+    await page.setViewportSize({width:1440,height:1000});
     await page.goto(`${url}/#mechanisms?model=ds-v3`);
     assert(await page.locator('[data-mech-row]').count()===15,'Published mechanism table incomplete');
     await page.locator('[data-mech-preset="linear"]').click();

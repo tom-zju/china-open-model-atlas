@@ -65,8 +65,8 @@ window.ATLAS = {
       "date": "2023-11",
       "dateType": "发布",
       "datePrecision": "月",
-      "total": 67,
-      "active": 67,
+      "total": 67.4,
+      "active": 67.4,
       "context": 4096,
       "kind": "起点",
       "attention": "GQA",
@@ -131,7 +131,15 @@ window.ATLAS = {
         "note": "按当前权重配置计算主干矩阵与归一化参数；共享权重只计一次，排除 MTP、量化尺度及条件记忆。激活估算按完整 Embedding / 输出头计入，与官方口径可能略有差异。"
       },
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "namedTotal": 67,
+      "namedActive": 67,
+      "parameterBasis": "official",
+      "parameterNote": "67B 为型号档位；官方 DeepSeekMoE 报告 Table 6 明确列出 Dense DeepSeek 67B 的总量与激活量均为 67.4B。配置核算约 67.4250B。",
+      "parameterScaleSource": "https://arxiv.org/pdf/2401.06066.pdf#page=23",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#ds-llm"
     },
     {
       "id": "ds-moe",
@@ -207,7 +215,13 @@ window.ATLAS = {
         "note": "按当前权重配置计算主干矩阵与归一化参数；共享权重只计一次，排除 MTP、量化尺度及条件记忆。激活估算按完整 Embedding / 输出头计入，与官方口径可能略有差异。"
       },
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#ds-moe",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://arxiv.org/pdf/2401.06066.pdf#page=15"
     },
     {
       "id": "ds-v2",
@@ -283,7 +297,13 @@ window.ATLAS = {
         "note": "按当前权重配置计算主干矩阵与归一化参数；共享权重只计一次，排除 MTP、量化尺度及条件记忆。激活估算按完整 Embedding / 输出头计入，与官方口径可能略有差异。"
       },
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#ds-v2",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/main/README.md"
     },
     {
       "id": "ds-v3",
@@ -362,7 +382,13 @@ window.ATLAS = {
       "auxName": "MTP",
       "contextNote": "官方发布支持 128K；当前 config 的位置上限为 163,840。拆分只统计 61 层主干。",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#ds-v3",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/README.md"
     },
     {
       "id": "ds-r1",
@@ -440,7 +466,13 @@ window.ATLAS = {
       "reuse": "ds-v3",
       "contextNote": "主体架构参考 V3；R1 是后训练里程碑。",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#ds-r1",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/deepseek-ai/DeepSeek-R1/blob/main/README.md"
     },
     {
       "id": "ds-v32",
@@ -524,7 +556,13 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "family-reference",
+      "parameterNote": "671B / 37B 是沿用 V3 系列的标称参考规模。本次读取的 V3.2 模型卡与报告未重新单列这组总量 / 激活量；DSA 新增索引参数已计入本页主干核算（约 671.9B / 38.4B）。参考值不能当作已独立验证的精确官方数字。",
+      "parameterScaleSource": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/blob/main/assets/paper.pdf",
+      "parameterBasisLabel": "系列标称 · 待专项复核",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#ds-v32"
     },
     {
       "id": "ds-v4",
@@ -608,7 +646,13 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#ds-v4",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/main/README.md"
     },
     {
       "id": "ds-v4-pro",
@@ -692,7 +736,13 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#ds-v4-pro",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/README.md"
     },
     {
       "id": "ds-v41",
@@ -781,7 +831,13 @@ window.ATLAS = {
       "contextNote": "552B 为 backbone；196B Engram 单列。图中默认生成阶段激活为 16B。",
       "weightIndexSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#ds-v41",
+      "parameterNote": "官方披露 552B 主干；预填充 8B、生成 16B 分阶段记录。196B Engram 记忆在主干之外单列，不能把完整配置的专家路径合计当作分阶段实际激活量。",
+      "parameterScaleSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/README.md"
     },
     {
       "id": "moonlight",
@@ -857,7 +913,13 @@ window.ATLAS = {
         "note": "按当前权重配置计算主干矩阵与归一化参数；共享权重只计一次，排除 MTP、量化尺度及条件记忆。激活估算按完整 Embedding / 输出头计入，与官方口径可能略有差异。"
       },
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#moonlight",
+      "parameterNote": "概要采用官方下载表的 16B / 3B；同一模型卡的评测表使用不含词嵌入的 15.29B / 2.24B，两张表口径不同。",
+      "parameterScaleSource": "https://huggingface.co/moonshotai/Moonlight-16B-A3B/blob/main/README.md"
     },
     {
       "id": "kimi-k2",
@@ -941,7 +1003,13 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#kimi-k2",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/main/README.md"
     },
     {
       "id": "kimi-linear",
@@ -1025,7 +1093,13 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#kimi-linear",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/blob/main/README.md"
     },
     {
       "id": "kimi-k25",
@@ -1111,7 +1185,13 @@ window.ATLAS = {
       "relation": "继续预训练",
       "weightIndexSource": "https://huggingface.co/moonshotai/Kimi-K2.5/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#kimi-k25",
+      "parameterNote": "模型卡披露 1T / 32B；语言主干与 400M 视觉编码器分别统计，视觉参数不填入语言主干组成条。",
+      "parameterScaleSource": "https://huggingface.co/moonshotai/Kimi-K2.5/blob/main/README.md"
     },
     {
       "id": "kimi-k3",
@@ -1196,7 +1276,13 @@ window.ATLAS = {
       "vision": 0.401,
       "weightIndexSource": "https://huggingface.co/moonshotai/Kimi-K3/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#kimi-k3",
+      "parameterNote": "模型卡披露 2.8T / 104B；Stable LatentMoE 按潜在专家维度核算，401M 视觉编码器在主干之外。报告披露规模与完整矩阵核算分别保留。",
+      "parameterScaleSource": "https://huggingface.co/moonshotai/Kimi-K3/blob/main/README.md"
     },
     {
       "id": "glm130",
@@ -1274,7 +1360,13 @@ window.ATLAS = {
       },
       "config": null,
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#glm130",
+      "parameterNote": "官方披露 130B Dense 规模；归一化官方配置估算约 128.7B，本次没有独立完整权重计数，不将估算值冒充更精确的官方总量。",
+      "parameterScaleSource": "https://github.com/zai-org/GLM-130B"
     },
     {
       "id": "chatglm2",
@@ -1284,8 +1376,8 @@ window.ATLAS = {
       "date": "2023-06",
       "dateType": "发布",
       "datePrecision": "月",
-      "total": 6,
-      "active": 6,
+      "total": 6.243584,
+      "active": 6.243584,
       "context": 32768,
       "kind": "架构",
       "attention": "MQA",
@@ -1351,23 +1443,31 @@ window.ATLAS = {
         "note": "依据 ChatGLM 官方 num_layers、ffn_hidden_size、multi_query_group_num 与 padded_vocab_size 字段计算 MQA、SwiGLU、QKV 偏置及归一化；词嵌入和独立输出头分别计入，位置频率缓冲不计入参数。与官方命名规模分别展示。"
       },
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "namedTotal": 6,
+      "namedActive": 6,
+      "parameterBasis": "config",
+      "parameterNote": "型号 6B 为命名档位；官方配置与实现核算为 6.243584B，页面显示 6.2B。28 层、4096 隐藏维度、65024 词表，词嵌入与输出头不共享。未获取独立 safetensors 总数，因此这里明确标为配置核算。",
+      "parameterScaleSource": "https://huggingface.co/zai-org/chatglm2-6b/blob/main/config.json",
+      "parameterBasisLabel": "配置 / 权重核算",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#chatglm2"
     },
     {
       "id": "glm4",
       "family": "glm",
-      "name": "GLM-4 9B",
+      "name": "GLM-4-9B",
       "hf": "zai-org/glm-4-9b",
       "date": "2024-06",
       "dateType": "发布",
       "datePrecision": "月",
-      "total": 9,
-      "active": 9,
-      "context": 131072,
+      "total": 9.39995136,
+      "active": 9.39995136,
+      "context": 8192,
       "kind": "延续",
       "attention": "MQA",
       "headline": "Dense 主干的代表版本",
-      "change": "以 9B 开放权重代表 GLM-4 的 Dense 模型路线。",
+      "change": "以 GLM-4-9B 基座开放权重代表 Dense 路线；40 层与更大词表，完整可学习参数核算约 9.4B，官方基座上下文 8K。",
       "impact": "同架构能力迭代在时间线上单独标记。",
       "parent": "chatglm2",
       "license": "glm-4",
@@ -1435,7 +1535,16 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/zai-org/glm-4-9b/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "namedTotal": 9,
+      "namedActive": 9,
+      "parameterBasis": "config",
+      "parameterNote": "这里收录 GLM-4-9B 基座模型。配置与权重形状核算为 9.39995136B，显示 9.4B；官方权重元数据计入的额外 32 个旋转频率缓冲元素不属于可学习参数。40 层、4096 隐藏维度、151552 词表，独立输出头。",
+      "parameterScaleSource": "https://huggingface.co/zai-org/glm-4-9b/blob/main/model.safetensors.index.json",
+      "contextNote": "本条目是 GLM-4-9B 基座模型，官方支持 8K（8192 tokens）；128K 属于 GLM-4-9B-Chat，1M 属于 Chat-1M，不能混用。",
+      "parameterBasisLabel": "配置 / 权重核算",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#glm4"
     },
     {
       "id": "glm45",
@@ -1519,7 +1628,13 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/zai-org/GLM-4.5/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#glm45",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/zai-org/GLM-4.5/blob/main/README.md"
     },
     {
       "id": "glm5",
@@ -1603,7 +1718,13 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/zai-org/GLM-5/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#glm5",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/zai-org/GLM-5/blob/main/README.md"
     },
     {
       "id": "glm53flash",
@@ -1687,7 +1808,13 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#glm53flash",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/README.md"
     },
     {
       "id": "qwen7",
@@ -1697,8 +1824,8 @@ window.ATLAS = {
       "date": "2023-08-03",
       "dateType": "发布",
       "datePrecision": "日",
-      "total": 7,
-      "active": 7,
+      "total": 7.721324544,
+      "active": 7.721324544,
       "context": 8192,
       "kind": "起点",
       "attention": "MHA",
@@ -1771,7 +1898,15 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/Qwen/Qwen-7B/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "namedTotal": 7,
+      "namedActive": 7,
+      "parameterBasis": "config",
+      "parameterNote": "7B 为型号档位；当前公开权重的完整可学习参数为 7.721324544B，显示 7.7B。词嵌入与独立输出头均计入，权重元数据与张量形状核算一致。",
+      "parameterScaleSource": "https://huggingface.co/Qwen/Qwen-7B/blob/main/model.safetensors.index.json",
+      "parameterBasisLabel": "配置 / 权重核算",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#qwen7"
     },
     {
       "id": "qwen25",
@@ -1781,8 +1916,8 @@ window.ATLAS = {
       "date": "2024-09",
       "dateType": "发布",
       "datePrecision": "月",
-      "total": 72,
-      "active": 72,
+      "total": 72.7,
+      "active": 72.7,
       "context": 131072,
       "kind": "架构",
       "attention": "GQA",
@@ -1847,7 +1982,15 @@ window.ATLAS = {
         "note": "按当前权重配置计算主干矩阵与归一化参数；共享权重只计一次，排除 MTP、量化尺度及条件记忆。激活估算按完整 Embedding / 输出头计入，与官方口径可能略有差异。"
       },
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "namedTotal": 72,
+      "namedActive": 72,
+      "parameterBasis": "official",
+      "parameterNote": "型号 72B 为尺寸名称；本条目对应的 Qwen2.5-72B-Instruct 模型卡明确披露 72.7B 总参数（不含词嵌入口径为 70.0B）。概要采用 72.7B，模块核算约 72.7054B。",
+      "parameterScaleSource": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/README.md",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#qwen25"
     },
     {
       "id": "qwen3",
@@ -1925,7 +2068,13 @@ window.ATLAS = {
       "extended": 131072,
       "contextNote": "首版原生支持 32,768，YaRN 扩展 131,072；不混入 2507 更新版本口径。",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#qwen3",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/Qwen/Qwen3-235B-A22B/blob/main/README.md"
     },
     {
       "id": "qwen3-8b",
@@ -1935,8 +2084,8 @@ window.ATLAS = {
       "date": "2025-04-29",
       "dateType": "发布",
       "datePrecision": "日",
-      "total": 8,
-      "active": 8,
+      "total": 8.2,
+      "active": 8.2,
       "context": 32768,
       "kind": "同系列",
       "attention": "GQA + QK-Norm",
@@ -2002,7 +2151,15 @@ window.ATLAS = {
       },
       "extended": 131072,
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "namedTotal": 8,
+      "namedActive": 8,
+      "parameterBasis": "official",
+      "parameterNote": "型号 8B 为尺寸名称；模型卡明确披露总参数 8.2B，不含词嵌入为 6.95B。概要采用 8.2B，完整主干矩阵核算约 8.1907B。",
+      "parameterScaleSource": "https://huggingface.co/Qwen/Qwen3-8B/blob/main/README.md",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#qwen3-8b"
     },
     {
       "id": "qwen-next",
@@ -2029,7 +2186,7 @@ window.ATLAS = {
       "hidden": 2048,
       "experts": 512,
       "topK": 10,
-      "shared": null,
+      "shared": 1,
       "configContext": 262144,
       "moe": true,
       "multimodal": false,
@@ -2087,7 +2244,13 @@ window.ATLAS = {
       "extended": 1048576,
       "weightIndexSource": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#qwen-next",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/README.md"
     },
     {
       "id": "qwen35",
@@ -2114,7 +2277,7 @@ window.ATLAS = {
       "hidden": 4096,
       "experts": 512,
       "topK": 10,
-      "shared": null,
+      "shared": 1,
       "configContext": 262144,
       "moe": true,
       "multimodal": true,
@@ -2172,7 +2335,13 @@ window.ATLAS = {
       "extended": 1048576,
       "weightIndexSource": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#qwen35",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/main/README.md"
     },
     {
       "id": "qwen38next",
@@ -2199,7 +2368,7 @@ window.ATLAS = {
       "hidden": 2560,
       "experts": 512,
       "topK": 10,
-      "shared": null,
+      "shared": 1,
       "configContext": 262144,
       "moe": true,
       "multimodal": true,
@@ -2258,7 +2427,15 @@ window.ATLAS = {
       "memoryName": "N-gram",
       "weightIndexSource": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "aux": 4,
+      "auxName": "MTP",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#qwen38next",
+      "parameterNote": "官方披露主模型 125B / 激活 6B，另有 51B N-gram 与 4B MTP；主干、记忆和辅助预测分开统计。1 个共享专家由模型卡与配置的 shared_expert_intermediate_size 对照确认。",
+      "parameterScaleSource": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/README.md"
     },
     {
       "id": "qwen4",
@@ -2285,7 +2462,7 @@ window.ATLAS = {
       "hidden": 2048,
       "experts": 256,
       "topK": 8,
-      "shared": null,
+      "shared": 1,
       "configContext": 1048576,
       "moe": true,
       "multimodal": true,
@@ -2346,7 +2523,13 @@ window.ATLAS = {
       "auxName": "MTP",
       "weightIndexSource": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#qwen4",
+      "parameterNote": "官方披露主模型 35B / 激活 3B，另有 20B N-gram 与 2B MTP。1 个共享专家单列；记忆与 MTP 不纳入主干参数分母。",
+      "parameterScaleSource": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/README.md"
     },
     {
       "id": "minimax01",
@@ -2432,7 +2615,13 @@ window.ATLAS = {
       "contextNote": "官方训练上下文约 1M，报告推理扩展 4M；config 上限不是实际能力保证。",
       "weightIndexSource": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#minimax01",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/main/README.md"
     },
     {
       "id": "minimaxm1",
@@ -2516,7 +2705,13 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#minimaxm1",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/blob/main/README.md"
     },
     {
       "id": "minimaxm2",
@@ -2592,7 +2787,13 @@ window.ATLAS = {
         "note": "按当前权重配置计算主干矩阵与归一化参数；共享权重只计一次，排除 MTP、量化尺度及条件记忆。激活估算按完整 Embedding / 输出头计入，与官方口径可能略有差异。"
       },
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#minimaxm2",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/README.md"
     },
     {
       "id": "minimaxm3",
@@ -2676,7 +2877,13 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#minimaxm3",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/README.md"
     },
     {
       "id": "mimo7",
@@ -2686,8 +2893,8 @@ window.ATLAS = {
       "date": "2025-04",
       "dateType": "发布",
       "datePrecision": "月",
-      "total": 7,
-      "active": 7,
+      "total": 7.622619136,
+      "active": 7.622619136,
       "context": 32768,
       "kind": "起点",
       "attention": "GQA",
@@ -2761,7 +2968,17 @@ window.ATLAS = {
       "contextNote": "7B 是系列命名规模；当前权重 config 包含 36 层主干，另有 MTP。",
       "weightIndexSource": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "namedTotal": 7,
+      "namedActive": 7,
+      "parameterBasis": "config",
+      "parameterNote": "7B 为型号档位；当前 RL 权重的语言主干为 7.622619136B，显示 7.6B。另含 0.2107904B MTP；完整发布权重为 7.833409536B，主干与 MTP 分别列出。",
+      "parameterScaleSource": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL/blob/main/model.safetensors.index.json",
+      "aux": 0.2107904,
+      "auxName": "MTP",
+      "parameterBasisLabel": "配置 / 权重核算",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#mimo7"
     },
     {
       "id": "mimoflash",
@@ -2845,7 +3062,13 @@ window.ATLAS = {
       },
       "weightIndexSource": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/blob/main/model.safetensors.index.json",
       "parameterStatus": "main-estimated",
-      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。"
+      "parameterStatusNote": "语言主干已完成拆分核算；配置估算与官方公布规模分别展示。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#mimoflash",
+      "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
+      "parameterScaleSource": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/blob/main/README.md"
     },
     {
       "id": "minimaxm4",
@@ -2883,7 +3106,13 @@ window.ATLAS = {
       "contextNote": "资料快照核验于 2026-12-06：官方 README 标记 “We will release the weights soon.” 技术报告已公开，权重待发布；时间线采用官方技术仓库创建月份（2026-12），不作为权重发布日期。上下文按官方 1M token 记录。",
       "breakdownNote": "目前仅录入官方技术资料披露的总参数与激活参数；尚未获得公开权重配置。Attention、Dense FFN、路由与共享专家、Embedding 等未逐项核验，保留未拆分状态。",
       "parameterStatus": "weights-pending",
-      "parameterStatusNote": "权重待发布，公开权重配置尚不可用。"
+      "parameterStatusNote": "权重待发布，公开权重配置尚不可用。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-07",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#minimaxm4",
+      "parameterNote": "官方技术资料披露 2.74T / 66B；截至本次快照权重仍待发布，只能确认披露规模，不能完成独立配置或张量拆分核算。",
+      "parameterScaleSource": "https://github.com/MiniMax-AI/MiniMax-M4"
     }
   ],
   "prices": [
@@ -2922,5 +3151,10 @@ window.ATLAS = {
       }
     }
   ],
-  "priceSource": "https://api-docs.deepseek.com/quick_start/pricing"
+  "priceSource": "https://api-docs.deepseek.com/quick_start/pricing",
+  "parameterReview": {
+    "updated": "2026-12-07",
+    "source": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md",
+    "denseConvention": "Dense 没有 MoE 专家路由；按整模型参数口径，激活量与总量相同（100%）。词嵌入和输出头按完整矩阵计入，不是统计某 token 实际查到的词表行，也不等于 FLOPs 或显存。"
+  }
 };

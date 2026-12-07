@@ -1,0 +1,2372 @@
+{
+  "reviewedOn": "2026-12-07",
+  "scope": "All 35 historical representative entries. Source/config consistency review, not a re-count of every tensor in every checkpoint.",
+  "unit": "B = 10^9 logical parameters",
+  "denseConvention": "Dense 没有 MoE 专家路由；按整模型参数口径，激活量与总量相同（100%）。词嵌入和输出头按完整矩阵计入，不是统计某 token 实际查到的词表行，也不等于 FLOPs 或显存。",
+  "limitations": [
+    "No independent complete weight count for ChatGLM2 or GLM-130B.",
+    "Most MoE active counts remain official disclosed values; complete matrix accounting is a separate convention.",
+    "V3.2 671B/37B is explicitly retained as a series reference pending an independently located numeric disclosure.",
+    "MiniMax M4 is report-only; weights still pending.",
+    "Source URLs tracking main can change; retrieved content hashes are recorded."
+  ],
+  "sourceReports": [
+    {
+      "id": "ds-v32-paper",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/resolve/main/assets/paper.pdf",
+      "sha256": "f6fda5753db7b106baa5eeb1286877f17e6a111354762f8aa53c7e6556498df7",
+      "pages": 23,
+      "matches": []
+    },
+    {
+      "id": "ds-moe-paper",
+      "url": "https://arxiv.org/pdf/2401.06066.pdf",
+      "sha256": "a64b509e1410d09cf5b70570788d27790985fb9808ce436b9da8de73f2eed651",
+      "pages": 33,
+      "matches": [
+        {
+          "page": 2,
+          "quotes": [
+            "Open LLaMA 3B Pythia 2.8BOPT 2.7B GPT-neo 2.7B"
+          ]
+        },
+        {
+          "page": 15,
+          "quotes": [
+            "with excessively small expert sizes. At a larger scale over 16B, a finer granularity can still be employed. Under our configuration, DeepSeekMoE 16B has approximately 16.4B total parameters, with the number of activated parameters around 2.8B.",
+            "be employed. Under our configuration, DeepSeekMoE 16B has approximately 16.4B total parameters, with the number of activated parameters around 2.8B. T raining Settings. We employ the AdamW optimizer (Loshchilov and Hutter, 2019) with"
+          ]
+        },
+        {
+          "page": 17,
+          "quotes": [
+            "Metric # Shot DeepSeek 7B (Dense) DeepSeekMoE 16B # Total Params N/A 6.9B 16.4B # Activated Params N/A 6.9B 2.8B",
+            "# Total Params N/A 6.9B 16.4B # Activated Params N/A 6.9B 2.8B FLOPs per 4K Tokens N/A 183.5T 74.4T"
+          ]
+        },
+        {
+          "page": 18,
+          "quotes": [
+            "Metric # Shot LLaMA2 7B DeepSeekMoE 16B # Total Params N/A 6.7B 16.4B # Activated Params N/A 6.7B 2.8B",
+            "# Total Params N/A 6.7B 16.4B # Activated Params N/A 6.7B 2.8B FLOPs per 4K Tokens N/A 187.9T 74.4T"
+          ]
+        },
+        {
+          "page": 19,
+          "quotes": [
+            "and Komatsuzaki, 2021), RedPajama-INCITE 7B and 3B (Together-AI, 2023), Open LLaMA 7B and 3B (Geng and Liu, 2023), OPT 2.7B (Zhang et al., 2022), Pythia 2.8B (Biderman et al., 2023), GPT-neo 2.7B (Black et al., 2021), and BLOOM 3B (Scao et al., 2022). The evaluation results,"
+          ]
+        },
+        {
+          "page": 20,
+          "quotes": [
+            "Metric # Shot LLaMA2SFT 7B DeepSeekChat 7B DeepSeekMoEChat 16B # Total Params N/A 6.7B 6.9B 16.4B # Activated Params N/A 6.7B 6.9B 2.8B",
+            "# Total Params N/A 6.7B 6.9B 16.4B # Activated Params N/A 6.7B 6.9B 2.8B FLOPs per 4K Tokens N/A 187.9T 183.5T 74.4T"
+          ]
+        },
+        {
+          "page": 22,
+          "quotes": [
+            "son. DeepSeek 67B (Dense) is a dense model with 67.4B total parameters (refer to DeepSeek-AI (2024) for the model and training details). GShard 137B shares the same hidden dimension and number of layers as DeepSeekMoE 145B, but follows the GShard architecture. Note that",
+            "DeepSeekMoE 145B aligns the intermediate hidden dimension in each expert to a multiple of 64 for computation efficiency, so its model size is 6% larger than GShard 137B.DeepSeekMoE 142B (Half Activated) has a similar architecture to DeepSeekMoE 145B, but it contains only",
+            "tions: (1) Despite having comparable total parameters and computations, DeepSeekMoE 145B significantly outperforms GShard 137B, highlighting the advantages of the DeepSeekMoE ar- chitecture again. (2) On the whole, with only 28.5% of computations, DeepSeekMoE 145B",
+            "DeepSeekMoE 142B (Half Activated) still match the performance of DeepSeek 67B (Dense), with only 18.2% of computations. It also outperforms GShard 137B, which aligns with the conclusion from Section 4.5."
+          ]
+        },
+        {
+          "page": 23,
+          "quotes": [
+            "Metric # Shot DeepSeek67B (Dense) GShard137B DeepSeekMoE145B DeepSeekMoE 142B(Half Activated) # Total Params N/A 67.4B 136.5B 144.6B 142.3B",
+            "142B (Half Activated) that has only a half of activated expert parameters, outperform GShard 137B by a large margin. Moreover, with 28.5% of computations, DeepSeekMoE 145B achieves comparable performance with DeepSeek 67B."
+          ]
+        }
+      ]
+    }
+  ],
+  "independent": {
+    "chatglm2": {
+      "basis": "Official config and modeling_chatglm.py Linear/Embedding/RMSNorm definitions",
+      "totalParameters": 6243584000,
+      "embeddingOutput": 532676608,
+      "source": {
+        "id": "chatglm2-implementation",
+        "url": "https://huggingface.co/zai-org/chatglm2-6b/resolve/main/modeling_chatglm.py",
+        "sha256": "4f6a3f62906d84a026303873b114e9a507bbbd275a5986845df8547efd872d9f",
+        "quotes": [
+          "        projection_size = config.kv_channels * config.num_attention_heads",
+          "        self.projection_size = config.kv_channels * config.num_attention_heads",
+          "        self.qkv_hidden_size = 3 * self.projection_size",
+          "            self.qkv_hidden_size = (",
+          "        self.query_key_value = nn.Linear(config.hidden_size, self.qkv_hidden_size,",
+          "        mixed_x_layer = self.query_key_value(hidden_states)",
+          "        self.dense_h_to_4h = nn.Linear(",
+          "        self.dense_4h_to_h = nn.Linear(",
+          "        intermediate_parallel = self.dense_h_to_4h(hidden_states)",
+          "        output = self.dense_4h_to_h(intermediate_parallel)",
+          "            config.padded_vocab_size,",
+          "        self.output_layer = init_method(nn.Linear, config.hidden_size, config.padded_vocab_size, bias=False,"
+        ]
+      }
+    },
+    "glm4": {
+      "basis": "Official config + tensor shapes + model API",
+      "totalParameters": 9399951360,
+      "storedElements": 9399951392,
+      "excludedBuffer": {
+        "name": "transformer.rotary_pos_emb.inv_freq",
+        "shape": [
+          32
+        ],
+        "elements": 32,
+        "learnable": false
+      },
+      "weightIndex": {
+        "url": "https://huggingface.co/zai-org/glm-4-9b/blob/main/model.safetensors.index.json",
+        "totalSizeBytes": 18799902784,
+        "dtype": "BF16"
+      },
+      "api": {
+        "id": "glm4-api",
+        "url": "https://huggingface.co/api/models/zai-org/glm-4-9b",
+        "sha256": "c4bab6d7273b0bfdcf4f03f0afdde65b5c6c17954212d96317830efed72ebeef",
+        "revision": "8cd2b585357ba9e702647ac4e6fa4fafe5cc7bee",
+        "safetensors": {
+          "parameters": {
+            "BF16": 9399951392
+          },
+          "total": 9399951392
+        }
+      },
+      "implementation": {
+        "id": "glm4-implementation",
+        "url": "https://huggingface.co/zai-org/glm-4-9b/resolve/main/modeling_chatglm.py",
+        "sha256": "1bafd1afe00af2b9976b8a1378e3391901afe75433bdfcfef7e51d2662fa5e3d",
+        "quotes": [
+          "        projection_size = config.kv_channels * config.num_attention_heads",
+          "        self.projection_size = config.kv_channels * config.num_attention_heads",
+          "        self.qkv_hidden_size = 3 * self.projection_size",
+          "            self.qkv_hidden_size = (",
+          "        self.query_key_value = nn.Linear(config.hidden_size, self.qkv_hidden_size,",
+          "        mixed_x_layer = self.query_key_value(hidden_states)",
+          "        self.dense_h_to_4h = nn.Linear(",
+          "        self.dense_4h_to_h = nn.Linear(",
+          "        intermediate_parallel = self.dense_h_to_4h(hidden_states)",
+          "        output = self.dense_4h_to_h(intermediate_parallel)",
+          "            config.padded_vocab_size,",
+          "        self.output_layer = init_method(nn.Linear, config.hidden_size, config.padded_vocab_size, bias=False,"
+        ]
+      }
+    },
+    "qwen7": {
+      "totalParameters": 7721324544,
+      "api": {
+        "id": "qwen7-api",
+        "url": "https://huggingface.co/api/models/Qwen/Qwen-7B",
+        "sha256": "daf50bc7397996c6d6f5103c68a373417f6aa5a7dec61be64ec1cbf75f78f62b",
+        "revision": "ef3c5c9c57b252f3149c1408daf4d649ec8b6c85",
+        "safetensors": {
+          "parameters": {
+            "BF16": 7721324544
+          },
+          "total": 7721324544
+        }
+      }
+    },
+    "mimo7": {
+      "totalParameters": 7622619136,
+      "mtpParameters": 210790400,
+      "publishedElements": 7833409536,
+      "api": {
+        "id": "mimo7-api",
+        "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-7B-RL",
+        "sha256": "67eb65349cd52af92992b8c68ea520e7d76ee98c4c97521c8a728557e2172549",
+        "revision": "732bc55e9159c2f11dd049a700af0a3dbf916668",
+        "safetensors": {
+          "parameters": {
+            "BF16": 7833409536
+          },
+          "total": 7833409536
+        }
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "ds-llm",
+      "name": "DeepSeek LLM 67B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 67,
+        "activeB": 67
+      },
+      "applied": {
+        "totalB": 67.4,
+        "activeB": 67.4,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 67.425001472,
+        "activeB": 67.425001472,
+        "method": "按配置矩阵估算"
+      },
+      "claim": {
+        "text": "# Total Params / # Activated Params: DeepSeek 67B (Dense) 67.4B / 67.4B (Table 6).",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://arxiv.org/pdf/2401.06066.pdf#page=23"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/deepseek-llm-67b-base/resolve/main/README.md",
+        "sha256": "1960a1c0336d193a1082c4af17c66343331c0a82135353d33f8dc35f7209c5f3",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/deepseek-llm-67b-base/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/deepseek-ai/deepseek-llm-67b-base/resolve/main/config.json",
+        "sha256": "0b902f4620101d223508977572e64eb2be7d86c8b7823c8461447a2f557253a0",
+        "savedPath": "evidence/configs/deepseek-ai__deepseek-llm-67b-base__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 95,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 8192,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {
+        "total": {
+          "before": 67,
+          "after": 67.4
+        },
+        "active": {
+          "before": 67,
+          "after": 67.4
+        }
+      },
+      "note": "67B 为型号档位；官方 DeepSeekMoE 报告 Table 6 明确列出 Dense DeepSeek 67B 的总量与激活量均为 67.4B。配置核算约 67.4250B。"
+    },
+    {
+      "id": "ds-moe",
+      "name": "DeepSeekMoE 16B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 16.4,
+        "activeB": 2.8
+      },
+      "applied": {
+        "totalB": 16.4,
+        "activeB": 2.8,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 16.375728128,
+        "activeB": 2.828650496,
+        "method": "按配置矩阵估算"
+      },
+      "claim": {
+        "text": "Under our configuration, DeepSeekMoE 16B has approximately 16.4B total parameters, with the number of activated parameters around 2.8B.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://arxiv.org/pdf/2401.06066.pdf#page=15"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/deepseek-moe-16b-base/resolve/main/README.md",
+        "sha256": "60d745b0acf62c3fc47a6058f8e84aabe4000da6f83d2acef3e70de7114d64e3",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/deepseek-moe-16b-base/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/deepseek-ai/deepseek-moe-16b-base/resolve/main/config.json",
+        "sha256": "96acbeee8968ee87c96a6faf36b1a9f754aaa6f7a1c000d0d2f7b8078f1913b3",
+        "savedPath": "evidence/configs/deepseek-ai__deepseek-moe-16b-base__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 28,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 2048,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 64,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 6,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 2,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "ds-v2",
+      "name": "DeepSeek V2",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 236,
+        "activeB": 21
+      },
+      "applied": {
+        "totalB": 236,
+        "activeB": 21,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 235.74143488,
+        "activeB": 21.375800320000003,
+        "method": "按配置矩阵估算"
+      },
+      "claim": {
+        "text": "It comprises 236B total parameters, of which 21B are activated for each token.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V2/resolve/main/README.md",
+        "sha256": "8bf7588b4dfe338bfc9fbe544c88a90b9ba659804e739cdfea3418becfbce636",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/deepseek-ai/DeepSeek-V2/resolve/main/config.json",
+        "sha256": "36f572d2909bd108d73a814c585fd61afd56266960a13eb67c713e229d3435d1",
+        "savedPath": "evidence/configs/deepseek-ai__DeepSeek-V2__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 60,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 5120,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 160,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 6,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 2,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "ds-v3",
+      "name": "DeepSeek V3",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 671,
+        "activeB": 37
+      },
+      "applied": {
+        "totalB": 671,
+        "activeB": 37,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": 14
+      },
+      "calculatedMain": {
+        "totalB": 671.0264192,
+        "activeB": 37.552297472,
+        "method": "按配置矩阵估算"
+      },
+      "claim": {
+        "text": "671B total parameters with 37B activated for each token.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3/resolve/main/README.md",
+        "sha256": "3739763a851074c810f1565f9823956f3a095231f8c591dd3c254581bdd3cf08",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/deepseek-ai/DeepSeek-V3/resolve/main/config.json",
+        "sha256": "cbf0b95dc614de208a109bb5fd4e7eed11385e9c68411d2c17db5319443035d9",
+        "savedPath": "evidence/configs/deepseek-ai__DeepSeek-V3__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 61,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 7168,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 256,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "ds-r1",
+      "name": "DeepSeek R1",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 671,
+        "activeB": 37
+      },
+      "applied": {
+        "totalB": 671,
+        "activeB": 37,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 671.0264192,
+        "activeB": 37.552297472,
+        "method": "按配置矩阵估算"
+      },
+      "claim": {
+        "text": "DeepSeek-R1 | 671B | 37B | 128K (Model Downloads table).",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1/resolve/main/README.md",
+        "sha256": "d26d26ddb518fee60c6c6bf7a708bd751b1619d93a4944f188143693d956c77f",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/deepseek-ai/DeepSeek-R1/resolve/main/config.json",
+        "sha256": "79ddea672a62e95d3f0be27be434375538e1988975971cffcf87c96c1de84a65",
+        "savedPath": "evidence/configs/deepseek-ai__DeepSeek-R1__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 61,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 7168,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 256,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "ds-v32",
+      "name": "DeepSeek V3.2",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "family-reference",
+      "displayBasisLabel": "系列标称 · 待专项复核",
+      "previous": {
+        "totalB": 671,
+        "activeB": 37
+      },
+      "applied": {
+        "totalB": 671,
+        "activeB": 37,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 671.877944064,
+        "activeB": 38.403822336,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "DeepSeek-V3.2 uses exactly the same architecture as DeepSeek-V3.2-Exp. Compared with DeepSeek-V3.1-Terminus ... the only architectural modification ... is the introduction of DeepSeek Sparse Attention (DSA). No independent 671B / 37B disclosure located in the reviewed card/report.",
+        "type": "architecture-excerpt-and-evidence-limit",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/blob/main/assets/paper.pdf"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/resolve/main/README.md",
+        "sha256": "22b9f57e1ece2df27f9de0e71377e19481f7a6892eca8bc23e73fcdffe1d845c",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/deepseek-ai/DeepSeek-V3.2/resolve/main/config.json",
+        "sha256": "c7fa8b191e9936d8e6a57d864baab82b792fae16a116416cdd3a75ba76bc5af1",
+        "savedPath": "evidence/configs/deepseek-ai__DeepSeek-V3.2__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 61,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 7168,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 256,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "671B / 37B 是沿用 V3 系列的标称参考规模。本次读取的 V3.2 模型卡与报告未重新单列这组总量 / 激活量；DSA 新增索引参数已计入本页主干核算（约 671.9B / 38.4B）。参考值不能当作已独立验证的精确官方数字。"
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4 Flash",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 284,
+        "activeB": 13
+      },
+      "applied": {
+        "totalB": 284,
+        "activeB": 13,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 284.33456751100005,
+        "activeB": 13.801959511,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "DeepSeek-V4-Flash with 284B parameters (13B activated).",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/resolve/main/README.md",
+        "sha256": "c4d714818a4d3333542edc7d38ea065825a0cf7aa8fea3605bbd1d1c18e4a610",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/deepseek-ai/DeepSeek-V4-Flash/resolve/main/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818",
+        "savedPath": "evidence/configs/deepseek-ai__DeepSeek-V4-Flash__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 43,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 4096,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 256,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 6,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "ds-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 1600,
+        "activeB": 49
+      },
+      "applied": {
+        "totalB": 1600,
+        "activeB": 49,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 1572.9995288029997,
+        "activeB": 49.781408099,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "DeepSeek-V4-Pro with 1.6T parameters (49B activated).",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/resolve/main/README.md",
+        "sha256": "c4d714818a4d3333542edc7d38ea065825a0cf7aa8fea3605bbd1d1c18e4a610",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/deepseek-ai/DeepSeek-V4-Pro/resolve/main/config.json",
+        "sha256": "5fe4568daee51c208cb8a79538eaeda090ae011ade1dee2c386aa95f569c810e",
+        "savedPath": "evidence/configs/deepseek-ai__DeepSeek-V4-Pro__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 61,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 7168,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 384,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 6,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "ds-v41",
+      "name": "DeepSeek V4.1 Flash",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 552,
+        "activeB": 16
+      },
+      "applied": {
+        "totalB": 552,
+        "activeB": 16,
+        "activePrefillB": 8,
+        "memoryB": 196,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 552.0514489440001,
+        "activeB": null,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "552B backbone parameters; Engram conditional memory (196B parameters); # Activated Params: 8B / 16B.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/README.md",
+        "sha256": "347c9db4e5506acb531cbc3b724407ab88e9af8781679152f0823d7bac16d251",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/config.json",
+        "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "savedPath": "evidence/configs/deepseek-ai__DeepSeek-V4.1-Flash__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 40,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 5120,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 384,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 6,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "官方披露 552B 主干；预填充 8B、生成 16B 分阶段记录。196B Engram 记忆在主干之外单列，不能把完整配置的专家路径合计当作分阶段实际激活量。"
+    },
+    {
+      "id": "moonlight",
+      "name": "Moonlight 16B-A3B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 16,
+        "activeB": 3
+      },
+      "applied": {
+        "totalB": 16,
+        "activeB": 3,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 15.960110208,
+        "activeB": 2.9147761919999997,
+        "method": "按配置矩阵估算"
+      },
+      "claim": {
+        "text": "Moonlight-16B-A3B | 16B | 3B | 8K. The reported parameter counts [in evaluation tables] exclude the embedding parameters.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/moonshotai/Moonlight-16B-A3B/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/moonshotai/Moonlight-16B-A3B/resolve/main/README.md",
+        "sha256": "4d74df70b1d105726ff2a6944fce443a8aee57671c5edaf1af5870a37d11c91b",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/moonshotai/Moonlight-16B-A3B/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/moonshotai/Moonlight-16B-A3B/resolve/main/config.json",
+        "sha256": "64513a4aa6ffd2337215ea80c880491ad54a180ffb66a53dd9e178c6f8e9f76c",
+        "savedPath": "evidence/configs/moonshotai__Moonlight-16B-A3B__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 27,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 2048,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 64,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 6,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 2,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "概要采用官方下载表的 16B / 3B；同一模型卡的评测表使用不含词嵌入的 15.29B / 2.24B，两张表口径不同。"
+    },
+    {
+      "id": "kimi-k2",
+      "name": "Kimi K2",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 1000,
+        "activeB": 32
+      },
+      "applied": {
+        "totalB": 1000,
+        "activeB": 32,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 1026.4082324479998,
+        "activeB": 32.861500928,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "Total Parameters: 1T; Activated Parameters: 32B.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/resolve/main/README.md",
+        "sha256": "72e2785dbd9ada9355ea3a812d2a9da606f1ae07feea7a0f7e18b8111deb8837",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/moonshotai/Kimi-K2-Instruct/resolve/main/config.json",
+        "sha256": "8c13ae1049df55f29b3bdcae69a562433f243ff70dac251d819ecad8dbdf7439",
+        "savedPath": "evidence/configs/moonshotai__Kimi-K2-Instruct__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 61,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 7168,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 384,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "kimi-linear",
+      "name": "Kimi Linear 48B-A3B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 48,
+        "activeB": 3
+      },
+      "applied": {
+        "totalB": 48,
+        "activeB": 3,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 49.122681728,
+        "activeB": 3.4844599039999995,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "Kimi-Linear-Instruct | 48B | 3B | 1M.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/resolve/main/README.md",
+        "sha256": "d2332c5f1c7318737c2d42c6ec09ff7f26223d1b595fd5d0e1a189ba53064dd9",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/moonshotai/Kimi-Linear-48B-A3B-Instruct/resolve/main/config.json",
+        "sha256": "a6ac3c2c4b5aa72370f9727f49ffa4432715d20061889acdb37c688be853096e",
+        "savedPath": "evidence/configs/moonshotai__Kimi-Linear-48B-A3B-Instruct__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 27,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 2304,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 256,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "kimi-k25",
+      "name": "Kimi K2.5",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 1000,
+        "activeB": 32
+      },
+      "applied": {
+        "totalB": 1000,
+        "activeB": 32,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 1026.4082324479998,
+        "activeB": 32.861500928,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "Total Parameters: 1T; Activated Parameters: 32B; Parameters of Vision Encoder: 400M.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/moonshotai/Kimi-K2.5/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/moonshotai/Kimi-K2.5/resolve/main/README.md",
+        "sha256": "0d28c75f7fc749bb0179a4b78ebf41c10e6f4fdec6f810cd055ec361dd8654d0",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/moonshotai/Kimi-K2.5/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/moonshotai/Kimi-K2.5/resolve/main/config.json",
+        "sha256": "acd5bb01a16f64b309599cd6ed196be056f613c99d6bc9300692b82cd10882f6",
+        "savedPath": "evidence/configs/moonshotai__Kimi-K2.5__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 61,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 7168,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 384,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "模型卡披露 1T / 32B；语言主干与 400M 视觉编码器分别统计，视觉参数不填入语言主干组成条。"
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 2800,
+        "activeB": 104
+      },
+      "applied": {
+        "totalB": 2800,
+        "activeB": 104,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 2779.484478208,
+        "activeB": 105.364019968,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "Total Parameters: 2.8T; Activated Parameters: 104B; Number of Shared Experts: 2; Parameters of Vision Encoder: 401M.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/moonshotai/Kimi-K3/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/moonshotai/Kimi-K3/resolve/main/README.md",
+        "sha256": "466acd9fc8428e5a8522694bfe4969351ec547dc1ba29ee3735743d0f1cd2fc9",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/moonshotai/Kimi-K3/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/moonshotai/Kimi-K3/resolve/main/config.json",
+        "sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
+        "savedPath": "evidence/configs/moonshotai__Kimi-K3__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 93,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 7168,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 896,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 16,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 2,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "模型卡披露 2.8T / 104B；Stable LatentMoE 按潜在专家维度核算，401M 视觉编码器在主干之外。报告披露规模与完整矩阵核算分别保留。"
+    },
+    {
+      "id": "glm130",
+      "name": "GLM-130B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 130,
+        "activeB": 130
+      },
+      "applied": {
+        "totalB": 130,
+        "activeB": 130,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 128.69779456,
+        "activeB": 128.69779456,
+        "method": "按官方配置估算"
+      },
+      "claim": {
+        "text": "GLM-130B is an open bilingual (English & Chinese) bidirectional dense model with 130 billion parameters.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://github.com/zai-org/GLM-130B"
+      },
+      "cardSnapshot": {
+        "url": "https://raw.githubusercontent.com/zai-org/GLM-130B/main/README.md",
+        "sha256": "b9d41db2401236206ac51a7956213a81eab173806d89f509c026644c70081560",
+        "status": 200
+      },
+      "configSnapshot": null,
+      "structureChecks": {},
+      "changes": {},
+      "note": "官方披露 130B Dense 规模；归一化官方配置估算约 128.7B，本次没有独立完整权重计数，不将估算值冒充更精确的官方总量。"
+    },
+    {
+      "id": "chatglm2",
+      "name": "ChatGLM2 6B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "config",
+      "displayBasisLabel": "配置 / 权重核算",
+      "previous": {
+        "totalB": 6,
+        "activeB": 6
+      },
+      "applied": {
+        "totalB": 6.243584,
+        "activeB": 6.243584,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 6.243583999999999,
+        "activeB": 6.243583999999999,
+        "method": "按官方配置估算"
+      },
+      "claim": {
+        "text": "num_layers=28; hidden_size=4096; ffn_hidden_size=13696; padded_vocab_size=65024; multi_query_group_num=2; tie_word_embeddings=false (configuration).",
+        "type": "configuration-or-metadata-summary",
+        "source": "https://huggingface.co/zai-org/chatglm2-6b/blob/main/config.json"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/zai-org/chatglm2-6b/resolve/main/README.md",
+        "sha256": "ca49d031ce995c375b073e4064a1bb5a4b789dfe6376ac09489df69f50f857a4",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/zai-org/chatglm2-6b/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/zai-org/chatglm2-6b/resolve/main/config.json",
+        "sha256": "e8d844142748827e25467f569911c2596e1de5eaf682759e25cd59891ffbeece",
+        "savedPath": "evidence/configs/zai-org__chatglm2-6b__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 28,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 4096,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {
+        "total": {
+          "before": 6,
+          "after": 6.243584
+        },
+        "active": {
+          "before": 6,
+          "after": 6.243584
+        }
+      },
+      "note": "型号 6B 为命名档位；官方配置与实现核算为 6.243584B，页面显示 6.2B。28 层、4096 隐藏维度、65024 词表，词嵌入与输出头不共享。未获取独立 safetensors 总数，因此这里明确标为配置核算。"
+    },
+    {
+      "id": "glm4",
+      "name": "GLM-4-9B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "config",
+      "displayBasisLabel": "配置 / 权重核算",
+      "previous": {
+        "totalB": 9,
+        "activeB": 9
+      },
+      "applied": {
+        "totalB": 9.39995136,
+        "activeB": 9.39995136,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 9.39995136,
+        "activeB": 9.39995136,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "本仓库是 GLM-4-9B 的基座版本，支持`8K`上下文长度。",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/zai-org/glm-4-9b/blob/main/model.safetensors.index.json"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/zai-org/glm-4-9b/resolve/main/README.md",
+        "sha256": "8fb3a82508954d7575d6fce73d46b41de68298863e24638a37e90607502cfcc5",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/zai-org/glm-4-9b/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/zai-org/glm-4-9b/resolve/main/config.json",
+        "sha256": "7286156f4dac3fe67c8fbbfe7e69611a6f79c6c84ad27da3a64f91113577e027",
+        "savedPath": "evidence/configs/zai-org__glm-4-9b__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 40,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 4096,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {
+        "total": {
+          "before": 9,
+          "after": 9.39995136
+        },
+        "active": {
+          "before": 9,
+          "after": 9.39995136
+        },
+        "context": {
+          "before": 131072,
+          "after": 8192
+        },
+        "name": {
+          "before": "GLM-4 9B",
+          "after": "GLM-4-9B"
+        }
+      },
+      "note": "这里收录 GLM-4-9B 基座模型。配置与权重形状核算为 9.39995136B，显示 9.4B；官方权重元数据计入的额外 32 个旋转频率缓冲元素不属于可学习参数。40 层、4096 隐藏维度、151552 词表，独立输出头。"
+    },
+    {
+      "id": "glm45",
+      "name": "GLM-4.5",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 355,
+        "activeB": 32
+      },
+      "applied": {
+        "totalB": 355,
+        "activeB": 32,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 352.7978290239999,
+        "activeB": 33.632266144,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "GLM-4.5 has 355 billion total parameters with 32 billion active parameters.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/zai-org/GLM-4.5/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/zai-org/GLM-4.5/resolve/main/README.md",
+        "sha256": "b88456f5d679312860924870b8c557e578d18c7e3612b4f9d1ea22be38ea95c3",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/zai-org/GLM-4.5/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/zai-org/GLM-4.5/resolve/main/config.json",
+        "sha256": "a5dbd07371a8a51b0013a63a7a70543a7094af1a9598812b537133e6da78dda7",
+        "savedPath": "evidence/configs/zai-org__GLM-4.5__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 92,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 5120,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 160,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "glm5",
+      "name": "GLM-5",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 744,
+        "activeB": 40
+      },
+      "applied": {
+        "totalB": 744,
+        "activeB": 40,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 743.9112184319999,
+        "activeB": 41.78472883199999,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "GLM-5 scales from 355B parameters (32B active) to 744B parameters (40B active).",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/zai-org/GLM-5/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/zai-org/GLM-5/resolve/main/README.md",
+        "sha256": "4f8859aa1e0585e25f4fc61b5c17b2c488c767f37f41231818bc065a865ceae7",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/zai-org/GLM-5/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/zai-org/GLM-5/resolve/main/config.json",
+        "sha256": "308d3ceebe7bd9c2246d20550d5b793098dd03838d1e504f8236063ae152bcae",
+        "savedPath": "evidence/configs/zai-org__GLM-5__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 78,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 6144,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 256,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "glm53flash",
+      "name": "GLM-5.3 Flash",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 320,
+        "activeB": 18
+      },
+      "applied": {
+        "totalB": 320,
+        "activeB": 18,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 313.32681196600004,
+        "activeB": 17.376721726000003,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "With 320B total parameters and just 18B active parameters.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/resolve/main/README.md",
+        "sha256": "e6c5d41400e28f5a89418a0d15b09b9c113314a7553d40d7d4a8a72fcdb87d02",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/zai-org/GLM-5.3-Flash/resolve/main/config.json",
+        "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+        "savedPath": "evidence/configs/zai-org__GLM-5.3-Flash__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 45,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 4096,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 288,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "qwen7",
+      "name": "Qwen 7B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "config",
+      "displayBasisLabel": "配置 / 权重核算",
+      "previous": {
+        "totalB": 7,
+        "activeB": 7
+      },
+      "applied": {
+        "totalB": 7.721324544,
+        "activeB": 7.721324544,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 7.721324544000001,
+        "activeB": 7.721324544000001,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "safetensors: parameters BF16=7721324544; total=7721324544 (official model API).",
+        "type": "configuration-or-metadata-summary",
+        "source": "https://huggingface.co/Qwen/Qwen-7B/blob/main/model.safetensors.index.json"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen-7B/resolve/main/README.md",
+        "sha256": "e6e59d6374324da332bc13349c11b7be82517cdb417971b861ff706db846f8f4",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen-7B/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/Qwen/Qwen-7B/resolve/main/config.json",
+        "sha256": "69dc0b62b70422fcb2c14df80852bae544ff8087a390817108753d2fc194f27c",
+        "savedPath": "evidence/configs/Qwen__Qwen-7B__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 32,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 4096,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {
+        "total": {
+          "before": 7,
+          "after": 7.721324544
+        },
+        "active": {
+          "before": 7,
+          "after": 7.721324544
+        }
+      },
+      "note": "7B 为型号档位；当前公开权重的完整可学习参数为 7.721324544B，显示 7.7B。词嵌入与独立输出头均计入，权重元数据与张量形状核算一致。"
+    },
+    {
+      "id": "qwen25",
+      "name": "Qwen2.5 72B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 72,
+        "activeB": 72
+      },
+      "applied": {
+        "totalB": 72.7,
+        "activeB": 72.7,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 72.705384448,
+        "activeB": 72.705384448,
+        "method": "按配置矩阵估算"
+      },
+      "claim": {
+        "text": "Number of Parameters: 72.7B; Number of Paramaters (Non-Embedding): 70.0B.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/resolve/main/README.md",
+        "sha256": "62d6f2176c0925b7c7e5ec6c5ee06cad83868bb21a8e25d58283e3d7707d3f79",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/Qwen/Qwen2.5-72B-Instruct/resolve/main/config.json",
+        "sha256": "14ca217334fe0fd10148413592d68c99eeb33431ed89c1afa130fee560be2a29",
+        "savedPath": "evidence/configs/Qwen__Qwen2.5-72B-Instruct__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 80,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 8192,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {
+        "total": {
+          "before": 72,
+          "after": 72.7
+        },
+        "active": {
+          "before": 72,
+          "after": 72.7
+        }
+      },
+      "note": "型号 72B 为尺寸名称；本条目对应的 Qwen2.5-72B-Instruct 模型卡明确披露 72.7B 总参数（不含词嵌入口径为 70.0B）。概要采用 72.7B，模块核算约 72.7054B。"
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3 235B-A22B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 235,
+        "activeB": 22
+      },
+      "applied": {
+        "totalB": 235,
+        "activeB": 22,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 235.09363456,
+        "activeB": 22.190763520000004,
+        "method": "按配置矩阵估算"
+      },
+      "claim": {
+        "text": "Number of Parameters: 235B in total and 22B activated.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/Qwen/Qwen3-235B-A22B/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B/resolve/main/README.md",
+        "sha256": "30c0bf0d8f2f926d22db64d47bc78cb0790b898742aecfb2e208bad77b190907",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/Qwen/Qwen3-235B-A22B/resolve/main/config.json",
+        "sha256": "0ecd5d6fe6f2db6739e4e36ab06b88ebe7bd013ef31b9583f43796059a2b23a4",
+        "savedPath": "evidence/configs/Qwen__Qwen3-235B-A22B__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 94,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 4096,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 128,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "qwen3-8b",
+      "name": "Qwen3 8B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 8,
+        "activeB": 8
+      },
+      "applied": {
+        "totalB": 8.2,
+        "activeB": 8.2,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 8.190735360000001,
+        "activeB": 8.190735360000001,
+        "method": "按配置矩阵估算"
+      },
+      "claim": {
+        "text": "Number of Parameters: 8.2B; Number of Paramaters (Non-Embedding): 6.95B.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/Qwen/Qwen3-8B/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/main/README.md",
+        "sha256": "0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen3-8B/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/Qwen/Qwen3-8B/resolve/main/config.json",
+        "sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+        "savedPath": "evidence/configs/Qwen__Qwen3-8B__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 36,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 4096,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {
+        "total": {
+          "before": 8,
+          "after": 8.2
+        },
+        "active": {
+          "before": 8,
+          "after": 8.2
+        }
+      },
+      "note": "型号 8B 为尺寸名称；模型卡明确披露总参数 8.2B，不含词嵌入为 6.95B。概要采用 8.2B，完整主干矩阵核算约 8.1907B。"
+    },
+    {
+      "id": "qwen-next",
+      "name": "Qwen3 Next 80B-A3B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 80,
+        "activeB": 3
+      },
+      "applied": {
+        "totalB": 80,
+        "activeB": 3,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 79.67439129599998,
+        "activeB": 3.874929408,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "Number of Parameters: 80B in total and 3B activated; shared_expert_intermediate_size=512 (configuration).",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/resolve/main/README.md",
+        "sha256": "58d0065d590e5f3ff2f87f82a41d65db26bb333735bd309fd9989626a79ff486",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/Qwen/Qwen3-Next-80B-A3B-Instruct/resolve/main/config.json",
+        "sha256": "2d483c7cabad7c8704478ed4038fa7e7b2eff840bc00a118eccbe38e2b488303",
+        "savedPath": "evidence/configs/Qwen__Qwen3-Next-80B-A3B-Instruct__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 48,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 2048,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 512,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 10,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {
+        "shared": {
+          "before": null,
+          "after": 1
+        }
+      },
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "qwen35",
+      "name": "Qwen3.5 397B-A17B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 397,
+        "activeB": 17
+      },
+      "applied": {
+        "totalB": 397,
+        "activeB": 17,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 396.346350336,
+        "activeB": 17.349040895999998,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "Number of Parameters: 397B in total and 17B activated; Number of Activated Experts: 10 Routed + 1 Shared.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/resolve/main/README.md",
+        "sha256": "bda4b24e975f65ac677985306ddbad33362e65064637660654c8bb7dea7edf50",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/Qwen/Qwen3.5-397B-A17B/resolve/main/config.json",
+        "sha256": "3ae7fa89c2f7d1354096418ddaf1331e9e0898a8ca11e804fb6dbaa087efb7da",
+        "savedPath": "evidence/configs/Qwen__Qwen3.5-397B-A17B__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 60,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 4096,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 512,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 10,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {
+        "shared": {
+          "before": null,
+          "after": 1
+        }
+      },
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "qwen38next",
+      "name": "Qwen3.8 Flash Next",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 125,
+        "activeB": 6
+      },
+      "applied": {
+        "totalB": 125,
+        "activeB": 6,
+        "activePrefillB": null,
+        "memoryB": 51,
+        "auxB": 4
+      },
+      "calculatedMain": {
+        "totalB": 125.74365376299998,
+        "activeB": 7.306994563,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "Number of Parameters: 125B with 6B activated, plus 51B n-gram embedding and 4B MTP; 10 Routed + 1 Shared.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/resolve/main/README.md",
+        "sha256": "5c151489c5de6ba51318e5e03d9ffb80622f118b37e7af550a6c174c5a9fe104",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/Qwen/Qwen3.8-Flash-Next/resolve/main/config.json",
+        "sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
+        "savedPath": "evidence/configs/Qwen__Qwen3.8-Flash-Next__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 48,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 2560,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 512,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 10,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {
+        "shared": {
+          "before": null,
+          "after": 1
+        },
+        "aux": {
+          "before": null,
+          "after": 4
+        }
+      },
+      "note": "官方披露主模型 125B / 激活 6B，另有 51B N-gram 与 4B MTP；主干、记忆和辅助预测分开统计。1 个共享专家由模型卡与配置的 shared_expert_intermediate_size 对照确认。"
+    },
+    {
+      "id": "qwen4",
+      "name": "Qwen4 35B-A3B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 35,
+        "activeB": 3
+      },
+      "applied": {
+        "totalB": 35,
+        "activeB": 3,
+        "activePrefillB": null,
+        "memoryB": 20,
+        "auxB": 2
+      },
+      "calculatedMain": {
+        "totalB": 35.037607042999994,
+        "activeB": 3.831985283,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP; 8 Routed + 1 Shared.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/main/README.md",
+        "sha256": "7703ae6c7d083ae929fdc70e014905f8b97b6417ca750bbeed2a71eca670a47e",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/Qwen/Qwen4-35B-A3B/resolve/main/config.json",
+        "sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+        "savedPath": "evidence/configs/Qwen__Qwen4-35B-A3B__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 40,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 2048,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 256,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {
+        "shared": {
+          "before": null,
+          "after": 1
+        }
+      },
+      "note": "官方披露主模型 35B / 激活 3B，另有 20B N-gram 与 2B MTP。1 个共享专家单列；记忆与 MTP 不纳入主干参数分母。"
+    },
+    {
+      "id": "minimax01",
+      "name": "MiniMax Text-01",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 456,
+        "activeB": 45.9
+      },
+      "applied": {
+        "totalB": 456,
+        "activeB": 45.9,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 456.089655296,
+        "activeB": 48.40330649599999,
+        "method": "权重与配置联合核算"
+      },
+      "claim": {
+        "text": "Total Parameters: 456B; Activated Parameters per Token: 45.9B.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/resolve/main/README.md",
+        "sha256": "8124401a79c4bd54ddaf0fe12ab3bbc05838f645f86d3eccca38a2602c7307e1",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/MiniMaxAI/MiniMax-Text-01/resolve/main/config.json",
+        "sha256": "c2ea48d088280bc153a61f9404f7f632ecd227bf22ac815bf4168410ebfdfcd2",
+        "savedPath": "evidence/configs/MiniMaxAI__MiniMax-Text-01__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 80,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 6144,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 32,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 2,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "minimaxm1",
+      "name": "MiniMax M1",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 456,
+        "activeB": 45.9
+      },
+      "applied": {
+        "totalB": 456,
+        "activeB": 45.9,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 456.089655296,
+        "activeB": 48.40330649599999,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "which contains a total of 456 billion parameters with 45.9 billion parameters activated.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/resolve/main/README.md",
+        "sha256": "4df24f961a0c9c1d20c4e496ff8a7fec040898ff8b78540bcda3a8ab0b2ce432",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/MiniMaxAI/MiniMax-M1-80k/resolve/main/config.json",
+        "sha256": "de9574bcaf3586337a2b2ca5755ade806e9dab521056ca1f12b8efa7de352921",
+        "savedPath": "evidence/configs/MiniMaxAI__MiniMax-M1-80k__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 80,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 6144,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 32,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 2,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "minimaxm2",
+      "name": "MiniMax M2",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 230,
+        "activeB": 10
+      },
+      "applied": {
+        "totalB": 230,
+        "activeB": 10,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 228.68930457599998,
+        "activeB": 11.0300928,
+        "method": "按配置矩阵估算"
+      },
+      "claim": {
+        "text": "230 billion total parameters with 10 billion active parameters.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/resolve/main/README.md",
+        "sha256": "c9fdc7d30ae278e8dc21a7a8540f9d38995b9d0978d175b110e37dcfd98d2d12",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/MiniMaxAI/MiniMax-M2/resolve/main/config.json",
+        "sha256": "03d0b726553f72ee799f30f52f77b9292b873714abda76ee7e2683953373db87",
+        "savedPath": "evidence/configs/MiniMaxAI__MiniMax-M2__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 62,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 3072,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 256,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "minimaxm3",
+      "name": "MiniMax M3",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 428,
+        "activeB": 23
+      },
+      "applied": {
+        "totalB": 428,
+        "activeB": 23,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 426.174572928,
+        "activeB": 25.962473856,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "It has ~428B parameters and ~23B activated parameters.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/resolve/main/README.md",
+        "sha256": "8373991994fed08a289655006e7ff12614bb7181ea90ceebf8e7c7a921e3c764",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/MiniMaxAI/MiniMax-M3/resolve/main/config.json",
+        "sha256": "c9c97ce1e4eece60012d5a10ea87717458bfb1f19c2c7a615a3dbff83d090c6b",
+        "savedPath": "evidence/configs/MiniMaxAI__MiniMax-M3__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 60,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 6144,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 128,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 4,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "mimo7",
+      "name": "MiMo 7B",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "config",
+      "displayBasisLabel": "配置 / 权重核算",
+      "previous": {
+        "totalB": 7,
+        "activeB": 7
+      },
+      "applied": {
+        "totalB": 7.622619136,
+        "activeB": 7.622619136,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": 0.2107904
+      },
+      "calculatedMain": {
+        "totalB": 7.622619136,
+        "activeB": 7.622619136,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "Official model API: 7833409536 BF16 elements; weight shape audit excludes 210790400 MTP parameters to give 7622619136 main parameters.",
+        "type": "configuration-or-metadata-summary",
+        "source": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL/blob/main/model.safetensors.index.json"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL/resolve/main/README.md",
+        "sha256": "fd51c9ac96a28f34aab14f25dd477f482271c718aaa6cabb0b567bc056314082",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/XiaomiMiMo/MiMo-7B-RL/resolve/main/config.json",
+        "sha256": "f4a571bdc52a5aaba9023673994c6b5d0ceb31118b6f7ea5beb8a22cee705a8e",
+        "savedPath": "evidence/configs/XiaomiMiMo__MiMo-7B-RL__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 36,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 4096,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {
+        "total": {
+          "before": 7,
+          "after": 7.622619136
+        },
+        "active": {
+          "before": 7,
+          "after": 7.622619136
+        },
+        "aux": {
+          "before": null,
+          "after": 0.2107904
+        }
+      },
+      "note": "7B 为型号档位；当前 RL 权重的语言主干为 7.622619136B，显示 7.6B。另含 0.2107904B MTP；完整发布权重为 7.833409536B，主干与 MTP 分别列出。"
+    },
+    {
+      "id": "mimoflash",
+      "name": "MiMo V2 Flash",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 309,
+        "activeB": 15
+      },
+      "applied": {
+        "totalB": 309,
+        "activeB": 15,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": {
+        "totalB": 308.77878086400005,
+        "activeB": 15.445936320000001,
+        "method": "按权重形状核算"
+      },
+      "claim": {
+        "text": "309B total parameters and 15B active parameters.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/blob/main/README.md"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/resolve/main/README.md",
+        "sha256": "375b821b75c895725aa00178a47091f3df9bbafaa32cdabbac9a1c2c0a33d9d6",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/XiaomiMiMo/MiMo-V2-Flash/resolve/main/config.json",
+        "sha256": "3f04b3a6c7edc7062e2501dd83a7726c73a1a0383494c7dd4a8a9ab6ca046d79",
+        "savedPath": "evidence/configs/XiaomiMiMo__MiMo-V2-Flash__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 48,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 4096,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 256,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        }
+      },
+      "changes": {},
+      "note": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。"
+    },
+    {
+      "id": "minimaxm4",
+      "name": "MiniMax M4",
+      "reviewedOn": "2026-12-07",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "previous": {
+        "totalB": 2740,
+        "activeB": 66
+      },
+      "applied": {
+        "totalB": 2740,
+        "activeB": 66,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": null
+      },
+      "calculatedMain": null,
+      "claim": {
+        "text": "2.74T total parameters, 66B active parameters per token, and a 1M-token context window.",
+        "type": "official-excerpt-or-table-transcription",
+        "source": "https://github.com/MiniMax-AI/MiniMax-M4"
+      },
+      "cardSnapshot": {
+        "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/main/README.md",
+        "sha256": "cd39cb182d495db2d07fcc35500e880a8d8bd03df09a612838cc8c8698d39200",
+        "status": 200
+      },
+      "configSnapshot": null,
+      "structureChecks": {},
+      "changes": {},
+      "note": "官方技术资料披露 2.74T / 66B；截至本次快照权重仍待发布，只能确认披露规模，不能完成独立配置或张量拆分核算。"
+    }
+  ]
+}

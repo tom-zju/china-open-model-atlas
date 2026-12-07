@@ -1,9 +1,9 @@
 (() => {
   'use strict';
-  const {models,families,updated}=window.ATLAS;
+  const {models,families,updated}=window.ATLAS,P=window.PARAMETER_DISPLAY;
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const find=id=>models.find(m=>m.id===id);
-  const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+  const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:1});
   const param=n=>n>=1000?`${fmt(n/1000)}T`:`${fmt(n)}B`;
   const pending=m=>m.releaseStatus==='weights-pending';
   const badge=m=>pending(m)?'<span class="badge gold release-badge">权重待发布</span>':'';
@@ -111,7 +111,8 @@
         <p class="arch-stage-headline">${esc(base.headline)}</p>
         <span class="arch-stage-relation">${relation}${pending(base)?' · 技术报告':''}</span>${badge(m)}
         ${ms.length>1?`<div class="arch-variants">${ms.map(n=>`<button data-arch-model="${n.id}" aria-pressed="${n.id===m.id}">${esc(shortName(n))}${n.kind==='训练'?' · 训练':''}</button>`).join('')}</div>`:''}
-        <div class="arch-stage-scale"><span>总 / 主干 <strong>${param(m.total)}</strong></span><span>激活 <strong>${m.activePrefill?`${m.activePrefill} / ${m.active}B`:param(m.active)}</strong></span></div>
+        <div class="arch-stage-scale"><span>总 / 主干 <strong>${param(m.total)}${P.marker(m)}</strong></span><span>激活 <strong>${m.activePrefill?`${m.activePrefill} / ${m.active}B`:param(m.active)}${P.marker(m)}</strong></span></div>
+        ${P.scope(m,true)}
       </th>`;
     }).join('');
     const rows=dimensions.map(d=>`<tr><th scope="row" class="arch-dimension" style="--dimension-color:${d.color}"><span>${d.label}</span><small>${d.hint}</small></th>${stages.map(ms=>{
@@ -127,7 +128,7 @@
         <div class="row-between arch-map-heading"><div><h2>${family.name} / 核心架构演进</h2><p>点击模块，查看它解决的问题与这一代的变化。</p></div><div class="arch-map-legend"><span><i class="arch-legend-changed"></i>变化</span><span><i></i>延续</span><span>示意 / 待核验单独标注</span></div></div>
         <div class="arch-scroll-guide"><span>按时间排列；列间距不代表时间跨度，箭头不表示权重继承。</span><div class="row"><button class="icon-button" data-arch-scroll="-1" aria-label="向前查看架构节点">←</button><button class="icon-button" data-arch-scroll="1" aria-label="向后查看架构节点">→</button></div></div>
         <div class="architecture-scroll" tabindex="0" role="region" aria-label="${family.name} 全景图，可横向滚动"><table class="architecture-map" style="--arch-columns:${stages.length}"><caption class="sr-only">${family.name} 按模型版本与架构维度展开的演进矩阵</caption><thead><tr><th class="arch-axis-corner" scope="col">版本 →<small>架构维度 ↓</small></th>${headers}</tr></thead><tbody>${rows}</tbody></table></div>
-        <div class="arch-map-footnote">变化相对于该模型的技术前节点判断；训练分支复用主体架构。残差与常规执行中标为“结构示意”的内容尚未专项核验。参数采用各版本官方口径。<div class="arch-glossary-links"><span>术语速查</span>${window.ARCHITECTURE_TERMS.links(familyTerms)}</div></div>
+        <div class="arch-map-footnote">变化相对于该模型的技术前节点判断；训练分支复用主体架构。残差与常规执行中标为“结构示意”的内容尚未专项核验。参数依据逐模型标注；Dense 按整模型口径总量等于激活量，星号是待专项复核的系列参考值。<div class="arch-glossary-links"><span>术语速查</span>${window.ARCHITECTURE_TERMS.links(familyTerms)}</div></div>
       </section>
       <section class="surface arch-inspector" aria-label="选中架构模块的说明"><div class="row-between"><div><div class="overline">${currentDimension.label} / ${selected.kind==='训练'?'训练分支':'选中模块'}</div><h2>${selected.name} · ${esc(currentCell.title)} ${badge(selected)}</h2>${selectedTerms.length?`<div class="arch-inspector-terms"><span>缩写释义</span>${window.ARCHITECTURE_TERMS.links(selectedTerms)}</div>`:''}</div><button class="secondary-button small-button" data-model="${selected.id}">查看模型资料 ↗</button></div>
         <div class="arch-inspector-grid"><div><h3>这个模块解决什么问题</h3><p>${esc(currentCell.why)}</p>${selected.kind==='训练'?`<div class="note section-space">主体架构延续 ${find(selected.parent)?.name||'前一节点'}；当前分支的重点是训练与能力变化。</div>`:''}</div><div><h3>这一代的变化</h3><p>${esc(selected.change)}</p><p class="muted">${esc(selected.impact)}</p></div></div>

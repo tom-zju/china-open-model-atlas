@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.cjs",
     "build": "node build.mjs",
-    "test": "node check-data.cjs && node check-mechanisms.cjs && node check-theory.cjs && node check-release.cjs",
+    "test": "node check-data.cjs && node check-parameters.cjs && node check-mechanisms.cjs && node check-theory.cjs && node check-release.cjs",
     "test:browser": "node check-release.cjs --browser"
   },
   "engines": { "node": ">=22" },

@@ -33,7 +33,10 @@ async function main() {
       {name:'evolution-panorama.png', hash:'#overview?model=ds-v3&scope=key&family=all&branches=1', selector:'.evo-map', columns:6},
       {name:'deepseek-architecture.png', hash:'#architecture?model=ds-v41', selector:'.architecture-panorama', columns:7},
       {name:'qwen-architecture.png', hash:'#architecture?model=qwen4', selector:'.architecture-panorama', columns:7},
-      {name:'kimi-architecture.png', hash:'#architecture?model=kimi-k3', selector:'.architecture-panorama', columns:5}
+      {name:'kimi-architecture.png', hash:'#architecture?model=kimi-k3', selector:'.architecture-panorama', columns:5},
+      {name:'glm-architecture.png', hash:'#architecture?model=glm53flash', selector:'.architecture-panorama', columns:6},
+      {name:'minimax-architecture.png', hash:'#architecture?model=minimaxm4', selector:'.architecture-panorama', columns:4},
+      {name:'mimo-architecture.png', hash:'#architecture?model=mimoflash', selector:'.architecture-panorama', columns:2}
     ];
     const capturesMetadata = [];
     for (const capture of captures) {
@@ -52,7 +55,7 @@ async function main() {
     }
     assert.deepEqual(errors, []);
     fs.writeFileSync(path.join(output, 'manifest.json'), JSON.stringify({edition:'V6.2', snapshot:'2026-12-06', generatedAt:new Date().toISOString(), captures:capturesMetadata}, null, 2) + '\n');
-    console.log('Saved four complete website panoramas to docs/images.');
+    console.log('Saved seven complete website panoramas to docs/images.');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));

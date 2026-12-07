@@ -38,6 +38,33 @@
 
 </details>
 
+<details>
+<summary><strong>展开 GLM 架构全景：从 Dense、MQA / GQA 到 MoE 与混合注意力</strong></summary>
+
+从 GLM-130B、ChatGLM2、GLM-4 到 GLM-4.5、GLM-5 和 GLM-5.3-Flash，分别查看注意力、专家和残差等模块。最新节点未披露的注意力命名保留类别说明。
+
+[![GLM 核心架构演进矩阵，覆盖 GLM-130B、ChatGLM2、GLM-4、GLM-4.5、GLM-5 与 GLM-5.3-Flash](docs/images/glm-architecture.png)](docs/images/glm-architecture.png)
+
+</details>
+
+<details>
+<summary><strong>展开 MiniMax 架构全景：Lightning、GQA、MSA / MSA2 与存储协同</strong></summary>
+
+从 Text-01 / M1 到 M2、M3 和 M4，查看线性与全局混合、GQA、稀疏读取和缓存系统的变化。M4 在当前快照中是技术报告节点，图中明确保留“权重待发布”及未披露信息。
+
+[![MiniMax 核心架构演进矩阵，覆盖 Text-01、M1、M2、M3 与报告节点 M4](docs/images/minimax-architecture.png)](docs/images/minimax-architecture.png)
+
+</details>
+
+<details>
+<summary><strong>展开小米 MiMo 架构全景：从 7B Dense 到 MoE、滑动窗口与全局读取</strong></summary>
+
+当前历史快照收录 MiMo-7B 和 MiMo-V2-Flash 两个代表节点。窗口层、全局层及专家组织分别展示；这里的路线不替代部署页单独整理的最新权重资料。
+
+[![小米 MiMo 核心架构演进矩阵，覆盖 MiMo-7B 与 MiMo-V2-Flash](docs/images/mimo-architecture.png)](docs/images/mimo-architecture.png)
+
+</details>
+
 图中“结构示意”“待核验”“权重待发布”保留各自含义，不构成已确认实现或性能排名。静态图片用于导览，网页可点击模块查看详细原理与来源。
 
 ## 核心内容
@@ -73,7 +100,7 @@ npm run test:browser
 
 Windows 如已安装 Edge，也可设置 `MODEL_ATLAS_BROWSER_CHANNEL=msedge` 后运行浏览器检查。
 
-更新 README 截图：构建完成后运行 `node docs/generate-previews.cjs`，从实际页面重新生成四张图片。截图脚本会检查六条轨道及各架构矩阵列数，确保内容完整显示；输出仅用于仓库文档，不加入网站发布包。
+更新 README 截图：构建完成后运行 `node docs/generate-previews.cjs`，从实际页面重新生成七张图片（总览及六家族架构全景）。截图脚本会检查六条轨道及各架构矩阵列数，确保内容完整显示；输出仅用于仓库文档，不加入网站发布包。
 
 ## Netlify 自动发布
 

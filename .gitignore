@@ -1,0 +1,17 @@
+dist/
+preview/
+node_modules/
+.netlify/
+.vercel/
+.env
+.env.*
+!.env.example
+*.zip
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+sources/
+research/
+model-atlas-versions/

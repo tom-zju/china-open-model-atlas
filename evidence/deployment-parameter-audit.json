@@ -1,0 +1,6254 @@
+{
+  "snapshot": "2026-12-07",
+  "method": "index-and-sampled-tensor-shapes",
+  "models": {
+    "ds1017": {
+      "complete": true,
+      "parts": [
+        {
+          "key": "attention",
+          "total": 5.260913664,
+          "active": 5.260913664
+        },
+        {
+          "key": "dense",
+          "total": 0.276839424,
+          "active": 0.276839424
+        },
+        {
+          "key": "routed",
+          "total": 543.5817984,
+          "active": 8.4934656
+        },
+        {
+          "key": "shared",
+          "total": 1.4155776,
+          "active": 1.4155776
+        },
+        {
+          "key": "router",
+          "total": 0.07865856,
+          "active": 0.07865856
+        },
+        {
+          "key": "embedding",
+          "total": 1.3238272,
+          "active": 1.3238272
+        },
+        {
+          "key": "other",
+          "total": 0.113834096,
+          "active": 0.113834096
+        }
+      ],
+      "total": 552.0514489440001,
+      "active": 16.963116144,
+      "method": "按权重形状核算",
+      "note": "依据官方权重清单和抽样张量形状，按实际层与专家数量核算语言主干；同一结构复用形状，并检查已读取样本的一致性。量化尺度、位置频率等运行缓冲不计入模型参数；MTP、视觉模块和条件记忆单列。FP4 专家按配置验证逻辑维度。激活按 Top-K 路由比例及完整非路由矩阵估算，属于参数口径，不是 FLOPs；与官方规模分别展示。",
+      "weightIndexSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/main/model.safetensors.index.json",
+      "evidence": {
+        "indexTensors": 47264,
+        "shapeTemplates": 419,
+        "headerShards": 9,
+        "templates": [
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              588
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 602112,
+            "sample": "vision.patch_embed.proj.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.patch_embed.proj.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.0.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.0.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.0.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.0.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.0.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.0.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.0.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.0.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.1.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.1.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.1.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.1.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.1.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.1.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.1.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.1.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.2.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.2.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.2.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.2.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.2.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.2.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.2.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.2.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.3.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.3.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.3.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.3.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.3.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.3.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.3.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.3.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.4.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.4.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.4.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.4.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.4.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.4.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.4.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.4.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.5.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.5.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.5.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.5.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.5.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.5.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.5.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.5.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.6.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.6.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.6.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.6.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.6.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.6.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.6.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.6.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.7.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.7.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.7.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.7.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.7.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.7.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.7.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.7.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.8.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.8.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.8.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.8.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.8.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.8.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.8.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.8.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.9.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.9.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.9.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.9.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.9.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.9.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.9.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.9.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.10.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.10.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.10.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.10.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.10.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.10.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.10.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.10.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.11.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.11.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.11.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.11.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.11.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.11.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.11.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.11.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.12.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.12.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.12.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.12.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.12.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.12.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.12.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.12.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.13.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.13.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.13.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.13.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.13.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.13.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.13.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.13.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.14.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.14.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.14.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.14.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.14.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.14.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.14.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.14.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.15.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.15.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.15.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.15.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.15.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.15.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.15.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.15.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.16.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.16.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.16.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.16.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.16.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.16.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.16.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.16.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.17.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.17.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.17.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.17.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.17.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.17.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.17.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.17.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.18.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.18.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.18.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.18.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.18.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.18.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.18.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.18.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.19.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.19.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.19.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.19.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.19.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.19.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.19.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.19.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.20.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.20.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.20.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.20.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.20.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.20.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.20.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.20.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.21.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.21.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.21.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.21.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.21.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.21.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.21.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.21.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.22.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.22.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.22.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.22.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.22.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.22.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.22.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.22.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.23.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.23.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.23.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.23.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.23.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.23.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.23.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.23.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.24.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.24.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.24.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.24.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.24.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.24.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.24.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.24.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.25.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.25.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.25.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.25.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.25.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.25.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.25.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.25.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.26.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.26.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.26.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.26.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.26.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.26.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.26.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.26.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.27.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.27.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.27.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.27.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.27.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.27.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.27.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.27.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.28.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.28.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.28.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.28.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.28.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.28.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.28.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.28.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.29.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.29.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.29.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.29.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.29.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.29.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.29.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.29.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.30.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.30.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.30.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.30.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.30.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.30.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.30.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.30.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.31.norm1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3145728,
+            "sample": "vision.blocks.31.attn.wqkv.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              3072
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3072,
+            "sample": "vision.blocks.31.attn.wqkv.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1048576,
+            "sample": "vision.blocks.31.attn.wo.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.31.attn.wo.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.blocks.31.norm2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              5632,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5767168,
+            "sample": "vision.blocks.31.mlp.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              1024,
+              2816
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2883584,
+            "sample": "vision.blocks.31.mlp.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1024,
+            "sample": "vision.norm.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              5120,
+              9216
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 47185920,
+            "sample": "aligner.w1.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "aligner.w1.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              5120,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 26214400,
+            "sample": "aligner.w2.weight",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "aligner.w2.bias",
+            "shard": "model-00001-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              24
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 24,
+            "sample": "layers.6.hc_attn_base",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              24
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 24,
+            "sample": "layers.6.hc_ffn_base",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              24,
+              20480
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 491520,
+            "sample": "layers.6.hc_attn_fn",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              3
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 3,
+            "sample": "layers.6.hc_attn_scale",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              24,
+              20480
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 491520,
+            "sample": "layers.6.hc_ffn_fn",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              3
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 3,
+            "sample": "layers.6.hc_ffn_scale",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              64
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 64,
+            "sample": "layers.6.attn.attn_sink",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              1280,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 6553600,
+            "sample": "layers.6.attn.wq_a.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              32768,
+              1280
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 41943040,
+            "sample": "layers.6.attn.wq_b.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              1280
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1280,
+            "sample": "layers.6.attn.q_norm.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              8192,
+              4096
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 33554432,
+            "sample": "layers.6.attn.wo_a.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              512,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 2621440,
+            "sample": "layers.6.attn.wkv.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              512
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 512,
+            "sample": "layers.6.attn.kv_norm.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              5120,
+              8192
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 41943040,
+            "sample": "layers.6.attn.wo_b.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "layers.6.attn_norm.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "layers.6.ffn_norm.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 15,
+            "shape": [
+              2304,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.6.ffn.shared_experts.w1.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 15,
+            "shape": [
+              2304,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.6.ffn.shared_experts.w3.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 15,
+            "shape": [
+              5120,
+              2304
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.6.ffn.shared_experts.w2.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "routed",
+            "multiplicity": 15360,
+            "shape": [
+              2304,
+              2560
+            ],
+            "dtype": "I8",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.22.ffn.experts.99.w1.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "routed",
+            "multiplicity": 15360,
+            "shape": [
+              2304,
+              2560
+            ],
+            "dtype": "I8",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.22.ffn.experts.99.w3.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "routed",
+            "multiplicity": 15360,
+            "shape": [
+              5120,
+              1152
+            ],
+            "dtype": "I8",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.22.ffn.experts.99.w2.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 15,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "layers.6.ffn.gate.bias",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 15,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "layers.6.ffn.gate.bias_vl",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 15,
+            "shape": [
+              384,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1966080,
+            "sample": "layers.6.ffn.gate.weight",
+            "shard": "model-00009-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 3,
+            "shape": [
+              24
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 24,
+            "sample": "layers.14.hc_attn_base",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 3,
+            "shape": [
+              24
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 24,
+            "sample": "layers.14.hc_ffn_base",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 3,
+            "shape": [
+              24,
+              20480
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 491520,
+            "sample": "layers.14.hc_attn_fn",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 3,
+            "shape": [
+              3
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 3,
+            "sample": "layers.14.hc_attn_scale",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 3,
+            "shape": [
+              24,
+              20480
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 491520,
+            "sample": "layers.14.hc_ffn_fn",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 3,
+            "shape": [
+              3
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 3,
+            "sample": "layers.14.hc_ffn_scale",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              64
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 64,
+            "sample": "layers.14.attn.attn_sink",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              1280,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 6553600,
+            "sample": "layers.14.attn.wq_a.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              32768,
+              1280
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 41943040,
+            "sample": "layers.14.attn.wq_b.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              1280
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1280,
+            "sample": "layers.14.attn.q_norm.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              8192,
+              4096
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 33554432,
+            "sample": "layers.14.attn.wo_a.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              512,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 2621440,
+            "sample": "layers.14.attn.wkv.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              512
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 512,
+            "sample": "layers.14.attn.kv_norm.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              512,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2621440,
+            "sample": "layers.14.attn.compressor.wkv.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              512,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2621440,
+            "sample": "layers.14.attn.compressor.wgate.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              512
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 512,
+            "sample": "layers.14.attn.compressor.norm.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              4096,
+              1280
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 5242880,
+            "sample": "layers.14.attn.indexer.wq_b.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              32,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 163840,
+            "sample": "layers.14.attn.indexer.weights_proj.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              128,
+              512
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 65536,
+            "sample": "layers.14.attn.indexer.wk.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              128
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 128,
+            "sample": "layers.14.attn.indexer.k_norm.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 3,
+            "shape": [
+              5120,
+              8192
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 41943040,
+            "sample": "layers.14.attn.wo_b.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 3,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "layers.14.attn_norm.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 3,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "layers.14.ffn_norm.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 3,
+            "shape": [
+              2304,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.14.ffn.shared_experts.w1.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 3,
+            "shape": [
+              2304,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.14.ffn.shared_experts.w3.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 3,
+            "shape": [
+              5120,
+              2304
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.14.ffn.shared_experts.w2.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 3,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "layers.14.ffn.gate.bias",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 3,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "layers.14.ffn.gate.bias_vl",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 3,
+            "shape": [
+              384,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1966080,
+            "sample": "layers.14.ffn.gate.weight",
+            "shard": "model-00017-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              24
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 24,
+            "sample": "layers.22.hc_attn_base",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              24
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 24,
+            "sample": "layers.22.hc_ffn_base",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              24,
+              20480
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 491520,
+            "sample": "layers.22.hc_attn_fn",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              3
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 3,
+            "sample": "layers.22.hc_attn_scale",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              24,
+              20480
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 491520,
+            "sample": "layers.22.hc_ffn_fn",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              3
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 3,
+            "sample": "layers.22.hc_ffn_scale",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              64
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 64,
+            "sample": "layers.22.attn.attn_sink",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              1280,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 6553600,
+            "sample": "layers.22.attn.wq_a.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              32768,
+              1280
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 41943040,
+            "sample": "layers.22.attn.wq_b.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              1280
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1280,
+            "sample": "layers.22.attn.q_norm.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              8192,
+              4096
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 33554432,
+            "sample": "layers.22.attn.wo_a.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              512,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 2621440,
+            "sample": "layers.22.attn.wkv.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              512
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 512,
+            "sample": "layers.22.attn.kv_norm.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 15,
+            "shape": [
+              5120,
+              8192
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 41943040,
+            "sample": "layers.22.attn.wo_b.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "layers.22.attn_norm.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 15,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "layers.22.ffn_norm.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 15,
+            "shape": [
+              2304,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.22.ffn.shared_experts.w1.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 15,
+            "shape": [
+              2304,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.22.ffn.shared_experts.w3.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 15,
+            "shape": [
+              5120,
+              2304
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.22.ffn.shared_experts.w2.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 15,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "layers.22.ffn.gate.bias",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 15,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "layers.22.ffn.gate.bias_vl",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 15,
+            "shape": [
+              384,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1966080,
+            "sample": "layers.22.ffn.gate.weight",
+            "shard": "model-00025-of-00048.safetensors"
+          },
+          {
+            "part": "embedding",
+            "multiplicity": 1,
+            "shape": [
+              129280,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 661913600,
+            "sample": "embed.weight",
+            "shard": "model-00002-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "image_start",
+            "shard": "model-00002-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "image_end",
+            "shard": "model-00002-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "image_newline",
+            "shard": "model-00002-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 2,
+            "shape": [
+              24
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 24,
+            "sample": "layers.0.hc_attn_base",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 2,
+            "shape": [
+              24
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 24,
+            "sample": "layers.0.hc_ffn_base",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 2,
+            "shape": [
+              24,
+              20480
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 491520,
+            "sample": "layers.0.hc_attn_fn",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 2,
+            "shape": [
+              3
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 3,
+            "sample": "layers.0.hc_attn_scale",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 2,
+            "shape": [
+              24,
+              20480
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 491520,
+            "sample": "layers.0.hc_ffn_fn",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 2,
+            "shape": [
+              3
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 3,
+            "sample": "layers.0.hc_ffn_scale",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 2,
+            "shape": [
+              64
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 64,
+            "sample": "layers.0.attn.attn_sink",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 2,
+            "shape": [
+              1280,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 6553600,
+            "sample": "layers.0.attn.wq_a.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 2,
+            "shape": [
+              32768,
+              1280
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 41943040,
+            "sample": "layers.0.attn.wq_b.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 2,
+            "shape": [
+              1280
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1280,
+            "sample": "layers.0.attn.q_norm.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 2,
+            "shape": [
+              8192,
+              4096
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 33554432,
+            "sample": "layers.0.attn.wo_a.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 2,
+            "shape": [
+              512,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 2621440,
+            "sample": "layers.0.attn.wkv.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 2,
+            "shape": [
+              512
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 512,
+            "sample": "layers.0.attn.kv_norm.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 2,
+            "shape": [
+              5120,
+              8192
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 41943040,
+            "sample": "layers.0.attn.wo_b.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 2,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "layers.0.attn_norm.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 2,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "layers.0.ffn_norm.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 2,
+            "shape": [
+              2304,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.0.ffn.shared_experts.w1.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 2,
+            "shape": [
+              2304,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.0.ffn.shared_experts.w3.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 2,
+            "shape": [
+              5120,
+              2304
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.0.ffn.shared_experts.w2.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 2,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "layers.0.ffn.gate.bias",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 2,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "layers.0.ffn.gate.bias_vl",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 2,
+            "shape": [
+              384,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1966080,
+            "sample": "layers.0.ffn.gate.weight",
+            "shard": "model-00003-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 4,
+            "shape": [
+              24
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 24,
+            "sample": "layers.24.hc_attn_base",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 4,
+            "shape": [
+              24
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 24,
+            "sample": "layers.24.hc_ffn_base",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 4,
+            "shape": [
+              24,
+              20480
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 491520,
+            "sample": "layers.24.hc_attn_fn",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 4,
+            "shape": [
+              3
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 3,
+            "sample": "layers.24.hc_attn_scale",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 4,
+            "shape": [
+              24,
+              20480
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 491520,
+            "sample": "layers.24.hc_ffn_fn",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 4,
+            "shape": [
+              3
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 3,
+            "sample": "layers.24.hc_ffn_scale",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 4,
+            "shape": [
+              64
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 64,
+            "sample": "layers.24.attn.attn_sink",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 4,
+            "shape": [
+              1280,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 6553600,
+            "sample": "layers.24.attn.wq_a.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 4,
+            "shape": [
+              32768,
+              1280
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 41943040,
+            "sample": "layers.24.attn.wq_b.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 4,
+            "shape": [
+              1280
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1280,
+            "sample": "layers.24.attn.q_norm.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 4,
+            "shape": [
+              8192,
+              4096
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 33554432,
+            "sample": "layers.24.attn.wo_a.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 4,
+            "shape": [
+              512,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 2621440,
+            "sample": "layers.24.attn.wkv.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 4,
+            "shape": [
+              512
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 512,
+            "sample": "layers.24.attn.kv_norm.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 4,
+            "shape": [
+              4096,
+              1280
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 5242880,
+            "sample": "layers.24.attn.indexer.wq_b.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 4,
+            "shape": [
+              32,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 163840,
+            "sample": "layers.24.attn.indexer.weights_proj.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 4,
+            "shape": [
+              5120,
+              8192
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 41943040,
+            "sample": "layers.24.attn.wo_b.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 4,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "layers.24.attn_norm.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 4,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "layers.24.ffn_norm.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 4,
+            "shape": [
+              2304,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.24.ffn.shared_experts.w1.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 4,
+            "shape": [
+              2304,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.24.ffn.shared_experts.w3.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 4,
+            "shape": [
+              5120,
+              2304
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.24.ffn.shared_experts.w2.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 4,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "layers.24.ffn.gate.bias",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 4,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "layers.24.ffn.gate.bias_vl",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 4,
+            "shape": [
+              384,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1966080,
+            "sample": "layers.24.ffn.gate.weight",
+            "shard": "model-00027-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "norm.weight",
+            "shard": "model-00043-of-00048.safetensors"
+          },
+          {
+            "part": "embedding",
+            "multiplicity": 1,
+            "shape": [
+              129280,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 661913600,
+            "sample": "head.weight",
+            "shard": "model-00043-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              24
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 24,
+            "sample": "layers.20.hc_attn_base",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              24
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 24,
+            "sample": "layers.20.hc_ffn_base",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              24,
+              20480
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 491520,
+            "sample": "layers.20.hc_attn_fn",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              3
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 3,
+            "sample": "layers.20.hc_attn_scale",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              24,
+              20480
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 491520,
+            "sample": "layers.20.hc_ffn_fn",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              3
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 3,
+            "sample": "layers.20.hc_ffn_scale",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              64
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 64,
+            "sample": "layers.20.attn.attn_sink",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 6553600,
+            "sample": "layers.20.attn.wq_a.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              32768,
+              1280
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 41943040,
+            "sample": "layers.20.attn.wq_b.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              1280
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1280,
+            "sample": "layers.20.attn.q_norm.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              8192,
+              4096
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 33554432,
+            "sample": "layers.20.attn.wo_a.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              512,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 2621440,
+            "sample": "layers.20.attn.wkv.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              512
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 512,
+            "sample": "layers.20.attn.kv_norm.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              512,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2621440,
+            "sample": "layers.20.attn.compressor.wkv.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              512
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 512,
+            "sample": "layers.20.attn.compressor.norm.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              4096,
+              1280
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 5242880,
+            "sample": "layers.20.attn.indexer.wq_b.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              32,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 163840,
+            "sample": "layers.20.attn.indexer.weights_proj.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              128,
+              512
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 65536,
+            "sample": "layers.20.attn.indexer.wk.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              128
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 128,
+            "sample": "layers.20.attn.indexer.k_norm.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 1,
+            "shape": [
+              5120,
+              8192
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 41943040,
+            "sample": "layers.20.attn.wo_b.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "layers.20.attn_norm.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 5120,
+            "sample": "layers.20.ffn_norm.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 1,
+            "shape": [
+              2304,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.20.ffn.shared_experts.w1.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 1,
+            "shape": [
+              2304,
+              5120
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.20.ffn.shared_experts.w3.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 1,
+            "shape": [
+              5120,
+              2304
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 11796480,
+            "sample": "layers.20.ffn.shared_experts.w2.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 1,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "layers.20.ffn.gate.bias",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "layers.20.ffn.gate.bias_vl",
+            "shard": "model-00023-of-00048.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 1,
+            "shape": [
+              384,
+              5120
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1966080,
+            "sample": "layers.20.ffn.gate.weight",
+            "shard": "model-00023-of-00048.safetensors"
+          }
+        ]
+      }
+    },
+    "k31": {
+      "complete": true,
+      "parts": [
+        {
+          "key": "attention",
+          "total": 36.369321216,
+          "active": 36.369321216
+        },
+        {
+          "key": "dense",
+          "total": 0.726663168,
+          "active": 0.726663168
+        },
+        {
+          "key": "routed",
+          "total": 2722.740830208,
+          "active": 48.620371968
+        },
+        {
+          "key": "shared",
+          "total": 12.155092992,
+          "active": 12.155092992
+        },
+        {
+          "key": "router",
+          "total": 0.590955008,
+          "active": 0.590955008
+        },
+        {
+          "key": "embedding",
+          "total": 2.34881024,
+          "active": 2.34881024
+        },
+        {
+          "key": "other",
+          "total": 4.731331584,
+          "active": 4.731331584
+        }
+      ],
+      "total": 2779.663004416,
+      "active": 105.54254617600002,
+      "method": "按权重形状核算",
+      "note": "依据官方权重清单和抽样张量形状，按实际层与专家数量核算语言主干；同一结构复用形状，并检查已读取样本的一致性。量化尺度、位置频率等运行缓冲不计入模型参数；MTP、视觉模块和条件记忆单列。FP4 专家按配置验证逻辑维度。激活按 Top-K 路由比例及完整非路由矩阵估算，属于参数口径，不是 FLOPs；与官方规模分别展示。",
+      "weightIndexSource": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/model.safetensors.index.json",
+      "evidence": {
+        "indexTensors": 249876,
+        "shapeTemplates": 66,
+        "headerShards": 4,
+        "templates": [
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              128,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 917504,
+            "sample": "language_model.model.layers.8.self_attn.f_a_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              12288,
+              128
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1572864,
+            "sample": "language_model.model.layers.8.self_attn.f_b_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              12288,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 88080384,
+            "sample": "language_model.model.layers.8.self_attn.g_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              128
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 128,
+            "sample": "language_model.model.layers.8.self_attn.o_norm.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              7168,
+              12288
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 88080384,
+            "sample": "language_model.model.layers.8.self_attn.o_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              33792,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 242221056,
+            "sample": "language_model.model.layers.0.mlp.gate_proj.weight",
+            "shard": "model-00001-of-000096.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              7168,
+              33792
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 242221056,
+            "sample": "language_model.model.layers.0.mlp.down_proj.weight",
+            "shard": "model-00001-of-000096.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              33792,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 242221056,
+            "sample": "language_model.model.layers.0.mlp.up_proj.weight",
+            "shard": "model-00001-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 69,
+            "shape": [
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.layers.8.input_layernorm.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 69,
+            "shape": [
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.layers.8.post_attention_layernorm.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              128
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 128,
+            "sample": "language_model.model.layers.8.self_attn.A_log",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 69,
+            "shape": [
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.layers.8.self_attention_res_norm.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 69,
+            "shape": [
+              1,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.layers.8.self_attention_res_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 69,
+            "shape": [
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.layers.8.mlp_res_norm.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 69,
+            "shape": [
+              1,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.layers.8.mlp_res_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              12288
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 12288,
+            "sample": "language_model.model.layers.8.self_attn.dt_bias",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              12288,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 88080384,
+            "sample": "language_model.model.layers.8.self_attn.q_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              12288,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 88080384,
+            "sample": "language_model.model.layers.8.self_attn.k_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              12288,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 88080384,
+            "sample": "language_model.model.layers.8.self_attn.v_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              12288,
+              1,
+              4
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 49152,
+            "sample": "language_model.model.layers.8.self_attn.q_conv1d.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              12288,
+              1,
+              4
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 49152,
+            "sample": "language_model.model.layers.8.self_attn.k_conv1d.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              12288,
+              1,
+              4
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 49152,
+            "sample": "language_model.model.layers.8.self_attn.v_conv1d.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 69,
+            "shape": [
+              96,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 688128,
+            "sample": "language_model.model.layers.8.self_attn.b_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "routed",
+            "multiplicity": 82432,
+            "shape": [
+              3072,
+              1792
+            ],
+            "dtype": "U8",
+            "logicalPerTensor": 11010048,
+            "sample": "language_model.model.layers.8.block_sparse_moe.experts.99.w1.weight_packed",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "routed",
+            "multiplicity": 82432,
+            "shape": [
+              3072,
+              1792
+            ],
+            "dtype": "U8",
+            "logicalPerTensor": 11010048,
+            "sample": "language_model.model.layers.8.block_sparse_moe.experts.99.w3.weight_packed",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "routed",
+            "multiplicity": 82432,
+            "shape": [
+              3584,
+              1536
+            ],
+            "dtype": "U8",
+            "logicalPerTensor": 11010048,
+            "sample": "language_model.model.layers.8.block_sparse_moe.experts.99.w2.weight_packed",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              576,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 4128768,
+            "sample": "language_model.model.layers.11.self_attn.kv_a_proj_with_mqa.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              1536,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 11010048,
+            "sample": "language_model.model.layers.11.self_attn.q_a_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              18432,
+              1536
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 28311552,
+            "sample": "language_model.model.layers.11.self_attn.q_b_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              24576,
+              512
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 12582912,
+            "sample": "language_model.model.layers.11.self_attn.kv_b_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              12288,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 88080384,
+            "sample": "language_model.model.layers.11.self_attn.g_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              7168,
+              12288
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 88080384,
+            "sample": "language_model.model.layers.11.self_attn.o_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              1536
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1536,
+            "sample": "language_model.model.layers.11.self_attn.q_a_layernorm.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              512
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 512,
+            "sample": "language_model.model.layers.11.self_attn.kv_a_layernorm.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              4096,
+              1536
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 6291456,
+            "sample": "language_model.model.layers.11.self_attn.indexer.wq_b.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              128,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 917504,
+            "sample": "language_model.model.layers.11.self_attn.indexer.wk.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              128
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 128,
+            "sample": "language_model.model.layers.11.self_attn.indexer.k_norm.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              128
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 128,
+            "sample": "language_model.model.layers.11.self_attn.indexer.k_norm.bias",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 24,
+            "shape": [
+              32,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 229376,
+            "sample": "language_model.model.layers.11.self_attn.indexer.weights_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 24,
+            "shape": [
+              896
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 896,
+            "sample": "language_model.model.layers.11.block_sparse_moe.gate.e_score_correction_bias",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 24,
+            "shape": [
+              896,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 6422528,
+            "sample": "language_model.model.layers.11.block_sparse_moe.gate.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 24,
+            "shape": [
+              3584,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 25690112,
+            "sample": "language_model.model.layers.11.block_sparse_moe.routed_expert_down_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 24,
+            "shape": [
+              7168,
+              3584
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 25690112,
+            "sample": "language_model.model.layers.11.block_sparse_moe.routed_expert_up_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 24,
+            "shape": [
+              3584
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3584,
+            "sample": "language_model.model.layers.11.block_sparse_moe.routed_expert_norm.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 24,
+            "shape": [
+              6144,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 44040192,
+            "sample": "language_model.model.layers.11.block_sparse_moe.shared_experts.gate_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 24,
+            "shape": [
+              7168,
+              6144
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 44040192,
+            "sample": "language_model.model.layers.11.block_sparse_moe.shared_experts.down_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 24,
+            "shape": [
+              6144,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 44040192,
+            "sample": "language_model.model.layers.11.block_sparse_moe.shared_experts.up_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 24,
+            "shape": [
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.layers.11.input_layernorm.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 24,
+            "shape": [
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.layers.11.post_attention_layernorm.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 24,
+            "shape": [
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.layers.11.self_attention_res_norm.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 24,
+            "shape": [
+              1,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.layers.11.self_attention_res_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 24,
+            "shape": [
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.layers.11.mlp_res_norm.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 24,
+            "shape": [
+              1,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.layers.11.mlp_res_proj.weight",
+            "shard": "model-00012-of-000096.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 68,
+            "shape": [
+              896
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 896,
+            "sample": "language_model.model.layers.8.block_sparse_moe.gate.e_score_correction_bias",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 68,
+            "shape": [
+              896,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 6422528,
+            "sample": "language_model.model.layers.8.block_sparse_moe.gate.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 68,
+            "shape": [
+              3584,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 25690112,
+            "sample": "language_model.model.layers.8.block_sparse_moe.routed_expert_down_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 68,
+            "shape": [
+              7168,
+              3584
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 25690112,
+            "sample": "language_model.model.layers.8.block_sparse_moe.routed_expert_up_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 68,
+            "shape": [
+              3584
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 3584,
+            "sample": "language_model.model.layers.8.block_sparse_moe.routed_expert_norm.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 68,
+            "shape": [
+              6144,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 44040192,
+            "sample": "language_model.model.layers.8.block_sparse_moe.shared_experts.gate_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 68,
+            "shape": [
+              7168,
+              6144
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 44040192,
+            "sample": "language_model.model.layers.8.block_sparse_moe.shared_experts.down_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "shared",
+            "multiplicity": 68,
+            "shape": [
+              6144,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 44040192,
+            "sample": "language_model.model.layers.8.block_sparse_moe.shared_experts.up_proj.weight",
+            "shard": "model-00009-of-000096.safetensors"
+          },
+          {
+            "part": "embedding",
+            "multiplicity": 1,
+            "shape": [
+              163840,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1174405120,
+            "sample": "language_model.lm_head.weight",
+            "shard": "model-00094-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.norm.weight",
+            "shard": "model-00094-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.output_attn_res_norm.weight",
+            "shard": "model-00094-of-000096.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 7168,
+            "sample": "language_model.model.output_attn_res_proj.weight",
+            "shard": "model-00094-of-000096.safetensors"
+          },
+          {
+            "part": "embedding",
+            "multiplicity": 1,
+            "shape": [
+              163840,
+              7168
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1174405120,
+            "sample": "language_model.model.embed_tokens.weight",
+            "shard": "model-00094-of-000096.safetensors"
+          }
+        ]
+      }
+    },
+    "mimo26": {
+      "complete": true,
+      "parts": [
+        {
+          "key": "attention",
+          "total": 18.71708928,
+          "active": 18.71708928
+        },
+        {
+          "key": "dense",
+          "total": 0.301989888,
+          "active": 0.301989888
+        },
+        {
+          "key": "routed",
+          "total": 1000.190509056,
+          "active": 20.837302272
+        },
+        {
+          "key": "shared",
+          "total": 0,
+          "active": 0
+        },
+        {
+          "key": "router",
+          "total": 0.16281792,
+          "active": 0.16281792
+        },
+        {
+          "key": "embedding",
+          "total": 1.874853888,
+          "active": 1.874853888
+        },
+        {
+          "key": "other",
+          "total": 0.027080704,
+          "active": 0.027080704
+        }
+      ],
+      "total": 1021.2743407359999,
+      "active": 41.921133952,
+      "method": "按权重形状核算",
+      "note": "依据官方权重清单和抽样张量形状，按实际层与专家数量核算语言主干；同一结构复用形状，并检查已读取样本的一致性。量化尺度、位置频率等运行缓冲不计入模型参数；MTP、视觉模块和条件记忆单列。FP4 专家按配置验证逻辑维度。激活按 Top-K 路由比例及完整非路由矩阵估算，属于参数口径，不是 FLOPs；与官方规模分别展示。",
+      "weightIndexSource": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD/blob/main/model.safetensors.index.json",
+      "evidence": {
+        "indexTensors": 79992,
+        "shapeTemplates": 42,
+        "headerShards": 2,
+        "templates": [
+          {
+            "part": "embedding",
+            "multiplicity": 1,
+            "shape": [
+              152576,
+              6144
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 937426944,
+            "sample": "lm_head.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "embedding",
+            "multiplicity": 1,
+            "shape": [
+              152576,
+              6144
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 937426944,
+            "sample": "model.embed_tokens.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 10,
+            "shape": [
+              6144
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 6144,
+            "sample": "model.layers.7.input_layernorm.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              6144,
+              16384
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 100663296,
+            "sample": "model.layers.0.mlp.down_proj.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              16384,
+              6144
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 100663296,
+            "sample": "model.layers.0.mlp.gate_proj.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "dense",
+            "multiplicity": 1,
+            "shape": [
+              16384,
+              6144
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 100663296,
+            "sample": "model.layers.0.mlp.up_proj.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 10,
+            "shape": [
+              6144
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 6144,
+            "sample": "model.layers.7.post_attention_layernorm.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 10,
+            "shape": [
+              6144,
+              16384
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 100663296,
+            "sample": "model.layers.7.self_attn.o_proj.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 10,
+            "shape": [
+              27136,
+              6144
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 166723584,
+            "sample": "model.layers.7.self_attn.qkv_proj.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 60,
+            "shape": [
+              6144
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 6144,
+            "sample": "model.layers.9.input_layernorm.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "routed",
+            "multiplicity": 26496,
+            "shape": [
+              6144,
+              1024
+            ],
+            "dtype": "U8",
+            "logicalPerTensor": 12582912,
+            "sample": "model.layers.9.mlp.experts.2.down_proj.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "routed",
+            "multiplicity": 26496,
+            "shape": [
+              2048,
+              3072
+            ],
+            "dtype": "U8",
+            "logicalPerTensor": 12582912,
+            "sample": "model.layers.9.mlp.experts.2.gate_proj.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "routed",
+            "multiplicity": 26496,
+            "shape": [
+              2048,
+              3072
+            ],
+            "dtype": "U8",
+            "logicalPerTensor": 12582912,
+            "sample": "model.layers.9.mlp.experts.2.up_proj.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 60,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "model.layers.9.mlp.gate.e_score_correction_bias",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 60,
+            "shape": [
+              384,
+              6144
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2359296,
+            "sample": "model.layers.9.mlp.gate.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 60,
+            "shape": [
+              6144
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 6144,
+            "sample": "model.layers.9.post_attention_layernorm.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 60,
+            "shape": [
+              128
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 128,
+            "sample": "model.layers.9.self_attn.attention_sink_bias",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 60,
+            "shape": [
+              6144,
+              16384
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 100663296,
+            "sample": "model.layers.9.self_attn.o_proj.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "attention",
+            "multiplicity": 60,
+            "shape": [
+              27136,
+              6144
+            ],
+            "dtype": "F8_E4M3",
+            "logicalPerTensor": 166723584,
+            "sample": "model.layers.9.self_attn.qkv_proj.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 9,
+            "shape": [
+              384
+            ],
+            "dtype": "F32",
+            "logicalPerTensor": 384,
+            "sample": "model.layers.7.mlp.gate.e_score_correction_bias",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "router",
+            "multiplicity": 9,
+            "shape": [
+              384,
+              6144
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 2359296,
+            "sample": "model.layers.7.mlp.gate.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              6144
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 6144,
+            "sample": "model.norm.weight",
+            "shard": "model_pp0_ep0_shard0.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.0.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.1.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.10.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.11.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.12.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.13.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.14.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.15.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.16.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.17.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.18.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.19.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.2.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.3.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.4.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.5.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.6.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.7.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.8.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          },
+          {
+            "part": "other",
+            "multiplicity": 1,
+            "shape": [
+              1280,
+              1024
+            ],
+            "dtype": "BF16",
+            "logicalPerTensor": 1310720,
+            "sample": "speech_embeddings.9.weight",
+            "shard": "model_pp0_ep0_shard1.safetensors"
+          }
+        ]
+      }
+    }
+  }
+}

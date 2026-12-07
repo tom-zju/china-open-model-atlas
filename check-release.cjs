@@ -1,0 +1,97 @@
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),vm=require('node:vm'),os=require('node:os');
+const {createHash}=require('node:crypto');
+const root=path.join(__dirname,'dist');
+function assert(value,message){if(!value)throw Error(message);}
+async function main(){
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,'release-manifest.json'),'utf8'));
+  const expected=new Set([...manifest.files.map(file=>file.name),'release-manifest.json']);
+  for(const name of fs.readdirSync(root))assert(expected.has(name),'Unexpected published file '+name);
+  for(const file of manifest.files){
+    const body=fs.readFileSync(path.join(root,file.name));
+    assert(body.length===file.bytes,'Size mismatch '+file.name);
+    assert(createHash('sha256').update(body).digest('hex')===file.sha256,'Checksum mismatch '+file.name);
+    if(file.name.endsWith('.js'))new vm.Script(body.toString('utf8'),{filename:file.name});
+    assert(!/C:[\\/]Users[\\/]|C:[\\/]AI_study[\\/]|127\.0\.0\.1:4173/.test(body.toString('utf8')),'Local path leaked into '+file.name);
+  }
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  for(const [,url] of html.matchAll(/(?:src|href)="([^"#]+)"/g)){
+    if(!/^https?:/.test(url))assert(fs.existsSync(path.join(root,url)),'Missing page asset '+url);
+  }
+  const sandbox={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'data.js'),'utf8'),sandbox);
+  assert(sandbox.window.ATLAS.models.length===35,'Model snapshot incomplete');
+  assert(fs.readFileSync(path.join(root,'_headers'),'utf8').includes("script-src 'self'"),'Deployment headers missing');
+  console.log('PASS: release whitelist, checksums, scripts, linked assets, 35-model data snapshot and absence of local paths.');
+  if(!process.argv.includes('--browser'))return;
+  let playwright;
+  try{playwright=require('playwright');}catch{
+    const bundled=path.join(os.homedir(),'.cache','codex-runtimes','codex-primary-runtime','dependencies','node','node_modules','playwright');
+    try{playwright=require(process.env.MODEL_ATLAS_PLAYWRIGHT_PATH||bundled);}catch{throw Error('Browser checks require Playwright. Install it or set MODEL_ATLAS_PLAYWRIGHT_PATH.');}
+  }
+  const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8'};
+  const csp=fs.readFileSync(path.join(root,'_headers'),'utf8').split('\n').find(line=>line.includes('Content-Security-Policy:')).split('Content-Security-Policy:')[1].trim();
+  const server=http.createServer((req,res)=>{
+    const pathname=new URL(req.url,'http://localhost').pathname;
+    const name=pathname==='/'?'index.html':pathname.slice(1);
+    if(!expected.has(name)){res.writeHead(404);return res.end('Not found');}
+    res.writeHead(200,{'Content-Type':mime[path.extname(name)]||'text/plain','Content-Security-Policy':csp});
+    res.end(fs.readFileSync(path.join(root,name)));
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const url=`http://127.0.0.1:${server.address().port}`;
+  let browser;
+  try{
+    browser=await playwright.chromium.launch({headless:true,...(process.env.MODEL_ATLAS_BROWSER_CHANNEL?{channel:process.env.MODEL_ATLAS_BROWSER_CHANNEL}:{})});
+    const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'}),errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+    page.on('response',response=>{if(response.url().startsWith(url)&&response.status()>=400)errors.push(response.url());});
+    for(const route of ['overview','architecture','architecture-compare','mechanisms','parameters','spectrum','lineage','deployment','sources']){
+      await page.goto(`${url}/#${route}?model=ds-v3`);await page.waitForSelector('#main h1');
+      assert((await page.locator('#main').innerText()).length>100,'Empty deployed route '+route);
+    }
+    await page.goto(`${url}/#mechanisms?model=ds-v3`);
+    assert(await page.locator('[data-mech-row]').count()===15,'Published mechanism table incomplete');
+    await page.locator('[data-mech-preset="linear"]').click();
+    assert((await page.locator('.mech-compare-cards').innerText()).includes('Lightning'),'Published mechanism selection failed');
+    for(const id of ['mla','dsa','csa2'])await page.locator(`.mech-selection [data-mech-toggle="${id}"]`).click();
+    assert(await page.locator('[data-mech-compared]').count()===6,'Published six-mechanism comparison failed');
+    assert(await page.locator('.mech-compare-card').count()===0,'Published comparison did not switch to table');
+    await page.reload();await page.waitForSelector('.mech-wide-table');
+    assert(await page.locator('[data-mech-compared]').count()===6,'Published six picks not restored');
+    await page.setViewportSize({width:390,height:844});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Published comparison overflows mobile viewport');
+    assert(await page.locator('.mech-wide-wrap').evaluate(e=>e.scrollWidth>e.clientWidth),'Published wide comparison not scrollable');
+    await page.setViewportSize({width:1440,height:1000});
+    await page.locator('[data-mech-number="context"]').fill('16384');
+    assert(await page.evaluate(()=>window.MECHANISM_ENGINE.calculate(window.MECHANISMS.state.lab).memory.state===window.MECHANISM_ENGINE.calculate().memory.state),'Published state formula failed');
+    await page.goto(`${url}/#deployment?deployModel=k31&hardware=b300`);
+    await page.waitForSelector('.v5-hero');
+    await page.locator('[data-theory-map]').click();
+    await page.waitForSelector('.v5-map',{timeout:60000});
+    assert(await page.locator('[data-theory-cell]').count()===21,'Production worker map incomplete');
+    const calculationDownload=page.waitForEvent('download');
+    await page.locator('[data-theory-bundle]').click();
+    const bundle=await calculationDownload;
+    assert(bundle.suggestedFilename()==='model-atlas-calculation-v5.zip','Production calculation bundle missing');
+    await page.goto(`${url}/#lineage?model=kimi-k3`);
+    await page.locator('[data-lineage-node="kimi-k3"] [data-lineage-term="stable-latent-moe"]').click();
+    await page.waitForSelector('#arch-term-stable-latent-moe[open]');
+    await page.reload();await page.waitForSelector('#arch-term-stable-latent-moe[open]');
+    await page.locator('[data-lineage-return]').click();await page.waitForSelector('[data-lineage-node="kimi-k3"]');
+    await page.goto(`${url}/#overview?model=ds-v3`);
+    await page.locator('#global-search').fill('DeepSeek V3');
+    assert(await page.locator('.search-result').count()>0,'Deployed search failed');
+    await page.locator('.search-result').first().click();await page.waitForSelector('dialog[open]');
+    await page.keyboard.press('Escape');
+    for(const route of ['overview','architecture','mechanisms','parameters','spectrum','lineage','deployment']){
+      await page.setViewportSize({width:390,height:844});await page.goto(`${url}/#${route}?model=kimi-k3`);
+      await page.waitForSelector('#main h1');
+      assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)),'Mobile overflow '+route);
+    }
+    await page.locator('#theme-toggle').click();
+    assert(await page.locator('html').getAttribute('data-theme')==='dark','Deployed theme failed');
+    assert(!errors.length,'Deployment browser errors: '+errors.join('; '));
+    console.log('PASS: standalone published assets under production CSP; nine routes, V6 mechanism selection/resource formula, V5 worker map/calculation ZIP, search, detail, terminology navigation/reload/return, mobile layouts and dark mode.');
+  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+}
+main().catch(error=>{console.error(error.stack);process.exitCode=1;});

@@ -1,0 +1,17 @@
+{
+  "basis": "Official model arguments and GLM130B GEGLU/shared-output implementation",
+  "sources": [
+    "https://github.com/THUDM/GLM-130B/blob/main/configs/model_glm_130b.sh",
+    "https://github.com/THUDM/SwissArmyTransformer/blob/main/sat/model/official/glm130B_model.py"
+  ],
+  "config": {
+    "model_type": "glm130b",
+    "num_hidden_layers": 70,
+    "hidden_size": 12288,
+    "intermediate_size": 32768,
+    "vocab_size": 150528,
+    "num_attention_heads": 96,
+    "max_position_embeddings": 2048,
+    "tie_word_embeddings": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "china-open-model-atlas",
+  "version": "0.6.2",
+  "private": true,
+  "description": "中国开源模型演进地图：历史、架构、参数与部署理论计算",
+  "scripts": {
+    "start": "node server.cjs",
+    "build": "node build.mjs",
+    "test": "node check-data.cjs && node check-mechanisms.cjs && node check-theory.cjs && node check-release.cjs",
+    "test:browser": "node check-release.cjs --browser"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "playwright": "1.62.1" }
+}

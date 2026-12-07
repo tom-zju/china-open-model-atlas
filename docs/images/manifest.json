@@ -1,0 +1,31 @@
+{
+  "edition": "V6.2",
+  "snapshot": "2026-12-06",
+  "generatedAt": "2026-12-07T03:40:57.308Z",
+  "captures": [
+    {
+      "file": "evolution-panorama.png",
+      "route": "#overview?model=ds-v3&scope=key&family=all&branches=1",
+      "width": 1680,
+      "source": "actual built website"
+    },
+    {
+      "file": "deepseek-architecture.png",
+      "route": "#architecture?model=ds-v41",
+      "width": 1680,
+      "source": "actual built website"
+    },
+    {
+      "file": "qwen-architecture.png",
+      "route": "#architecture?model=qwen4",
+      "width": 1680,
+      "source": "actual built website"
+    },
+    {
+      "file": "kimi-architecture.png",
+      "route": "#architecture?model=kimi-k3",
+      "width": 1680,
+      "source": "actual built website"
+    }
+  ]
+}

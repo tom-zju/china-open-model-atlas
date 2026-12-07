@@ -4,6 +4,42 @@
 
 当前版本：V6.2。历史模型数据核验快照为 2026-12-06；部署证据另有 2026-12-07 快照。尚未提供已上线的正式网址。
 
+## 演进全景预览
+
+**先看六个家族的关键转折，再沿一条路线查看各代模块的变化。** 以下图片直接截取自 V6.2 网站，点击图片可打开原尺寸。
+
+### 六家族 · 关键里程碑
+
+沿每条轨道从左向右阅读版本、日期和关键变化；训练与模态分支另行标注。此视图显示 25 个主线节点，网站共收录 35 个代表版本与技术节点。各轨道按时间先后排列，间距不代表时间跨度或能力高低。
+
+[![中国开源模型演进全景：DeepSeek、Kimi、GLM、Qwen、MiniMax、MiMo 六条路线的关键里程碑](docs/images/evolution-panorama.png)](docs/images/evolution-panorama.png)
+
+### DeepSeek · 从注意力到专家、残差与记忆
+
+横向看版本，纵向看五类模块：注意力与缓存、前馈与专家、残差连接、计算路径、辅助与记忆。彩色边框突出相对于技术前节点的变化，训练与尺寸分支保留在同组中。
+
+[![DeepSeek 核心架构演进矩阵，覆盖 LLM、DeepSeekMoE、V2、V3、V3.2、V4 与 V4.1](docs/images/deepseek-architecture.png)](docs/images/deepseek-architecture.png)
+
+<details>
+<summary><strong>展开 Qwen 架构全景：Dense / MoE、GDN、QSA 与辅助记忆</strong></summary>
+
+同类架构采用代表版本，保留 Dense / MoE 尺寸分支；图中分别标注注意力、专家、残差及辅助模块的变化和延续。
+
+[![Qwen 核心架构演进矩阵，覆盖 Qwen、Qwen2.5、Qwen3、Next、Qwen3.5、Qwen3.8 与 Qwen4](docs/images/qwen-architecture.png)](docs/images/qwen-architecture.png)
+
+</details>
+
+<details>
+<summary><strong>展开 Kimi 架构全景：MLA、KDA、Stable LatentMoE 与 AttnRes</strong></summary>
+
+从 Moonlight、K2 到 Linear、K2.5 和 K3，分别观察全局读取、递归状态、专家组织、残差与模态模块，而不是把全部变化归结为注意力名称。
+
+[![Kimi 核心架构演进矩阵，覆盖 Moonlight、K2、Linear、K2.5 与 K3](docs/images/kimi-architecture.png)](docs/images/kimi-architecture.png)
+
+</details>
+
+图中“结构示意”“待核验”“权重待发布”保留各自含义，不构成已确认实现或性能排名。静态图片用于导览，网页可点击模块查看详细原理与来源。
+
 ## 核心内容
 
 - 演进全景与模型谱系：35 个代表版本和技术节点，区分架构、训练、模态和延续关系。
@@ -36,6 +72,8 @@ npm run test:browser
 ```
 
 Windows 如已安装 Edge，也可设置 `MODEL_ATLAS_BROWSER_CHANNEL=msedge` 后运行浏览器检查。
+
+更新 README 截图：构建完成后运行 `node docs/generate-previews.cjs`，从实际页面重新生成四张图片。截图脚本会检查六条轨道及各架构矩阵列数，确保内容完整显示；输出仅用于仓库文档，不加入网站发布包。
 
 ## Netlify 自动发布
 

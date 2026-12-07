@@ -101,6 +101,8 @@ MODEL_ATLAS_PORT=4180 npm start
 
 打开 `http://127.0.0.1:4180/`。测试与截图维护见 [开发说明](docs/DEVELOPMENT.md)。
 
+访问量与访客统计使用 [Cloudflare Web Analytics](docs/ANALYTICS.md)，仅在正式域名启用。
+
 ## Netlify 自动发布
 
 在 Netlify 导入本仓库，生产分支选 `main`。构建命令 `node build.mjs`、发布目录 `dist` 和 Node 22 已配置在 [netlify.toml](netlify.toml) 中；连接后可随分支更新自动发布。

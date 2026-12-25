@@ -48,7 +48,7 @@ charts.csa2=(()=>{
  let s=heading('CSA2：三种模式的数据所有权','依据 V4.1-Flash Figure 4；绿色 = 本层新算，蓝色 = 复用，灰色 = 不计算。');
  const widths=[246,270,270,294],xs=[60,306,576,846],rh=66,y=208;
  const rows=[['对象','Full','Reindex','Reuse'],['Main Q','本层新算','本层新算','本层新算'],['Main KV','本层新建','复用最近 Full','复用最近 Full'],['Indexer K','由 Main KV 新投影','复用最近 Full','不使用 / 不重算'],['Indexer Q / 评分','本层新算','本层新算','不计算'],['Top-K 地址','新选择','重新选择','复用最近兼容选择'],['局部 SWA KV','本层新算','本层新算','本层新算']];
- rows.forEach((r,i)=>r.forEach((t,j)=>{const fill=i===0?'#dcebdc':j===0?'#f4f5ef':t.includes('复用')?'#eaf1fa':t.includes('不计算')||t.includes('无需')?'#f0f0ed':'#eef6ee';s+=rect(xs[j],y+i*rh,widths[j]-4,rh-4,fill)+txt(xs[j]+14,y+i*rh+39,t,20);}));
+ rows.forEach((r,i)=>r.forEach((t,j)=>{const fill=i===0?'#dcebdc':j===0?'#f4f5ef':t.includes('复用')?'#eaf1fa':t.includes('不计算')||t.includes('不使用')||t.includes('无需')?'#f0f0ed':'#eef6ee';s+=rect(xs[j],y+i*rh,widths[j]-4,rh-4,fill)+txt(xs[j]+14,y+i*rh+39,t,20);}));
  return s+footer(['解码器 Full 先建候选池；后续 Reindex 仅在池内重选，不能复原被排除的历史位置。','CSA2 取消 V4 的重叠压缩和绝对位置项，允许压缩比 1；局部 SWA 不被全局共享取代。']);
 })();
 charts.ced=heading('CED：提示批量处理与逐 token 生成分开看','依据 V4.1-Flash §2.2；解码器全局 KV 来自最终编码器状态，局部状态另行建立。')+

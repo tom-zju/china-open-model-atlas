@@ -7,3 +7,7 @@
 本仓库不提供模型权重，不重新发布报告全文或整页抓取文件。配置元数据和核算记录用于说明参数与部署预算的来源，不能替代模型本身的许可证。
 
 `paper-gqa-heads.png` 是 GQA 论文（Joshua Ainslie 等，arXiv:2305.13245v3）的未修改 Figure 2，原图来源为 [arXiv HTML](https://arxiv.org/html/2305.13245v3#S2.F2)，按论文标注的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。页面附作者、版本、图号、原文及许可链接。其他中文结构图为本项目独立绘制的教学说明，注明论文依据和简化边界。
+
+本轮新增 MLA、DSA、GDN、KDA 的少量原理图引用，用于对照和解释对应机制。MLA 来自 DeepSeek-V2 Figure 3；DSA 来自 DeepSeek-V3.2 Figure 2，原图权利归 DeepSeek-AI，未声明额外再利用许可。GDN 来自 arXiv:2412.06464v1 Figure 1（CC BY 4.0）；KDA 来自 arXiv:2510.26692v1 Figure 3（CC BY-NC-ND 4.0）。PDF 图仅截取完整图形与图注，未改写图中内容；网页的中文解释单独呈现。来源、字节与校验记录见 `evidence/term-figure-sources.json`。引用不代表向使用者授予第三方原图的再利用权利。
+
+`term-*.svg` 是本项目依据所列原理资料独立绘制的教学说明，包含简化范围和来源入口；不是论文原图。原论文／报告内容与本项目绘制内容在页面中明确区分。

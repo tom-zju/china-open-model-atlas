@@ -1,0 +1,74 @@
+{
+  "figures": [
+    {
+      "term": "gqa",
+      "file": "paper-gqa-heads.png",
+      "source": "https://arxiv.org/html/2305.13245v3#S2.F2",
+      "figure": "Figure 2",
+      "license": "CC BY 4.0",
+      "dimensions": [
+        1848,
+        608
+      ],
+      "bytes": 70702,
+      "sha256": "02c3d00ec9f339211daae34392aeed850b013457b64f8088f1c5c054a5e94ab6",
+      "presentation": "Figure reproduction with source attribution"
+    },
+    {
+      "term": "mla",
+      "file": "paper-mla-original.png",
+      "source": "https://arxiv.org/html/2405.04434v5#S2.F3",
+      "figure": "Figure 3",
+      "license": "arXiv perpetual non-exclusive",
+      "dimensions": [
+        1957,
+        529
+      ],
+      "bytes": 100873,
+      "sha256": "4595663dfc123e89769ebefd6f59fdf38f10d7d7d980d29c35af600e3dc03f9b",
+      "presentation": "Figure reproduction with source attribution"
+    },
+    {
+      "term": "dsa",
+      "file": "paper-dsa-original.png",
+      "source": "https://arxiv.org/html/2512.02556v1#S2.F2",
+      "figure": "Figure 2",
+      "license": "arXiv perpetual non-exclusive",
+      "dimensions": [
+        1200,
+        773
+      ],
+      "bytes": 142491,
+      "sha256": "8365de9cf256ec7d152351f98c8823ea110a0f19bcf82dc860749c16250876c2",
+      "presentation": "Figure reproduction with source attribution"
+    },
+    {
+      "term": "gdn",
+      "file": "paper-gdn-original.png",
+      "source": "https://arxiv.org/html/2412.06464v1#S3.F1",
+      "figure": "Figure 1",
+      "license": "CC BY 4.0",
+      "dimensions": [
+        808,
+        531
+      ],
+      "bytes": 94380,
+      "sha256": "0e6fdd008a181c5ab66161f942541e403eb3ce37009cc5424b79546555722273",
+      "presentation": "Unaltered diagram content; PDF figures show figure and caption only"
+    },
+    {
+      "term": "kda",
+      "file": "paper-kda-original.png",
+      "source": "https://arxiv.org/html/2510.26692v1#S3.F3",
+      "figure": "Figure 3",
+      "license": "CC BY-NC-ND 4.0",
+      "dimensions": [
+        942,
+        780
+      ],
+      "bytes": 100487,
+      "sha256": "389b986baabc6f54cd608fec7afd421f22b05043ff63d56108d54b54ec6de3f3",
+      "presentation": "Unaltered diagram content; PDF figures show figure and caption only"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),http=require('node:http');
 const root=__dirname, ctx={window:{},document:{addEventListener(){}}};
-for(const file of ['data.js','architecture-principles.js','architecture-samples.js','architecture-terms.js','parameter-display.js','architecture.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),ctx);
+for(const file of ['data.js','architecture-principles.js','architecture-samples.js','architecture-catalog.js','architecture-terms.js','parameter-display.js','architecture.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),ctx);
 const {samples,render}=ctx.window.ARCHITECTURE_SAMPLES;
 const ids=['gqa','mla','dsa','gdn','kda'];
 assert.deepEqual(Object.keys(samples),ids);
@@ -63,7 +63,7 @@ async function browserCheck(){
    assert.equal(await term.locator('[data-term-sample]').count(),1);assert(await page.locator('[data-lineage-return]').count());
    await term.locator('.term-formula summary').click();assert((await term.locator('.term-formula').innerText()).includes(samples[id].formulas[0]));
    await term.locator('.term-paper summary').click();assert(await term.locator(`a[href="${samples[id].paper.url+samples[id].paper.figure}"]`).count());
-   if(id==='gqa'){await page.waitForFunction(()=>document.querySelector('.term-evidence img')?.complete);assert.equal(await term.locator('img').evaluate(img=>img.naturalWidth),1848);}
+   if(id==='gqa'){await term.locator('.term-original-figure img').scrollIntoViewIfNeeded();await term.locator('.term-original-figure img').evaluate(img=>img.decode());assert.equal(await term.locator('img').evaluate(img=>img.naturalWidth),1848);}
    await term.locator('.term-paper summary').click();await term.locator('.term-formula summary').click();
    await term.locator('.term-sample').screenshot({path:path.join(shots,id+'-desktop.png')});
    await page.reload();await page.waitForSelector(`#arch-term-${id}[open]`);
@@ -80,7 +80,7 @@ async function browserCheck(){
    for(const [id,model] of pairs){await page.goto(`${base}/#architecture?model=${model}&term=${id}`);await page.waitForSelector(`#arch-term-${id}[open]`);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${id} overflow at ${width}`);if(width===390)await page.locator(`#arch-term-${id} .term-sample`).screenshot({path:path.join(shots,id+'-mobile.png')});}
   }
   await page.setViewportSize({width:1440,height:1080});await page.locator('#theme-toggle').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await page.locator('#arch-term-kda .term-sample').screenshot({path:path.join(shots,'kda-dark.png')});
-  await page.goto(`${base}/#architecture?model=ds-v3&term=moe`);await page.waitForSelector('#arch-term-moe[open]');assert.equal(await page.locator('#arch-term-moe .arch-term-flow').count(),1);
+  await page.goto(`${base}/#architecture?model=ds-v3&term=moe`);await page.waitForSelector('#arch-term-moe[open]');assert.equal(await page.locator('#arch-term-moe [data-term-catalog]').count(),1);
   assert.deepEqual(errors,[]);console.log('PASS sample browser: production CSP, five deep links, original PNG, GQA/DSA controls, refresh, cross-family links, return highlighting, existing terms, 390/768/1440 layouts and dark mode. Screenshots: '+shots);
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }

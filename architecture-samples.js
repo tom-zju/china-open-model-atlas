@@ -116,11 +116,22 @@
   function stateDiagram(id) {
     return `<div class="term-gate-comparison"><div class="${id==='gdn'?'is-current':''}"><h4>GDN · 每头一个遗忘标量</h4>${gateGrid(false)}</div><div class="${id==='kda'?'is-current':''}"><h4>KDA · 每头一个键维度向量</h4>${gateGrid(true)}</div></div><p class="term-diagram-reading">色块深浅只演示旧状态保留比例，数字为手填例子，不是学习到的模型门控。</p><div class="term-state-flow">${box('衰减旧状态 S̄','GDN：αSprev；KDA：Diag(α)Sprev')}${box('预测误差 e','当前值 v − 旧预测 S̄ᵀk')}${box('Delta 修正','S = S̄ + βkeᵀ')}${box('查询读出','o = Sᵀq')}</div>`;
   }
+  const figureMeta={
+    gqa:{file:'paper-gqa-heads.png',width:1848,height:608,license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/'},
+    mla:{file:'paper-mla-original.png',width:1957,height:529,license:'权利归 DeepSeek-AI；用于解释 MLA 的图示引用'},
+    dsa:{file:'paper-dsa-original.png',width:1200,height:773,license:'权利归 DeepSeek-AI；用于解释 DSA 的图示引用'},
+    gdn:{file:'paper-gdn-original.png',width:808,height:531,license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/'},
+    kda:{file:'paper-kda-original.png',width:942,height:780,license:'CC BY-NC-ND 4.0',licenseUrl:'https://creativecommons.org/licenses/by-nc-nd/4.0/'}
+  };
+  function originalFigure(id){
+    const s=samples[id],m=figureMeta[id],p=s.paper;
+    return `<figure class="term-original-figure"><div class="term-original-heading"><h4>论文原图 · ${esc(p.figureLabel)}</h4><a href="${m.file}" target="_blank" rel="noopener noreferrer">打开高清原图 ↗</a></div><a class="term-figure-link" href="${m.file}" target="_blank" rel="noopener noreferrer" aria-label="查看 ${id.toUpperCase()} 论文高清图"><img src="${m.file}" width="${m.width}" height="${m.height}" loading="lazy" alt="${esc(id.toUpperCase()+' · '+p.figureLabel+'。'+p.figureNote)}"></a><figcaption>${esc(p.figureNote)}<br>原图内容未改写 · ${esc(p.author)} · <a href="${p.url+p.figure}" target="_blank" rel="noopener noreferrer">${esc(p.version)} · ${esc(p.figureLabel)} ↗</a><br>${m.licenseUrl?`<a href="${m.licenseUrl}" target="_blank" rel="noopener noreferrer">${esc(m.license)}</a>`:esc(m.license)}</figcaption></figure>`;
+  }
   function render(id) {
     const s=samples[id]; if(!s) return '';
     const p=s.paper;
     const diagram=id==='gqa'?gqaDiagram():id==='mla'?mlaDiagram():id==='dsa'?dsaDiagram():stateDiagram(id);
-    return `<div class="term-sample" data-term-sample="${id}"><div class="term-sample-heading"><span class="eyebrow">结构图解 / ${esc(s.axis)}</span><h3>${esc(s.title)}</h3></div><figure class="term-visual">${diagram}<figcaption>独立绘制的中文教学示意，依据下方论文；省略外围投影和执行细节。</figcaption></figure><details class="term-formula"><summary>展开公式、符号与核算口径</summary><div class="term-formula-lines">${s.formulas.map(f=>`<code>${esc(f)}</code>`).join('')}</div><p>${esc(s.symbols)}</p><p>${esc(s.formulaNote)}</p></details><div class="term-example"><span class="eyebrow">具体例子 / 条件与结果一起读</span><p>${esc(s.example)}</p></div><details class="term-paper"><summary>论文图与证据 · ${esc(p.figureLabel)}</summary><div class="term-evidence"><h4>${esc(p.name)}</h4><p>${esc(p.author)} · ${esc(p.version)}</p><div class="row"><a href="${p.url+p.section}" target="_blank" rel="noopener noreferrer">机制原理 ↗</a><a href="${p.url+p.figure}" target="_blank" rel="noopener noreferrer">原论文 ${esc(p.figureLabel)} ↗</a></div><p>${esc(p.figureNote)}</p>${p.image?`<a href="${p.image}" target="_blank" rel="noopener noreferrer" aria-label="打开 GQA 原论文高清图"><img src="${p.image}" loading="lazy" alt="GQA 论文 Figure 2：MHA 每个查询头有独立键和值，GQA 按组共享，MQA 全部共享一组" width="1848" height="608"></a><p class="term-paper-credit">原图未修改 · ${esc(p.author)} · ${esc(p.version)} Figure 2 · <a href="${p.licenseUrl}" target="_blank" rel="noopener noreferrer">${p.license}</a></p>`:''}<h4>模型应用与配置</h4><a href="${s.application.url}" target="_blank" rel="noopener noreferrer">${esc(s.application.name)} ↗</a><p>${esc(s.application.note)}</p></div></details><details class="term-misreading"><summary>${esc(s.question)}</summary><p>${esc(s.answer)}</p></details></div>`;
+    return `<div class="term-sample" data-term-sample="${id}"><div class="term-sample-heading"><span class="eyebrow">结构图解 / ${esc(s.axis)}</span><h3>${esc(s.title)}</h3></div><figure class="term-visual">${diagram}<figcaption>独立绘制的中文教学示意，依据下方论文；省略外围投影和执行细节。</figcaption></figure>${originalFigure(id)}<details class="term-formula"><summary>展开公式、符号与核算口径</summary><div class="term-formula-lines">${s.formulas.map(f=>`<code>${esc(f)}</code>`).join('')}</div><p>${esc(s.symbols)}</p><p>${esc(s.formulaNote)}</p></details><div class="term-example"><span class="eyebrow">具体例子 / 条件与结果一起读</span><p>${esc(s.example)}</p></div><details class="term-paper"><summary>论文与模型证据 · ${esc(p.figureLabel)}</summary><div class="term-evidence"><h4>${esc(p.name)}</h4><p>${esc(p.author)} · ${esc(p.version)}</p><div class="row"><a href="${p.url+p.section}" target="_blank" rel="noopener noreferrer">机制原理 ↗</a><a href="${p.url+p.figure}" target="_blank" rel="noopener noreferrer">原论文 ${esc(p.figureLabel)} ↗</a></div><p>${esc(p.figureNote)}</p><h4>模型应用与配置</h4><a href="${s.application.url}" target="_blank" rel="noopener noreferrer">${esc(s.application.name)} ↗</a><p>${esc(s.application.note)}</p></div></details><details class="term-misreading"><summary>${esc(s.question)}</summary><p>${esc(s.answer)}</p></details></div>`;
   }
   document.addEventListener('click', event => {
     const b=event.target.closest('[data-term-gqa], [data-term-dsa]'); if(!b) return;
@@ -130,5 +141,5 @@
     visual.innerHTML=(kind==='gqa'?gqaDiagram(value):dsaDiagram(value))+caption;
     visual.querySelector(`[data-term-${kind}="${value}"]`).focus({preventScroll:true});
   });
-  window.ARCHITECTURE_SAMPLES={samples,render};
+  window.ARCHITECTURE_SAMPLES={samples,figureMeta,render};
 })();

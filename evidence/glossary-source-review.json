@@ -1,0 +1,173 @@
+{
+  "kind": "glossary-source-review",
+  "sources": [
+    {
+      "id": "transformer",
+      "name": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "location": "§3.2 / §3.3 · 多头注意力与前馈网络",
+      "status": 200,
+      "sha256": "29e42a996471db9c019f1122825cdac0e6d64c96767d9ee5c0b8891de6204bee"
+    },
+    {
+      "id": "gqa",
+      "name": "GQA",
+      "url": "https://arxiv.org/html/2305.13245v3#S2.F2",
+      "location": "Figure 2 · MHA / GQA / MQA 头组织",
+      "status": 200,
+      "sha256": "a2f67d048b753d117a14f43cbe2c0c86d05254bcce039878aafc329ae72e2768"
+    },
+    {
+      "id": "v4",
+      "name": "DeepSeek-V4 技术报告",
+      "url": "https://arxiv.org/html/2606.19348v1",
+      "location": "§2.3 · CSA / HCA；Figures 3–4",
+      "status": 200,
+      "sha256": "08eddfba64ff4833f66d5eb8d40c4dcc6bda37208fc95fa29ce3ef27abe1f494"
+    },
+    {
+      "id": "v41",
+      "name": "DeepSeek-V4.1-Flash 技术报告",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf",
+      "location": "§2.2–2.4 · CED、CSA2、Single-Pass mHC 与 Engram",
+      "status": 200,
+      "sha256": "f55a7e39ee4a56805cd9bf8c13493a4f44839ecbeac974e38a3a0c9860983f1c"
+    },
+    {
+      "id": "qwen38",
+      "name": "Qwen3.8-Flash-Next 技术报告",
+      "url": "https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf",
+      "location": "§2.1.2 / §2.2 / §2.3 · QSA、Gated Residual、N-gram",
+      "status": 200,
+      "sha256": "812402a1dd5133a090f2f3e3cb814440eb103c1c4043b180011e48cc2fcb217c"
+    },
+    {
+      "id": "msa",
+      "name": "MiniMax Sparse Attention",
+      "url": "https://github.com/MiniMax-AI/MSA/blob/main/docs/MiniMaxSparseAttention.pdf",
+      "location": "§3.1 · 分组索引、块最大值和主体注意力；Figure 1",
+      "status": 200,
+      "sha256": "7d94a9269544f1b6ec7ef81ba94ed2f5e6aef3089e4e5002d6b67911a05df0d8"
+    },
+    {
+      "id": "msa2",
+      "name": "MiniMax Sparse Attention 2",
+      "url": "https://github.com/MiniMax-AI/MSA/blob/main/docs/MiniMax_Sparse_Attention_v2.pdf",
+      "location": "§3.1–3.4 · Shared-KV、分块索引、提前两层与索引键压缩；Figure 1",
+      "status": 200,
+      "sha256": "e2653238a380fa0bc4df3a5948644423d20b54ecf9eb5793cc366cdcaec32993"
+    },
+    {
+      "id": "m4",
+      "name": "MiniMax-M4 技术报告",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+      "location": "MSA2 / MFlashKV · 模型与存储协同；权重状态以模型卡为准",
+      "status": 200,
+      "sha256": "9a6ff96cebec2c5c7360d68e32227e6e6b4aa001df41148463b711020880ea8c"
+    },
+    {
+      "id": "mimo",
+      "name": "MiMo-V2-Flash 官方模型卡",
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/blob/main/README.md",
+      "location": "§4 · 5 层 SWA + 1 层 Global、128-token 窗口与 MTP",
+      "status": 200,
+      "sha256": "e98991cd49f45d049bee60140b5877e5889a763f666a59eef5a40cbf1e6e385d"
+    },
+    {
+      "id": "lightning",
+      "name": "MiniMax-01: Scaling Foundation Models with Lightning Attention",
+      "url": "https://arxiv.org/html/2501.08313v1",
+      "location": "§2 · Lightning / Softmax 混合；Figures 3、5",
+      "status": 200,
+      "sha256": "956cdc0c60af9cf4080d6de02db0dbdf549cd8c22b18a92b7bb15cfecf7b674d"
+    },
+    {
+      "id": "gdn",
+      "name": "Gated Delta Networks",
+      "url": "https://arxiv.org/html/2412.06464v1#S3.SS1",
+      "location": "§3.1 · 递归矩阵与 Delta 更新",
+      "status": 200,
+      "sha256": "4b87111e2701ff7815ac83336bc499d4c5fa3a8cfb3633d86b5a323d12065c61"
+    },
+    {
+      "id": "gated",
+      "name": "Gated Attention for Large Language Models",
+      "url": "https://arxiv.org/html/2505.06708v1",
+      "location": "Figure 1 / §2 · SDPA 后的门控与其他位置对照",
+      "status": 200,
+      "sha256": "df39f0af604ccebb3b70724267454eb784b73dba7780a481bca43f5b73656956"
+    },
+    {
+      "id": "k3",
+      "name": "Kimi K3 技术报告",
+      "url": "https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf",
+      "location": "§2.1–2.3 · Gated MLA、AttnRes 与 Stable LatentMoE；Figure 2",
+      "status": 200,
+      "sha256": "4d7e3f48110a6986be6a7cf4052082f78670bc32a24a7019609a0e0e755074b3"
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3 技术报告",
+      "url": "https://arxiv.org/abs/2505.09388",
+      "location": "模型架构 · QK-Norm 与 GQA",
+      "status": 200,
+      "sha256": "006225337c190863a34263dcfd995fd679868d307ccb34d257dda6682733979d"
+    },
+    {
+      "id": "glm",
+      "name": "GLM: General Language Model Pretraining with Autoregressive Blank Infilling",
+      "url": "https://arxiv.org/abs/2103.10360",
+      "location": "§2 · 自回归空白填充、位置编码与注意力掩码",
+      "status": 200,
+      "sha256": "1c2c89d74db44169b2123d3a07094b9454ba245178d1a860fd4f57a21e4ea8fa"
+    },
+    {
+      "id": "moe",
+      "name": "DeepSeekMoE",
+      "url": "https://arxiv.org/abs/2401.06066",
+      "location": "细粒度专家分割与共享专家隔离",
+      "status": 200,
+      "sha256": "7792a54bde65415f03471736493b848dad5949c25f8eea7b4674ebaf0f1df01f"
+    },
+    {
+      "id": "v3",
+      "name": "DeepSeek-V3 技术报告",
+      "url": "https://arxiv.org/html/2412.19437v1",
+      "location": "§2 · MoE、路由与 Multi-Token Prediction",
+      "status": 200,
+      "sha256": "4af6fcd13cccdf8d39e12efd22f09158d6034d6f341f72685d6f8c971e42dce5"
+    },
+    {
+      "id": "mhc",
+      "name": "mHC: Manifold-Constrained Hyper-Connections",
+      "url": "https://arxiv.org/html/2512.24880v1",
+      "location": "Figure 1 · 三类残差连接；约束读写与残差混合",
+      "status": 200,
+      "sha256": "adc5eb1b9cf8220280688665492a0325d7a5e29373d987f7572576b1f7dd7301"
+    },
+    {
+      "id": "attnres",
+      "name": "Attention Residuals 官方说明",
+      "url": "https://github.com/MoonshotAI/Attention-Residuals",
+      "location": "Full / Block AttnRes 与 block_attn_res 伪代码",
+      "status": 200,
+      "sha256": "0b5bc7d35f63080c380f0d48a53790e9909b9f30c5edf1c77b91599bd22f6c92"
+    },
+    {
+      "id": "engram",
+      "name": "Conditional Memory via Scalable Lookup",
+      "url": "https://arxiv.org/html/2601.07372v1#S1.F1",
+      "location": "Figure 1 / §2 · N-gram 查表、上下文门控与记忆融合",
+      "status": 200,
+      "sha256": "4b096fa995665c12d784a09e99ef5502c240a56321e165eaabee74e69395c729"
+    },
+    {
+      "id": "k25",
+      "name": "Kimi K2.5 官方模型卡",
+      "url": "https://huggingface.co/moonshotai/Kimi-K2.5/blob/94b44e57fb4797fde1c1872bed70aef3c93a07f6/README.md",
+      "location": "Model Summary · MoonViT 与 400M 视觉参数",
+      "status": 200,
+      "sha256": "539eebd7c2c044f91fbb559c1965be8bee712212804e1cc0bdc384854172f56f"
+    }
+  ]
+}

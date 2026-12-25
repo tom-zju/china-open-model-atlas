@@ -103,6 +103,10 @@ MODEL_ATLAS_PORT=4180 npm start
 
 访问量与访客统计使用 [Cloudflare Web Analytics](docs/ANALYTICS.md)，仅在正式域名启用。
 
+## GitHub Pages 免费发布
+
+自动发布配置已准备好。在 [Settings → Pages](https://github.com/tom-zju/china-open-model-atlas/settings/pages) 将 Source 设为 **GitHub Actions**，再运行 **Deploy website to GitHub Pages** 工作流。之后 `main` 更新即自动发布。首次开通与路径说明见 [发布指南](docs/GITHUB-PAGES.md)。
+
 ## Netlify 自动发布
 
 在 Netlify 导入本仓库，生产分支选 `main`。构建命令 `node build.mjs`、发布目录 `dist` 和 Node 22 已配置在 [netlify.toml](netlify.toml) 中；连接后可随分支更新自动发布。

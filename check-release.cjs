@@ -29,15 +29,19 @@ async function main(){
   }
   const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8'};
   const csp=fs.readFileSync(path.join(root,'_headers'),'utf8').split('\n').find(line=>line.includes('Content-Security-Policy:')).split('Content-Security-Policy:')[1].trim();
+  const basePath=process.env.MODEL_ATLAS_TEST_BASE_PATH||'';
+  assert(basePath===''||/^\/[a-zA-Z0-9_-]+$/.test(basePath),'Invalid test base path');
   const server=http.createServer((req,res)=>{
     const pathname=new URL(req.url,'http://localhost').pathname;
-    const name=pathname==='/'?'index.html':pathname.slice(1);
+    if(!pathname.startsWith(basePath+'/')){res.writeHead(404);return res.end('Outside project site');}
+    const relative=pathname.slice(basePath.length);
+    const name=relative==='/'?'index.html':relative.slice(1);
     if(!expected.has(name)){res.writeHead(404);return res.end('Not found');}
     res.writeHead(200,{'Content-Type':mime[path.extname(name)]||'text/plain','Content-Security-Policy':csp});
     res.end(fs.readFileSync(path.join(root,name)));
   });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-  const url=`http://127.0.0.1:${server.address().port}`;
+  const url=`http://127.0.0.1:${server.address().port}${basePath}`;
   let browser;
   try{
     browser=await playwright.chromium.launch({headless:true,...(process.env.MODEL_ATLAS_BROWSER_CHANNEL?{channel:process.env.MODEL_ATLAS_BROWSER_CHANNEL}:{})});

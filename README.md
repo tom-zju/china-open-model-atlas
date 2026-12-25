@@ -1,6 +1,8 @@
 # 中国开源模型演进地图
 
-**[在线体验 → https://earnest-pavlova-9c3930.netlify.app/](https://earnest-pavlova-9c3930.netlify.app/)**
+**[在线体验 → https://tom-zju.github.io/china-open-model-atlas/](https://tom-zju.github.io/china-open-model-atlas/)**
+
+**[Netlify 镜像 → https://earnest-pavlova-9c3930.netlify.app/](https://earnest-pavlova-9c3930.netlify.app/)**
 
 以代表模型和核心架构变迁为线索，理解 DeepSeek、Kimi、GLM、Qwen、MiniMax 与小米 MiMo 的发展历程。
 

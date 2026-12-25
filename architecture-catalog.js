@@ -20,7 +20,7 @@
     moe:{name:'DeepSeekMoE',url:'https://arxiv.org/abs/2401.06066',location:'细粒度专家分割与共享专家隔离'},
     v3:{name:'DeepSeek-V3 技术报告',url:'https://arxiv.org/html/2412.19437v1',location:'§2 · MoE、路由与 Multi-Token Prediction'},
     mhc:{name:'mHC: Manifold-Constrained Hyper-Connections',url:'https://arxiv.org/html/2512.24880v1',location:'Figure 1 · 三类残差连接；约束读写与残差混合'},
-    attnres:{name:'Attention Residuals 官方说明',url:'https://github.com/MoonshotAI/Attention-Residuals',location:'Full / Block AttnRes 与 block_attn_res 伪代码'},
+    attnres:{name:'Attention Residuals 技术报告',url:'https://arxiv.org/pdf/2603.15031v1',location:'Figure 1 / §2 · Full / Block AttnRes 与深度来源聚合'},
     engram:{name:'Conditional Memory via Scalable Lookup',url:'https://arxiv.org/html/2601.07372v1#S1.F1',location:'Figure 1 / §2 · N-gram 查表、上下文门控与记忆融合'},
     k25:{name:'Kimi K2.5 官方模型卡',url:'https://huggingface.co/moonshotai/Kimi-K2.5/blob/94b44e57fb4797fde1c1872bed70aef3c93a07f6/README.md',location:'Model Summary · MoonViT 与 400M 视觉参数'}
   };
@@ -199,9 +199,31 @@
     '视觉编码器参数、连接投影和语言主干分别列出；图像 token 数由分辨率和处理策略影响。',
     'MoonViT 名称不决定 MHA / GQA 等头组织，400M 也不是每张图的计算量。K2.5 与 K3 的视觉实现不能混同。',[]);
 
+  Object.assign(profiles.csa,{
+    principle:'DeepSeek-V4 的 CSA 在序列方向用重叠的可学习压缩器形成约 N/m 个 KV 条目：每项结合两路投影中的 2m 个源条目，权重按通道经 Softmax 与位置偏置生成，不是简单 m-token 平均池化。独立压缩的索引键与当前索引查询产生 DSA Top-K 地址；主体用自己的查询读取被选压缩 KV 与近期未压缩 SWA 窗口。',
+    formulas:['有效条目数 ≈ N / m；重叠压缩每项利用 2m 个源条目','压缩通道 c：Σ softmax(learned_weight + position_bias) × projected_value','主体读取集合 = Top-K 压缩 KV ∪ 局部 SWA KV'],
+    reading:'底部是历史输入；压缩后的主体 KV 与独立索引 K 分开形成。索引只给地址，主体重新计算读取权重；局部窗口绕过序列压缩。',
+    boundary:'上述重叠结构绑定 V4 CSA。序列压缩与 MLA 的特征维低秩表示不是同一机制。压缩器、索引缓存、尾部未完成块、SWA 与主体均需计量，不能用 m 直接当加速倍数。'
+  });
+  Object.assign(profiles.hca,{
+    principle:'V4 HCA 以 m′ ≫ m 的比例对历史做非重叠的可学习序列压缩。主体查询对全部因果可见压缩 KV 稠密读取，并同时读取近期未压缩 SWA 窗口；它没有 CSA 的稀疏索引器或 Top-K 分支。',
+    reading:'原图从底部压缩到上方全部读取；没有 Indexer / Selector。历史条目数量减少与读取连接稀疏是两个问题。'
+  });
+  Object.assign(profiles.csa2,{
+    principle:'CSA2 静态分配 Full / Reindex / Reuse。Full 形成 Main KV，并从 Main KV 投影 Indexer K；本层 Indexer Q 评分产生 Top-K。Reindex 复用最近 Full 的 Main KV / Indexer K，用自己的 Indexer Q 重选。Reuse 复用 Main KV 与最近兼容 Top-K，不生成 Indexer Q 或重新评分。所有模式都有本层 Main Q / SWA KV。CSA2 取消 V4 CSA 的重叠压缩与绝对位置项，允许压缩比为 1；解码器 Full 先建立候选池，后续 Reindex 仅在池内评分。',
+    formulas:['Full：新 Main KV → 新 Indexer K；新 Indexer Q → 新 Top-K','Reindex：共享 Main KV / Indexer K；新 Indexer Q → 新 Top-K','Reuse：共享 Main KV / Top-K；不计算 Indexer Q / 分数','三模式共同项：本层 Main Q + 本层 SWA KV'],
+    reading:'黄色表示最近 Full 形成的全局数据，绿色是本层新计算，红色为复用 Top-K；先区分所有权，再看读取集合。',
+    boundary:'全局 KV 共享、Top-K 复用与候选池限制分别核算。报告的 890 bytes/token 是特定共享与精度下的全局缓存口径，不包含所有逐层局部状态。压缩比 1 也可使用 CSA2。'
+  });
+  Object.assign(profiles.ced,{
+    principle:'CED 将 V4.1-Flash 分成 20 层因果编码器和 20 层解码器。解码器全局 KV 从最终编码器隐藏状态通过层相关投影生成，再按 CSA2 安排共享。批量 prefill 减少上半部全局解码器工作，仍以 SWA Bounded Replay 重放提示尾部来建立逐层局部窗口状态；逐 token decode 执行两部分。报告分别披露 prefill 8B / decode 16B 激活口径。',
+    formulas:['Hencoder → layer-dependent global KV projection → CSA2 sharing','Prefill：因果编码器 + 提示尾部 SWA Bounded Replay','Decode：因果编码器 + 解码器；阶段激活分别记录'],
+    reading:'先区分提示批量处理与生成路径，再追踪最终编码器状态如何形成解码器的全局 KV。逐层局部 SWA 不由这条全局共享路径取代。',
+    boundary:'CED 是模型结构，服务 P/D 分离是硬件与调度安排。不能声称 prefill 完全跳过所有解码器工作，也不能把层相关投影说成天然同一份 KV。报告名称为 CED；没有独立 CED2 依据。'
+  });
   const preciseSteps={
-    csa:['按版本定义的压缩器把历史多个位置合成压缩 KV，并保留近期未压缩窗口。','索引器在压缩条目上评分和 Top-K，主体用自己的查询读取选中条目及窗口。','将压缩全局和局部窗口的注意力结果合并；压缩器、索引、主体和窗口都贡献成本。'],
-    hca:['以比 CSA 更大的压缩比将长历史合成较少的 KV 条目。','主体对所有因果可见压缩条目执行稠密注意力；近期窗口另提供局部细节。','结合两类读取形成输出。HCA 不要求再用 DSA Top-K，压缩比和层安排按该版本核对。'],
+    csa:['以两路投影、可学习通道权重与位置偏置做重叠压缩；每项利用 2m 个源条目，条目总数约 N/m。','独立索引 K / Q 在压缩条目上评分和 Top-K，输出地址；主体以自身查询重新计算注意力权重。','主体同时读取近期未压缩窗口。压缩 KV、索引状态、尾部压缩缓冲与局部窗口都贡献成本。'],
+    hca:['以更大的 m′ 做非重叠的可学习压缩，形成较少的历史 KV 条目。','主体对所有因果可见压缩条目执行稠密注意力，没有独立索引器或 Top-K。','将压缩历史与近期未压缩 SWA 一起读取；缓存仍随压缩条目增长，不能说是固定状态。'],
     csa2:['Full 层生成全局 KV、索引键并选 Top-K；Reindex 层共用前层全局数据但重算选择。','Reuse 层还复用已有 Top-K；每层仍保留独立查询和 SWA 局部状态。','解码器分层索引在已构造候选池内选择，缓存共享和候选复用分别计量。'],
     qsa:['对索引键按微块先平均池化，再归一化并施加块级位置编码，避免混合不同旋转相位。','轻量索引器评分并选 Top-K 块，将块索引展开为因果可见的 token 掩码。','主体在选中 token 的 KV 上执行稀疏注意力，再做输出门控与投影。池化的是索引键，而不是替代主体 V。'],
     msa:['为每个 GQA 组生成索引查询，索引键跨组共享；先形成可见 token 的轻量分数。','按块取最大分数，选 Top-K 并保留最近块；同组查询头共享选中块集合。','主体用各自查询在选中块的因果可见 token 上计算 Softmax 注意力；索引与主体的权重独立。'],
@@ -210,14 +232,22 @@
     'stable-latent-moe':['将 K3 主干路由路径由 7168 维投到 3584 维，路由 896 个专家中的 16 个；共享专家独立计算。','在潜在空间执行路由专家并汇总，结合归一化回投影；主干宽度的共享分支另行合并。','稳定性同时涉及归一化、SiTU-GLU、Quantile Balancing 等训练设计，不能据维度比声称整模型开销减半。']
   };
   for(const p of Object.values(profiles)){
+    p.figure=window.ARCHITECTURE_FIGURES?.registry[p.id];
     const current=window.ARCHITECTURE_PRINCIPLES[p.id];
     if(current)Object.assign(current,{change:p.reading,caution:p.boundary});
     if(preciseSteps[p.id])current.steps=preciseSteps[p.id];
+    if(p.figure)current.steps=p.figure.steps;
+  }
+  function teaching(p){
+    return `<figure class="term-visual term-image-visual"><div class="term-original-heading"><h4>中文教学图 · ${esc(p.id.toUpperCase())}</h4><a href="${p.image}" target="_blank" rel="noopener noreferrer">打开高清教学图 ↗</a></div><div class="term-paper-scroll" tabindex="0" role="region" aria-label="中文教学图，可横向滚动"><a class="term-figure-link" href="${p.image}" target="_blank" rel="noopener noreferrer"><img src="${p.image}" width="1200" height="800" loading="lazy" alt="${esc(p.title+' '+p.reading)}"></a></div><figcaption>本项目独立绘制，原理依据见下方；示例数量与简化部分不替代发布配置。</figcaption></figure>`;
   }
   function render(id){
     const p=profiles[id];if(!p)return '';
-    const s=sources[p.source];
-    return `<div class="term-sample term-catalog" data-term-catalog="${id}"><div class="term-sample-heading"><span class="eyebrow">结构图 / ${esc(s.location)}</span><h3>${esc(p.title)}</h3></div><figure class="term-visual term-image-visual"><a class="term-figure-link" href="${p.image}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${esc(id)} 高清结构图"><img src="${p.image}" width="1080" height="620" loading="lazy" alt="${esc(p.title+' '+p.reading)}"></a><figcaption>依据机制资料独立绘制的中文示意 · <a href="${p.image}" target="_blank" rel="noopener noreferrer">打开高清图 ↗</a><br>${esc(p.reading)}</figcaption></figure><details class="term-formula"><summary>公式与适用边界</summary><div class="term-formula-lines">${p.formulas.map(f=>`<code>${esc(f)}</code>`).join('')}</div><p>${esc(p.boundary)}</p></details><div class="term-evidence"><h4>原理依据 · ${esc(s.name)}</h4><a href="${s.url}" target="_blank" rel="noopener noreferrer">${esc(s.location)} ↗</a><p>教学图省略外围参数与执行细节；模型应用资料在下方单列。</p></div></div>`;
+    const s=sources[p.source],f=p.figure,figures=window.ARCHITECTURE_FIGURES;
+    const primary=f?figures.renderFigure(f,id)+figures.reading(f):teaching(p)+`<div class="term-reading"><h4>怎么读这张图</h4><p>${esc(p.reading)}</p></div>`;
+    const extra=f?.teaching?`<details class="term-teaching"><summary>展开中文教学图 · 拆解关键路径</summary>${teaching(p)}</details>`:'';
+    const secondary=f?.secondary?`<details class="term-teaching"><summary>展开论文补充图 · ${esc(f.secondary.label)}</summary>${figures.renderFigure(f.secondary,id+'-secondary')}</details>`:'';
+    return `<div class="term-sample term-catalog" data-term-catalog="${id}"><div class="term-sample-heading"><span class="eyebrow">${f?'论文图解':'中文结构图'} / ${esc(id.toUpperCase())}</span><h3>${esc(p.title)}</h3></div>${primary}${extra}${secondary}<details class="term-formula"><summary>公式与适用边界</summary><div class="term-formula-lines">${p.formulas.map(f=>`<code>${esc(f)}</code>`).join('')}</div><p>${esc(p.boundary)}</p></details><div class="term-evidence"><h4>原理依据 · ${esc(s.name)}</h4><a href="${s.url}" target="_blank" rel="noopener noreferrer">${esc(s.location)} ↗</a><p>${f?'图用于解释所标注论文版本；整体架构图与单个模块的关系见读图说明。':'教学图省略外围参数与执行细节。'}模型应用资料在下方单列。</p></div></div>`;
   }
   window.ARCHITECTURE_CATALOG={profiles,sources,render};
 })();

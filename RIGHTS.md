@@ -11,3 +11,7 @@
 本轮新增 MLA、DSA、GDN、KDA 的少量原理图引用，用于对照和解释对应机制。MLA 来自 DeepSeek-V2 Figure 3；DSA 来自 DeepSeek-V3.2 Figure 2，原图权利归 DeepSeek-AI，未声明额外再利用许可。GDN 来自 arXiv:2412.06464v1 Figure 1（CC BY 4.0）；KDA 来自 arXiv:2510.26692v1 Figure 3（CC BY-NC-ND 4.0）。PDF 图仅截取完整图形与图注，未改写图中内容；网页的中文解释单独呈现。来源、字节与校验记录见 `evidence/term-figure-sources.json`。引用不代表向使用者授予第三方原图的再利用权利。
 
 `term-*.svg` 是本项目依据所列原理资料独立绘制的教学说明，包含简化范围和来源入口；不是论文原图。原论文／报告内容与本项目绘制内容在页面中明确区分。
+
+`paper-*-review.png` 引用少量与术语直接相关的论文图，包括 DeepSeek-V4 / V4.1、Qwen3.8、MSA / MSA2、Kimi K3、mHC、Engram、Attention Residuals、MiniMax-01、原始 GLM、DeepSeek-V3 与 Mistral 7B 的图示。图内文字与结构未改写；PDF 图保留完整图形与图注，中文说明在图外单列。整体图中的局部模块及相关系统时序均标明范围，不声称是另一个术语的完整官方架构图。
+
+这些原图的权利归原论文作者与相应权利人，本项目未据此向使用者授予额外再利用许可。需要单独使用原图时应查阅原文许可。来源、图号、尺寸、文件及源文档校验记录见 [图示来源记录](evidence/term-figure-sources.json)，逐术语的选图与解读范围见 [图示质量核查](docs/ARCHITECTURE-FIGURE-QUALITY.md)。

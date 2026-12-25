@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),c={window:{},document:{addEventListener(){}}};
-for(const f of ['architecture-principles.js','architecture-catalog.js'])vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),c);
+for(const f of ['architecture-principles.js','architecture-figures.js','architecture-catalog.js'])vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),c);
 const profiles=c.window.ARCHITECTURE_CATALOG.profiles;
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const ink='#24362e',dim='#63736a',accent='#245d4c',soft='#e6efe8',gold='#b47c38';
@@ -34,3 +34,5 @@ for(const p of Object.values(profiles)){
  fs.writeFileSync(path.join(root,p.image),svg+'\n');
 }
 console.log('Generated '+Object.keys(profiles).length+' standalone, sourced SVG diagrams.');
+// The reviewed diagrams replace these generic templates for the displayed concepts.
+require('./generate-reviewed-diagrams.cjs');

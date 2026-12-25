@@ -12,7 +12,11 @@
       ],
       "bytes": 70702,
       "sha256": "02c3d00ec9f339211daae34392aeed850b013457b64f8088f1c5c054a5e94ab6",
-      "presentation": "Figure reproduction with source attribution"
+      "presentation": "Figure reproduction with source attribution",
+      "usedBy": [
+        "mha",
+        "mqa"
+      ]
     },
     {
       "term": "mla",
@@ -49,12 +53,14 @@
       "figure": "Figure 1",
       "license": "CC BY 4.0",
       "dimensions": [
-        808,
-        531
+        1618,
+        1090
       ],
-      "bytes": 94380,
-      "sha256": "0e6fdd008a181c5ab66161f942541e403eb3ce37009cc5424b79546555722273",
-      "presentation": "Unaltered diagram content; PDF figures show figure and caption only"
+      "bytes": 214156,
+      "sha256": "598c5647bad1132bf540fcd59b74061983cf3574ae0a2f35932422de50f85275",
+      "presentation": "Unaltered diagram content; PDF figures show figure and caption only",
+      "capture": "PDF Figure 1 / page 6, higher-resolution recapture",
+      "sourceDocumentSha256": "74ddc75f5315063ba7d943f054ac3ddda77d26d1f78c0ce8516f1e7ffaf3f8ca"
     },
     {
       "term": "kda",
@@ -63,12 +69,440 @@
       "figure": "Figure 3",
       "license": "CC BY-NC-ND 4.0",
       "dimensions": [
-        942,
-        780
+        1892,
+        1624
       ],
-      "bytes": 100487,
-      "sha256": "389b986baabc6f54cd608fec7afd421f22b05043ff63d56108d54b54ec6de3f3",
-      "presentation": "Unaltered diagram content; PDF figures show figure and caption only"
+      "bytes": 224072,
+      "sha256": "a10dbcfadf54671215c07e0211218a73ac5465631e0ce84d775d693e1f551a9e",
+      "presentation": "Unaltered diagram content; PDF figures show figure and caption only",
+      "capture": "PDF Figure 3 / page 6, higher-resolution recapture",
+      "sourceDocumentSha256": "716c7e0d12bf21591e09cd3fb9e7951c29f92bf21a85fc25198c848b48262954"
+    },
+    {
+      "file": "paper-csa-review.png",
+      "source": "https://arxiv.org/html/2606.19348v1#S2.F3",
+      "figure": "Figure 3 · CSA",
+      "author": "DeepSeek-AI",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "csa"
+      ],
+      "dimensions": [
+        1600,
+        786
+      ],
+      "bytes": 102067,
+      "sha256": "b5d150a291a87a2f8a69efb2ee9fa53dd40358ece2fb3b4bd1d2750dd57e5f60",
+      "capture": "SVG rasterization",
+      "sourceDocumentSha256": "f1e15acea2eb697b66325168b08537d44f25302ab51241b9eda3d7dec43487ce"
+    },
+    {
+      "file": "paper-hca-review.png",
+      "source": "https://arxiv.org/html/2606.19348v1#S2.F4",
+      "figure": "Figure 4 · HCA",
+      "author": "DeepSeek-AI",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "hca"
+      ],
+      "dimensions": [
+        1600,
+        971
+      ],
+      "bytes": 87290,
+      "sha256": "987ab90ac9603780a6b6b66361cfd483c54a61349806b64f22ea258557dabdcc",
+      "capture": "SVG rasterization",
+      "sourceDocumentSha256": "3ec33bbe655c80b1f652638ab8e7e5a04675b8c67480b4037b5d5568a187144b"
+    },
+    {
+      "file": "paper-csa2-review.png",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=10",
+      "figure": "Figure 4 · PDF 第 10 页",
+      "author": "DeepSeek-AI",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "csa2"
+      ],
+      "dimensions": [
+        1408,
+        692
+      ],
+      "bytes": 180502,
+      "sha256": "aff2e6710e3656bf143e99930f52d82f45c6080f425e32bb4c384f442b92356c",
+      "capture": "PDF Figure 4 / page 10",
+      "sourceDocumentSha256": "ba68e2e40408125ae6d2f63a9a241b61c73910691c74ec1a2a7023c851eac08d"
+    },
+    {
+      "file": "paper-csa2-index-review.png",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=11",
+      "figure": "Figure 5 · PDF 第 11 页",
+      "author": "DeepSeek-AI",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "csa2"
+      ],
+      "dimensions": [
+        1408,
+        866
+      ],
+      "bytes": 189956,
+      "sha256": "d2826a503854aeb5437dcfe705c70c47a8533e0984caaaadb56092f45fc17416",
+      "capture": "PDF Figure 5 / page 11",
+      "sourceDocumentSha256": "ba68e2e40408125ae6d2f63a9a241b61c73910691c74ec1a2a7023c851eac08d"
+    },
+    {
+      "file": "paper-ced-review.png",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=7",
+      "figure": "Figure 3 · PDF 第 7 页",
+      "author": "DeepSeek-AI",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "ced"
+      ],
+      "dimensions": [
+        1406,
+        1014
+      ],
+      "bytes": 231423,
+      "sha256": "2cbefb2a63de8fb79925663adbcee59143d218207b0e78ca7f98da39da4c863c",
+      "capture": "PDF Figure 3 / page 7",
+      "sourceDocumentSha256": "ba68e2e40408125ae6d2f63a9a241b61c73910691c74ec1a2a7023c851eac08d"
+    },
+    {
+      "file": "paper-qsa-review.png",
+      "source": "https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf#page=5",
+      "figure": "Figure 3 · PDF 第 5 页",
+      "author": "Qwen Team",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "qsa"
+      ],
+      "dimensions": [
+        1396,
+        880
+      ],
+      "bytes": 167870,
+      "sha256": "79e81f738b849e0f23985f75097208132b393386b1f607f8dfa775d81c7876c0",
+      "capture": "PDF Figure 3 / page 5",
+      "sourceDocumentSha256": "04f263446d74a35cb7cea368574e0c561f3b05c133be2c777ac884404063655d"
+    },
+    {
+      "file": "paper-msa-review.png",
+      "source": "https://github.com/MiniMax-AI/MSA/blob/main/docs/MiniMaxSparseAttention.pdf#page=1",
+      "figure": "Figure 1 · PDF 第 1 页",
+      "author": "MiniMax",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "msa",
+        "sparse"
+      ],
+      "dimensions": [
+        1420,
+        910
+      ],
+      "bytes": 208582,
+      "sha256": "468dd4ee304259da3e89e5d4b20a508c97cbf8b583b0d1ac056c28633f0131ef",
+      "capture": "PDF Figure 1 / page 1",
+      "sourceDocumentSha256": "c68e3e1c178a0f2d0e3f4a4aa6a3d6af97499869090ce77f6364870fedf233c9"
+    },
+    {
+      "file": "paper-msa2-review.png",
+      "source": "https://github.com/MiniMax-AI/MSA/blob/main/docs/MiniMax_Sparse_Attention_v2.pdf#page=1",
+      "figure": "Figure 1 · PDF 第 1 页",
+      "author": "MiniMax",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "msa2"
+      ],
+      "dimensions": [
+        1416,
+        792
+      ],
+      "bytes": 193423,
+      "sha256": "554e349b93123632145d29a1c59fe8a3e03230307a6cb588545d43ae60f3eb6c",
+      "capture": "PDF Figure 1 / page 1",
+      "sourceDocumentSha256": "b184ba0207f36a5eec822136d56f06cfd712ab135e20768fca8765b91cb1345e"
+    },
+    {
+      "file": "paper-msa2-timeline-review.png",
+      "source": "https://github.com/MiniMax-AI/MSA/blob/main/docs/MiniMax_Sparse_Attention_v2.pdf#page=15",
+      "figure": "Figure 4 · PDF 第 15 页",
+      "author": "MiniMax",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "msa2",
+        "mflashkv"
+      ],
+      "dimensions": [
+        1420,
+        806
+      ],
+      "bytes": 156450,
+      "sha256": "804f8442fc4b32a410197844b22dc01225155d0a639ff1b3f4e07e5e8cf611e0",
+      "capture": "PDF Figure 4 / page 15",
+      "sourceDocumentSha256": "b184ba0207f36a5eec822136d56f06cfd712ab135e20768fca8765b91cb1345e"
+    },
+    {
+      "file": "paper-swa-review.png",
+      "source": "https://arxiv.org/html/2310.06825v1#S2.F1",
+      "figure": "Figure 1 · Mistral 7B 的窗口示例",
+      "author": "Albert Q. Jiang 等",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "swa"
+      ],
+      "dimensions": [
+        1600,
+        597
+      ],
+      "bytes": 148116,
+      "sha256": "3f56cfa9426ff9cd65f3aa76a1f0564bd6fc425b2d66fc3490d2aa4e055a6c9e",
+      "capture": "Original image rasterization",
+      "sourceDocumentSha256": "2c0f0d17c4d9e06d3f3f6c52d3a2e64603a81dfac1399bc8d12996a2bae0c50e"
+    },
+    {
+      "file": "paper-lightning-review.png",
+      "source": "https://arxiv.org/html/2501.08313v1#S2.F3",
+      "figure": "Figure 3 · MiniMax-Text-01",
+      "author": "MiniMax",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "lightning"
+      ],
+      "dimensions": [
+        740,
+        924
+      ],
+      "bytes": 113748,
+      "sha256": "e467b7e876484a3c4575736863e22307f562f4b087ef5cff1d2a10550c59a200",
+      "capture": "PDF Figure 3 / page 4",
+      "sourceDocumentSha256": "e5fe73cf990aa81f8e2fa43f2a5b650418308b0a07e0c5e1a994287afa77c0f2"
+    },
+    {
+      "file": "paper-linear-review.png",
+      "source": "https://arxiv.org/html/2501.08313v1#S2.F5",
+      "figure": "Figure 5 · 乘法组织对比",
+      "author": "MiniMax",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "lightning",
+        "linear"
+      ],
+      "dimensions": [
+        1600,
+        539
+      ],
+      "bytes": 48226,
+      "sha256": "93dc16bae491b1510dcb43f73669cc563d55c3f18d9ed6d0c9b09b67c978c02d",
+      "capture": "SVG rasterization",
+      "sourceDocumentSha256": "a9e83ab32f3354adb5ad1e1cbdccb54d1830009259a594313d35701ceb2dbadd"
+    },
+    {
+      "file": "paper-gated-review.png",
+      "source": "https://arxiv.org/html/2505.06708v1#S1.F1",
+      "figure": "Figure 1 · 门控位置与实验",
+      "author": "Zihan Qiu、Zekun Wang、Bo Zheng 等",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "gated"
+      ],
+      "dimensions": [
+        1600,
+        640
+      ],
+      "bytes": 151794,
+      "sha256": "4fbf3f5787601b1728b734b57d94718e9a404f02a9c0376c894f61bb5929d95f",
+      "capture": "SVG rasterization",
+      "sourceDocumentSha256": "b7d53081ffc2f46277707c5d91aefe2800462a61c38a94313eb3b4bd2c0256a3"
+    },
+    {
+      "file": "paper-k3-architecture-review.png",
+      "source": "https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf#page=3",
+      "figure": "Figure 2 · Kimi K3 架构示例",
+      "author": "Kimi Team",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "gated-mla",
+        "stable-latent-moe"
+      ],
+      "dimensions": [
+        1418,
+        1326
+      ],
+      "bytes": 250035,
+      "sha256": "af1624b347cb750b5df7d1998153d0bc229f91b669268332c72b40cf6e2f6806",
+      "capture": "PDF Figure 2 / page 3",
+      "sourceDocumentSha256": "86fb82a63ced501f0c3f4f404c0c6fa88a7a6cfac17aae81fd1a8f455998067c"
+    },
+    {
+      "file": "paper-glm-review.png",
+      "source": "https://arxiv.org/html/2103.10360v2#S1.F2",
+      "figure": "Figure 2 · 原始 GLM 空白填充",
+      "author": "Zhengxiao Du 等",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "glm"
+      ],
+      "dimensions": [
+        1600,
+        508
+      ],
+      "bytes": 110404,
+      "sha256": "84fe160f1dc9962aaee567cd1dce304852b176812334577fb0340db12c119c4f",
+      "capture": "Original image rasterization",
+      "sourceDocumentSha256": "d3b2c158b9cd32b126c9761054b7156dc7225dfb0f31e73efe8ca4387e224178"
+    },
+    {
+      "file": "paper-moe-review.png",
+      "source": "https://arxiv.org/html/2412.19437v1#S2.F2",
+      "figure": "Figure 2 · DeepSeek-V3 的专家示例",
+      "author": "DeepSeek-AI",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "moe",
+        "routed-expert",
+        "shared-expert"
+      ],
+      "dimensions": [
+        1600,
+        1288
+      ],
+      "bytes": 358043,
+      "sha256": "3fc3064aa94f780c7e1e018367c059590eb77d3e9662eec38ae1e801706a0e72",
+      "capture": "SVG rasterization",
+      "sourceDocumentSha256": "f82fe180571cdf1091dd95d24d4cdbd3b0bcb967661d5d65ee167585722fc6b2"
+    },
+    {
+      "file": "paper-mhc-review.png",
+      "source": "https://arxiv.org/html/2512.24880v1#S0.F1",
+      "figure": "Figure 1 · 左侧常规残差基线",
+      "author": "DeepSeek-AI",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "residual",
+        "mhc"
+      ],
+      "dimensions": [
+        1600,
+        838
+      ],
+      "bytes": 130977,
+      "sha256": "030038ed80922c8273d2524bbbcd561881222f8fa16eeb2e0cebf724de441156",
+      "capture": "SVG rasterization",
+      "sourceDocumentSha256": "ddc6ea5d38fb0a608205f32e08b467f16663dc3b91fd1ea928eb6a4e7a3b9e8b"
+    },
+    {
+      "file": "paper-attnres-review.png",
+      "source": "https://arxiv.org/pdf/2603.15031v1#page=1",
+      "figure": "Figure 1 · PDF 第 1 页",
+      "author": "Kimi Team",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "attnres"
+      ],
+      "dimensions": [
+        1420,
+        880
+      ],
+      "bytes": 198780,
+      "sha256": "397ebe6ed36332e01081f286d809685e2b7a6c229abe2f619f064cc4a4a723ff",
+      "capture": "PDF Figure 1 / page 1",
+      "sourceDocumentSha256": "444673994328f7be8aee9d96fb240596b6f254f06ebaa53a2673413a244198c9"
+    },
+    {
+      "file": "paper-gated-residual-review.png",
+      "source": "https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf#page=2",
+      "figure": "Figure 1 · 右侧 Gated Residual",
+      "author": "Qwen Team",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "gated-residual",
+        "ngram"
+      ],
+      "dimensions": [
+        1394,
+        1280
+      ],
+      "bytes": 238097,
+      "sha256": "2d89c8236f73dd05b05354d6ab38c7a35825366a4c888d449e0cf1d5d3736e4d",
+      "capture": "PDF Figure 1 / page 2",
+      "sourceDocumentSha256": "04f263446d74a35cb7cea368574e0c561f3b05c133be2c777ac884404063655d"
+    },
+    {
+      "file": "paper-mtp-review.png",
+      "source": "https://arxiv.org/html/2412.19437v1#S2.F3",
+      "figure": "Figure 3 · DeepSeek-V3 的 MTP",
+      "author": "DeepSeek-AI",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "mtp"
+      ],
+      "dimensions": [
+        1600,
+        713
+      ],
+      "bytes": 151237,
+      "sha256": "5d86c9976a599e3bb07ccecdbacdef2a0b3d7253f800018084d2e6d4c62a76d1",
+      "capture": "SVG rasterization",
+      "sourceDocumentSha256": "f978726354d847e4602fb02421f34d2ea578695143a8eb5beb1207d22e80ea89"
+    },
+    {
+      "file": "paper-engram-review.png",
+      "source": "https://arxiv.org/html/2601.07372v1#S1.F1",
+      "figure": "Figure 1 · Engram",
+      "author": "DeepSeek-AI",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "engram"
+      ],
+      "dimensions": [
+        1600,
+        958
+      ],
+      "bytes": 140265,
+      "sha256": "8198f9be230278a9265baed0cd6a7d7ce0f9a5c1de9e2606884938d6facead17",
+      "capture": "SVG rasterization",
+      "sourceDocumentSha256": "919f74402f323dd731e40b2037f48460a230ad471a4b8391e663b646ba168425"
+    },
+    {
+      "file": "paper-engram-system-review.png",
+      "source": "https://arxiv.org/html/2601.07372v1#S2.F2",
+      "figure": "Figure 2 · 训练 / 推理存储组织",
+      "author": "DeepSeek-AI",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "engram"
+      ],
+      "dimensions": [
+        1600,
+        977
+      ],
+      "bytes": 146860,
+      "sha256": "487c293639a03917f1e8a03b5ed93a0043adf1ac850b53c090d6434604ae2f06",
+      "capture": "SVG rasterization",
+      "sourceDocumentSha256": "055e55679d06de5b5841535daf793b145f9717788fe3d6ad506b53d0604c4e78"
     }
   ]
 }

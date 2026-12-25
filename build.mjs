@@ -7,6 +7,7 @@ const root=path.dirname(fileURLToPath(import.meta.url));
 const out=path.join(root,'dist');
 const assets=['index.html','styles.css','architecture-samples.css','favicon.svg','paper-gqa-heads.png','paper-mla-original.png','paper-dsa-original.png','paper-gdn-original.png','paper-kda-original.png','data.js','parameter-display.js','architecture-principles.js','architecture-samples.js','architecture-catalog.js','architecture-terms.js','architecture.js','lineage.js','evolution-data.js','evolution.js','evolution.css','deployment-data.js','deployment-engine.js','deployment-theory-data.js','deployment-theory-engine.js','deployment-v5.js','deployment-worker.js','deployment.js','deployment.css','mechanism-data.js','mechanism-engine.js','mechanisms.js','mechanisms.css','app.js','analytics.js'];
 assets.push(...fs.readdirSync(root).filter(name=>/^term-[a-z0-9-]+\.svg$/.test(name)).sort());
+assets.push('architecture-figures.js',...fs.readdirSync(root).filter(name=>/^paper-[a-z0-9-]+-review\.png$/.test(name)).sort());
 const generated=['_headers','robots.txt','404.html','release-manifest.json'];
 const siteArg=process.argv.find(arg=>arg.startsWith('--site-url='));
 let siteUrl=null;

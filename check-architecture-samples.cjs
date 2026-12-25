@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),http=require('node:http');
 const root=__dirname, ctx={window:{},document:{addEventListener(){}}};
-for(const file of ['data.js','architecture-principles.js','architecture-samples.js','architecture-catalog.js','architecture-terms.js','parameter-display.js','architecture.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),ctx);
+for(const file of ['data.js','architecture-principles.js','architecture-samples.js','architecture-figures.js','architecture-catalog.js','architecture-terms.js','parameter-display.js','architecture.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),ctx);
 const {samples,render}=ctx.window.ARCHITECTURE_SAMPLES;
 const ids=['gqa','mla','dsa','gdn','kda'];
 assert.deepEqual(Object.keys(samples),ids);

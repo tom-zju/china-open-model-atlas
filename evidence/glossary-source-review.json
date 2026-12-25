@@ -147,11 +147,12 @@
     },
     {
       "id": "attnres",
-      "name": "Attention Residuals 官方说明",
-      "url": "https://github.com/MoonshotAI/Attention-Residuals",
-      "location": "Full / Block AttnRes 与 block_attn_res 伪代码",
+      "name": "Attention Residuals 技术报告",
+      "url": "https://arxiv.org/pdf/2603.15031v1",
+      "location": "Figure 1 / §2 · Full / Block AttnRes 与深度来源聚合",
       "status": 200,
-      "sha256": "0b5bc7d35f63080c380f0d48a53790e9909b9f30c5edf1c77b91599bd22f6c92"
+      "sha256": "444673994328f7be8aee9d96fb240596b6f254f06ebaa53a2673413a244198c9",
+      "contentType": "application/pdf"
     },
     {
       "id": "engram",

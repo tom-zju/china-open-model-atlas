@@ -70,7 +70,7 @@
 ## 核心内容
 
 - **看演进**：六个家族、35 个代表节点，串联版本与技术路线。
-- **懂架构**：架构全景、术语速查、两代模型对比。
+- **懂架构**：架构全景、术语速查、两代模型对比；GQA、MLA、DSA、GDN、KDA 提供结构图、公式和论文依据。
 - **比机制**：15 个注意力机制，最多同时对比 6 项。
 - **查参数**：总量、激活规模、模块组成与专家激活比例。
 - **做部署**：按硬件与负载推导卡数、并行组合和 PD 策略，结果可导出复算。
@@ -112,6 +112,7 @@ MODEL_ATLAS_PORT=4180 npm start
 官方来源随网页数据标注，配置快照与核算记录见 [证据目录](evidence/README.md)。方法说明：
 
 - [机制对比与教学计算](docs/MECHANISM-METHODOLOGY.md)
+- [五个术语图解与论文依据](docs/ARCHITECTURE-SAMPLES.md)
 - [部署数据与容量口径](docs/DEPLOYMENT-METHODOLOGY.md)
 - [部署理论计算](docs/DEPLOYMENT-THEORY-METHODOLOGY.md)
 - [部署决策与算子预算](docs/DEPLOYMENT-V5-METHODOLOGY.md)

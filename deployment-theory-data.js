@@ -1,5 +1,5 @@
 window.DEPLOYMENT_THEORY_DATA = {
-  "version": 2,
+  "version": 3,
   "models": {
     "ds1017": {
       "hidden": 5120,
@@ -20,7 +20,6 @@ window.DEPLOYMENT_THEORY_DATA = {
       "topTokens": 512,
       "indexHeads": 32,
       "indexDim": 128,
-      "pPhaseFraction": 0.5,
       "fullLayers": 0,
       "linearLayers": 0,
       "cacheShard": 1,
@@ -72,6 +71,32 @@ window.DEPLOYMENT_THEORY_DATA = {
         "method": "索引 + 抽样张量形状；同结构复用并核验样本",
         "templates": 419,
         "headerShards": 9
+      },
+      "ced": {
+        "encoderLayers": 20,
+        "encoderGlobalLayers": 18,
+        "encoderIndexLayers": 3,
+        "decoderReindexLayers": 4,
+        "candidatePositions": 16384,
+        "globalProjectionB": 0.0262144,
+        "source": "ced-v41-path",
+        "projectionScope": "主KV/压缩投影的形状预算；不宣称包含全部注意力投影",
+        "kvSourceLayerIds": [
+          2,
+          8,
+          14,
+          20
+        ],
+        "indexSourceLayerIds": [
+          2,
+          8,
+          14,
+          20,
+          24,
+          28,
+          32,
+          36
+        ]
       }
     },
     "k31": {
@@ -472,6 +497,15 @@ window.DEPLOYMENT_THEORY_DATA = {
       "retrievedAt": "2026-12-06T21:26:49.918Z",
       "sha256": "a9dc00e2a0c2c172efd198f42e81e41c95472021b57c65366c06587d44038b62",
       "quote": "{\n  \"hidden\": 6144,\n  \"layers\": 70,\n  \"heads\": 128,\n  \"experts\": 384,\n  \"topK\": 8,\n  \"expertHidden\": 6144,\n  \"source\": \"theory-mimo26\",\n  \"residualStreams\": 1,\n  \"moeDim\": 2048,\n  \"kind\": \"gqa-swa\",\n  \"fullLayers\": 10,\n  \"swaLayers\": 60,\n  \"linearLayers\": 0,\n  \"kvHeads\": 8,\n  \"headDim\": 192,\n  \"valueDim\": 128,\n  \"window\": 128,\n  \"cacheShard\": 8,\n  \"parameters\": {\n    \"totalB\": 1021.2743407359999,\n    \"activeB\": 41.921133952,\n    \"parts\": [\n      {\n        \"key\": \"attention\",\n        \"total\": 18.71708928,\n        \"active\": 18.71708928\n      },\n      {\n        \"key\": \"dense\",\n        \"total\": 0.301989888,\n        \"active\": 0.301989888\n      },\n      {\n        \"key\": \"routed\",\n        \"total\": 1000.190509056,\n        \"active\": 20.837302272\n      },\n      {\n        \"key\": \"shared\",\n        \"total\": 0,\n        \"active\": 0\n      },\n      {\n        \"key\": \"router\",\n        \"total\": 0.16281792,\n        \"active\": 0.16281792\n      },\n      {\n        \"key\": \"embedding\",\n        \"total\": 1.874853888,\n        \"active\": 1.874853888\n      },\n      {\n        \"key\": \"other\",\n        \"total\": 0.027080704,\n        \"active\": 0.027080704\n      }\n    ],\n    \"inputB\": 0.937426944,\n    \"headB\": 0.937426944,\n    \"mainEncodedGB\": 530.290330112,\n    \"residualEncodedGB\": 35.737660672,\n    \"source\": \"tensor-mimo26\",\n    \"method\": \"索引 + 抽样张量形状；同结构复用并核验样本\",\n    \"templates\": 42,\n    \"headerShards\": 2\n  }\n}"
+    },
+    {
+      "id": "ced-v41-path",
+      "title": "DeepSeek-V4.1 技术报告 · CED / CSA2 执行路径",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf",
+      "type": "原始报告 + 配置形状预算",
+      "retrievedAt": "2026-12-25",
+      "sha256": "ba68e2e40408125ae6d2f63a9a241b61c73910691c74ec1a2a7023c851eac08d",
+      "quote": "§2.2：20层编码器 + 20层解码器；Prefill 执行编码器与最后 n_win tokens 的 Decoder SWA Bounded Replay；O(NL/2+n_win L/2)。§2.3 / §3.3：编码器3个Full，解码器1个Full+4个Reindex，候选最多2048块×8位置。层内矩阵仍按聚合形状按层分配，不是逐kernel实测。"
     }
   ]
 };

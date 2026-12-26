@@ -1,0 +1,185 @@
+{
+  "scope": "同负载、同硬件、同默认效率假设；旧版与新版计算代理对比，不是性能实测",
+  "records": [
+    {
+      "model": "DeepSeek V4.1 Flash · 1017",
+      "settings": {
+        "input": 8192,
+        "output": 1024,
+        "rate": 1,
+        "concurrency": 16,
+        "memoryGB": 288,
+        "budgetPercent": 80,
+        "workspaceGB": 8,
+        "ttftMax": 3000,
+        "tpotMax": 50,
+        "goal": "cards",
+        "batchMax": 32,
+        "batchWaitMs": 20
+      },
+      "before": {
+        "cards": 8,
+        "mode": "unified",
+        "nodes": 1,
+        "p": "8/8/1/1/1/1",
+        "d": "8/8/1/1/1/32",
+        "ttft": 191.98349992269888,
+        "tpot": 40.02080422429357
+      },
+      "after": {
+        "cards": 8,
+        "mode": "unified",
+        "nodes": 1,
+        "p": "8/8/1/1/8/1/1/1",
+        "d": "8/8/1/1/8/1/1/32",
+        "ttft": 175.4503059296495,
+        "tpot": 37.05036940932957
+      },
+      "pairs": 2733540
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "settings": {
+        "input": 8192,
+        "output": 1024,
+        "rate": 1,
+        "concurrency": 16,
+        "memoryGB": 288,
+        "budgetPercent": 80,
+        "workspaceGB": 8,
+        "ttftMax": 3000,
+        "tpotMax": 50,
+        "goal": "cards",
+        "batchMax": 32,
+        "batchWaitMs": 20
+      },
+      "before": {
+        "cards": 64,
+        "mode": "pd",
+        "nodes": 8,
+        "p": "16/8/1/2/1/1",
+        "d": "16/8/2/1/1/32",
+        "ttft": 462.02800727574066,
+        "tpot": 46.55168519339222
+      },
+      "after": {
+        "cards": 64,
+        "mode": "pd",
+        "nodes": 8,
+        "p": "16/8/1/2/16/1/1/1",
+        "d": "16/8/2/1/16/1/1/32",
+        "ttft": 497.7188321045049,
+        "tpot": 46.55168519339222
+      },
+      "pairs": 1130718
+    },
+    {
+      "model": "GLM-5.3 Flash",
+      "settings": {
+        "input": 8192,
+        "output": 1024,
+        "rate": 1,
+        "concurrency": 16,
+        "memoryGB": 288,
+        "budgetPercent": 80,
+        "workspaceGB": 8,
+        "ttftMax": 3000,
+        "tpotMax": 50,
+        "goal": "cards",
+        "batchMax": 32,
+        "batchWaitMs": 20
+      },
+      "before": {
+        "cards": 6,
+        "mode": "pd",
+        "nodes": 1,
+        "p": "2/1/1/2/1/1",
+        "d": "4/4/1/1/1/32",
+        "ttft": 329.84791763394975,
+        "tpot": 21.302212600134816
+      },
+      "after": {
+        "cards": 6,
+        "mode": "pd",
+        "nodes": 1,
+        "p": "2/1/1/2/2/1/1/1",
+        "d": "4/4/1/1/4/1/1/32",
+        "ttft": 346.8400849615424,
+        "tpot": 21.302212600134816
+      },
+      "pairs": 3902231
+    },
+    {
+      "model": "Qwen4 35B-A3B",
+      "settings": {
+        "input": 8192,
+        "output": 1024,
+        "rate": 1,
+        "concurrency": 16,
+        "memoryGB": 288,
+        "budgetPercent": 80,
+        "workspaceGB": 8,
+        "ttftMax": 3000,
+        "tpotMax": 50,
+        "goal": "cards",
+        "batchMax": 32,
+        "batchWaitMs": 20
+      },
+      "before": {
+        "cards": 1,
+        "mode": "unified",
+        "nodes": 1,
+        "p": "1/1/1/1/1/1",
+        "d": "1/1/1/1/1/32",
+        "ttft": 205.7344345978496,
+        "tpot": 42.450954794663815
+      },
+      "after": {
+        "cards": 1,
+        "mode": "unified",
+        "nodes": 1,
+        "p": "1/1/1/1/1/1/1/1",
+        "d": "1/1/1/1/1/1/1/32",
+        "ttft": 217.58191692235056,
+        "tpot": 42.450954794663815
+      },
+      "pairs": 4459760
+    },
+    {
+      "model": "MiMo V2.6 Pro MOPD",
+      "settings": {
+        "input": 8192,
+        "output": 1024,
+        "rate": 1,
+        "concurrency": 16,
+        "memoryGB": 288,
+        "budgetPercent": 80,
+        "workspaceGB": 8,
+        "ttftMax": 3000,
+        "tpotMax": 50,
+        "goal": "cards",
+        "batchMax": 32,
+        "batchWaitMs": 20
+      },
+      "before": {
+        "cards": 24,
+        "mode": "pd",
+        "nodes": 3,
+        "p": "8/2/1/4/1/1",
+        "d": "8/8/1/1/1/32",
+        "ttft": 289.65466513397485,
+        "tpot": 30.36480469603457
+      },
+      "after": {
+        "cards": 24,
+        "mode": "pd",
+        "nodes": 3,
+        "p": "8/1/1/8/8/1/1/1",
+        "d": "8/8/1/1/8/1/1/32",
+        "ttft": 305.7219050828499,
+        "tpot": 30.36480469603457
+      },
+      "pairs": 3296700
+    }
+  ]
+}

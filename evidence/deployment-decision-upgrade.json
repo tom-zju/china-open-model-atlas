@@ -1,0 +1,45 @@
+{
+  "modelVersion": 3,
+  "ced": {
+    "encoderLayers": 20,
+    "encoderGlobalLayers": 18,
+    "encoderIndexLayers": 3,
+    "decoderReindexLayers": 4,
+    "candidatePositions": 16384,
+    "globalProjectionB": 0.0262144,
+    "source": "ced-v41-path",
+    "projectionScope": "主KV/压缩投影的形状预算；不宣称包含全部注意力投影",
+    "kvSourceLayerIds": [
+      2,
+      8,
+      14,
+      20
+    ],
+    "indexSourceLayerIds": [
+      2,
+      8,
+      14,
+      20,
+      24,
+      28,
+      32,
+      36
+    ]
+  },
+  "sources": [
+    {
+      "id": "ced-v41-path",
+      "title": "DeepSeek-V4.1 技术报告 · CED / CSA2 执行路径",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf",
+      "type": "原始报告 + 配置形状预算",
+      "retrievedAt": "2026-12-25",
+      "sha256": "ba68e2e40408125ae6d2f63a9a241b61c73910691c74ec1a2a7023c851eac08d",
+      "quote": "§2.2：20层编码器 + 20层解码器；Prefill 执行编码器与最后 n_win tokens 的 Decoder SWA Bounded Replay；O(NL/2+n_win L/2)。§2.3 / §3.3：编码器3个Full，解码器1个Full+4个Reindex，候选最多2048块×8位置。层内矩阵仍按聚合形状按层分配，不是逐kernel实测。"
+    }
+  ],
+  "configReview": {
+    "url": "https://hf-mirror.com/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/main/config.json",
+    "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
+  },
+  "scope": "路径来自论文与配置；未逐层分类的矩阵按已核验聚合张量按层分配。专家/注意力重分布、有效带宽、缓冲均为理论预算。"
+}

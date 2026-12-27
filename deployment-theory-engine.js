@@ -185,6 +185,7 @@
  function ordered(plans,s){return plans.sort((x,y)=>s.goal==='latency'?x.tpotMs-y.tpotMs||x.ttftMs-y.ttftMs||x.cards-y.cards:s.goal==='throughput'?y.reqPerCard-x.reqPerCard||x.cards-y.cards:x.cards-y.cards||x.tpotMs-y.tpotMs||x.ttftMs-y.ttftMs);}
 
  function solve(m,h,raw,initial,custom={},options={}){
+  if(m.structureLimited)return {ok:true,pending:true,winner:null,alternatives:[],assumptions:assumptions(h,custom),architecture:raw,errors:['GLM-5.4权重与Loop配置已公开。当前计算引擎尚未覆盖两遍循环、第二遍局部KV及索引复用，不沿用GLM-5.3 Flash的部署结果。']};
   const s={batchMax:32,batchWaitMs:20,concurrencyMode:'minimum',candidatePolicy:'analytic',...initial},a=assumptions(h,custom),errors=validate(m,h,raw,s,a);
   if(errors.length)return {ok:false,errors,assumptions:a};
   if(m.pending&&!s.allowHypothesis)return {ok:true,pending:true,winner:null,alternatives:[],assumptions:a,architecture:raw,errors:['M4 权重与完整配置未公开。可启用假设实验，但不会生成工程部署结论。']};

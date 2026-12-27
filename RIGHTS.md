@@ -15,3 +15,5 @@
 `paper-*-review.png` 引用少量与术语直接相关的论文图，包括 DeepSeek-V4 / V4.1、Qwen3.8、MSA / MSA2、Kimi K3、mHC、Engram、Attention Residuals、MiniMax-01、原始 GLM、DeepSeek-V3 与 Mistral 7B 的图示。图内文字与结构未改写；PDF 图保留完整图形与图注，中文说明在图外单列。整体图中的局部模块及相关系统时序均标明范围，不声称是另一个术语的完整官方架构图。
 
 这些原图的权利归原论文作者与相应权利人，本项目未据此向使用者授予额外再利用许可。需要单独使用原图时应查阅原文许可。来源、图号、尺寸、文件及源文档校验记录见 [图示来源记录](evidence/term-figure-sources.json)，逐术语的选图与解读范围见 [图示质量核查](docs/ARCHITECTURE-FIGURE-QUALITY.md)。
+
+`paper-glm54-loop.png` 是 Z.AI 在 GLM-5 官方仓库与 GLM-5.4 模型卡公布的 Loop Architecture 原图，来源为 [model_54.png](https://github.com/zai-org/GLM-5/blob/main/resources/model_54.png)。用于解释循环执行和缓存复用，内容未改写，权利归原作者。它是官方模型结构图，未标作独立论文图。

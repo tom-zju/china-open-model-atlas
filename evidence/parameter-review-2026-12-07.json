@@ -1,6 +1,6 @@
 {
   "reviewedOn": "2026-12-07",
-  "scope": "All 35 historical representative entries. Source/config consistency review, not a re-count of every tensor in every checkpoint.",
+  "scope": "35 historical records plus GLM-5.4 reviewed on 2026-12-25; each record retains its own review date.",
   "unit": "B = 10^9 logical parameters",
   "denseConvention": "Dense 没有 MoE 专家路由；按整模型参数口径，激活量与总量相同（100%）。词嵌入和输出头按完整矩阵计入，不是统计某 token 实际查到的词表行，也不等于 FLOPs 或显存。",
   "limitations": [
@@ -2367,6 +2367,65 @@
       "structureChecks": {},
       "changes": {},
       "note": "官方技术资料披露 2.74T / 66B；截至本次快照权重仍待发布，只能确认披露规模，不能完成独立配置或张量拆分核算。"
+    },
+    {
+      "id": "glm54",
+      "name": "GLM-5.4",
+      "reviewedOn": "2026-12-25",
+      "displayBasis": "official",
+      "displayBasisLabel": "官方披露",
+      "applied": {
+        "totalB": 744,
+        "activeB": 40,
+        "activePrefillB": null,
+        "memoryB": null,
+        "auxB": 9.95292032
+      },
+      "calculatedMain": {
+        "totalB": 743.377012994,
+        "activeB": 41.250523394,
+        "method": "按权重形状核算；唯一权重激活口径"
+      },
+      "claim": {
+        "text": "官方模型表 GLM-5.4: 744B-A40B；独立权重与循环执行不混算。",
+        "source": "https://github.com/zai-org/GLM-5/blob/main/README.md",
+        "type": "official-excerpt-or-table-transcription"
+      },
+      "cardSnapshot": {
+        "url": "https://huggingface.co/zai-org/GLM-5.4/blob/main/README.md",
+        "sha256": "9e1834d1203a2ccc2a19932bb89132d61256e4ab0130838bf6c2c09c6aaa4078",
+        "status": 200
+      },
+      "configSnapshot": {
+        "url": "https://huggingface.co/zai-org/GLM-5.4/blob/main/config.json",
+        "accessUrl": "https://hf-mirror.com/zai-org/GLM-5.4/resolve/main/config.json",
+        "sha256": "373d86231c3e19337c4bb57c3482efc528404b27e43b3335ef8f583d6718fd1f",
+        "savedPath": "evidence/configs/zai-org__GLM-5.4__config.json",
+        "matchesSavedConfig": true
+      },
+      "structureChecks": {
+        "layers": {
+          "value": 78,
+          "status": "matches-official-config"
+        },
+        "hidden": {
+          "value": 6144,
+          "status": "matches-official-config"
+        },
+        "experts": {
+          "value": 256,
+          "status": "matches-official-config"
+        },
+        "topK": {
+          "value": 8,
+          "status": "matches-official-config"
+        },
+        "shared": {
+          "value": 1,
+          "status": "matches-official-config"
+        }
+      },
+      "note": "官方模型表披露 744B / 激活40B。按权重形状核算主干743.377B，排除约0.656B视觉与9.953B附加预测层及量化尺度。78个独立主干层中的28层执行两遍，逻辑执行深度106层；权重复用不增加存储参数，却增加计算。模块激活估算按唯一权重的Top-K口径，不代表循环两遍的FLOPs。"
     }
   ]
 }

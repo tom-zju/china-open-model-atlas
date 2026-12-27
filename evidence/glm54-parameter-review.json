@@ -1,0 +1,4894 @@
+{
+  "model": "zai-org/GLM-5.4",
+  "reviewedOn": "2026-12-25",
+  "revision": "e123c583d8cea643b7fec941d9b4b925a4ca4c2b",
+  "source": "https://huggingface.co/zai-org/GLM-5.4/blob/main/model.safetensors.index.json",
+  "indexSha256": "2a3cb217dc1bd208fdd2425f35a2ab1fb01b71d707a761fc976790dea73a3def",
+  "configSha256": "373d86231c3e19337c4bb57c3482efc528404b27e43b3335ef8f583d6718fd1f",
+  "officialModelTableSha256": "4b50196d45fae7e3f1d7b70f9347b1574b45ab8298fc7e5ee0e7f00b0b9500a3",
+  "headerCaptures": [
+    {
+      "name": "model-00001-of-00282.safetensors",
+      "bytes": 7792,
+      "sha256": "80c08cf98fe3d92b076c0845b82674c1e4ae6547584effe3784c816c914e1b45",
+      "tensors": 58,
+      "status": 200
+    },
+    {
+      "name": "model-00005-of-00282.safetensors",
+      "bytes": 60856,
+      "sha256": "7a2ed5d6944e9389adc62917ef29d874136be5eb368f321bb847cf9d75c06af1",
+      "tensors": 421,
+      "status": 200
+    },
+    {
+      "name": "model-00010-of-00282.safetensors",
+      "bytes": 62064,
+      "sha256": "929970a3cf8bd1007b3b26607d7df51b9f81e91fe02b607bad7d26b323129501",
+      "tensors": 426,
+      "status": 200
+    },
+    {
+      "name": "model-00270-of-00282.safetensors",
+      "bytes": 58736,
+      "sha256": "482623e1c38fd0abce3de9ff2bc464b2ddcf6f3f0a86866e7420a4aaccc33b51",
+      "tensors": 407,
+      "status": 200
+    },
+    {
+      "name": "model-00274-of-00282.safetensors",
+      "bytes": 60856,
+      "sha256": "7328c3e96d2cf277bbde43f15f3086b5a7b2c365e380f0fc4c276098c43704e9",
+      "tensors": 422,
+      "status": 200
+    },
+    {
+      "name": "model-00282-of-00282.safetensors",
+      "bytes": 39976,
+      "sha256": "6ba1116dfaca34201bbcc4cbbf3802e69fe69fc19a38b6d5f3385713fb006c79",
+      "tensors": 355,
+      "status": 200
+    }
+  ],
+  "calculatedMain": {
+    "complete": true,
+    "parts": [
+      {
+        "key": "attention",
+        "total": 13.068542208,
+        "active": 13.068542208
+      },
+      {
+        "key": "dense",
+        "total": 0.679477248,
+        "active": 0.679477248
+      },
+      {
+        "key": "routed",
+        "total": 724.7757312,
+        "active": 22.6492416
+      },
+      {
+        "key": "shared",
+        "total": 2.8311552,
+        "active": 2.8311552
+      },
+      {
+        "key": "router",
+        "total": 0.1179648,
+        "active": 0.1179648
+      },
+      {
+        "key": "embedding",
+        "total": 1.90316544,
+        "active": 1.90316544
+      },
+      {
+        "key": "other",
+        "total": 0.000976898,
+        "active": 0.000976898
+      }
+    ],
+    "total": 743.377012994,
+    "active": 41.250523394,
+    "activationComplete": false,
+    "method": "按权重形状核算",
+    "note": "官方模型表披露 744B / 激活40B。按权重形状核算主干743.377B，排除约0.656B视觉与9.953B附加预测层及量化尺度。78个独立主干层中的28层执行两遍，逻辑执行深度106层；权重复用不增加存储参数，却增加计算。模块激活估算按唯一权重的Top-K口径，不代表循环两遍的FLOPs。",
+    "weightIndexSource": "https://huggingface.co/zai-org/GLM-5.4/blob/main/model.safetensors.index.json",
+    "verification": {
+      "tensors": 118980,
+      "shapeClasses": 418,
+      "headerShards": 6
+    }
+  },
+  "visionB": 0.65590784,
+  "auxiliaryB": 9.95292032,
+  "shapeTemplates": [
+    {
+      "part": "embedding",
+      "namePattern": "lm_head.weight",
+      "sample": "lm_head.weight",
+      "shape": [
+        154880,
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 951582720,
+      "multiplicity": 1
+    },
+    {
+      "part": "other",
+      "namePattern": "loop_region_gate_#_#.bias",
+      "sample": "loop_region_gate_1_0.bias",
+      "shape": [
+        1
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1,
+      "multiplicity": 2
+    },
+    {
+      "part": "other",
+      "namePattern": "loop_region_gate_#_#.weight",
+      "sample": "loop_region_gate_1_0.weight",
+      "shape": [
+        1,
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 6144,
+      "multiplicity": 2
+    },
+    {
+      "part": "embedding",
+      "namePattern": "model.language_model.embed_tokens.weight",
+      "sample": "model.language_model.embed_tokens.weight",
+      "shape": [
+        154880,
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 951582720,
+      "multiplicity": 1
+    },
+    {
+      "part": "other",
+      "namePattern": "model.language_model\\.layers.#.input_layernorm.weight",
+      "sample": "model.language_model.layers.0.input_layernorm.weight",
+      "shape": [
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 6144,
+      "multiplicity": 78
+    },
+    {
+      "part": "dense",
+      "namePattern": "model.language_model\\.layers.#.mlp.down_proj.weight",
+      "sample": "model.language_model.layers.0.mlp.down_proj.weight",
+      "shape": [
+        6144,
+        12288
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 75497472,
+      "multiplicity": 3
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.mlp.down_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.0.mlp.down_proj.weight_scale_inv",
+      "shape": [
+        6144,
+        384
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 2359296,
+      "multiplicity": 3
+    },
+    {
+      "part": "dense",
+      "namePattern": "model.language_model\\.layers.#.mlp.gate_proj.weight",
+      "sample": "model.language_model.layers.0.mlp.gate_proj.weight",
+      "shape": [
+        12288,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 75497472,
+      "multiplicity": 3
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.mlp.gate_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.0.mlp.gate_proj.weight_scale_inv",
+      "shape": [
+        12288,
+        192
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 2359296,
+      "multiplicity": 3
+    },
+    {
+      "part": "dense",
+      "namePattern": "model.language_model\\.layers.#.mlp.up_proj.weight",
+      "sample": "model.language_model.layers.0.mlp.up_proj.weight",
+      "shape": [
+        12288,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 75497472,
+      "multiplicity": 3
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.mlp.up_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.0.mlp.up_proj.weight_scale_inv",
+      "shape": [
+        12288,
+        192
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 2359296,
+      "multiplicity": 3
+    },
+    {
+      "part": "other",
+      "namePattern": "model.language_model\\.layers.#.post_attention_layernorm.weight",
+      "sample": "model.language_model.layers.0.post_attention_layernorm.weight",
+      "shape": [
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 6144,
+      "multiplicity": 78
+    },
+    {
+      "part": "attention",
+      "namePattern": "model.language_model\\.layers.#.self_attn.indexer.k_norm.bias",
+      "sample": "model.language_model.layers.0.self_attn.indexer.k_norm.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 128,
+      "multiplicity": 21
+    },
+    {
+      "part": "attention",
+      "namePattern": "model.language_model\\.layers.#.self_attn.indexer.k_norm.weight",
+      "sample": "model.language_model.layers.0.self_attn.indexer.k_norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 128,
+      "multiplicity": 21
+    },
+    {
+      "part": "attention",
+      "namePattern": "model.language_model\\.layers.#.self_attn.indexer.weights_proj.weight",
+      "sample": "model.language_model.layers.0.self_attn.indexer.weights_proj.weight",
+      "shape": [
+        32,
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 196608,
+      "multiplicity": 21
+    },
+    {
+      "part": "attention",
+      "namePattern": "model.language_model\\.layers.#.self_attn.indexer.wk.weight",
+      "sample": "model.language_model.layers.0.self_attn.indexer.wk.weight",
+      "shape": [
+        128,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 786432,
+      "multiplicity": 21
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.self_attn.indexer.wk.weight_scale_inv",
+      "sample": "model.language_model.layers.0.self_attn.indexer.wk.weight_scale_inv",
+      "shape": [
+        128,
+        192
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 24576,
+      "multiplicity": 22
+    },
+    {
+      "part": "attention",
+      "namePattern": "model.language_model\\.layers.#.self_attn.indexer.wq_b.weight",
+      "sample": "model.language_model.layers.0.self_attn.indexer.wq_b.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 8388608,
+      "multiplicity": 21
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.self_attn.indexer.wq_b.weight_scale_inv",
+      "sample": "model.language_model.layers.0.self_attn.indexer.wq_b.weight_scale_inv",
+      "shape": [
+        4096,
+        64
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 262144,
+      "multiplicity": 22
+    },
+    {
+      "part": "attention",
+      "namePattern": "model.language_model\\.layers.#.self_attn.kv_a_layernorm.weight",
+      "sample": "model.language_model.layers.0.self_attn.kv_a_layernorm.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 512,
+      "multiplicity": 78
+    },
+    {
+      "part": "attention",
+      "namePattern": "model.language_model\\.layers.#.self_attn.kv_a_proj_with_mqa.weight",
+      "sample": "model.language_model.layers.0.self_attn.kv_a_proj_with_mqa.weight",
+      "shape": [
+        576,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 3538944,
+      "multiplicity": 78
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.self_attn.kv_a_proj_with_mqa.weight_scale_inv",
+      "sample": "model.language_model.layers.0.self_attn.kv_a_proj_with_mqa.weight_scale_inv",
+      "shape": [
+        576,
+        192
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 110592,
+      "multiplicity": 79
+    },
+    {
+      "part": "attention",
+      "namePattern": "model.language_model\\.layers.#.self_attn.kv_b_proj.weight",
+      "sample": "model.language_model.layers.0.self_attn.kv_b_proj.weight",
+      "shape": [
+        28672,
+        512
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 14680064,
+      "multiplicity": 78
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.self_attn.kv_b_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.0.self_attn.kv_b_proj.weight_scale_inv",
+      "shape": [
+        28672,
+        16
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 458752,
+      "multiplicity": 79
+    },
+    {
+      "part": "attention",
+      "namePattern": "model.language_model\\.layers.#.self_attn.o_proj.weight",
+      "sample": "model.language_model.layers.0.self_attn.o_proj.weight",
+      "shape": [
+        6144,
+        16384
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 100663296,
+      "multiplicity": 78
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.self_attn.o_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.0.self_attn.o_proj.weight_scale_inv",
+      "shape": [
+        6144,
+        512
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 79
+    },
+    {
+      "part": "attention",
+      "namePattern": "model.language_model\\.layers.#.self_attn.q_a_layernorm.weight",
+      "sample": "model.language_model.layers.0.self_attn.q_a_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 2048,
+      "multiplicity": 78
+    },
+    {
+      "part": "attention",
+      "namePattern": "model.language_model\\.layers.#.self_attn.q_a_proj.weight",
+      "sample": "model.language_model.layers.0.self_attn.q_a_proj.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 78
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.self_attn.q_a_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.0.self_attn.q_a_proj.weight_scale_inv",
+      "shape": [
+        2048,
+        192
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 393216,
+      "multiplicity": 79
+    },
+    {
+      "part": "attention",
+      "namePattern": "model.language_model\\.layers.#.self_attn.q_b_proj.weight",
+      "sample": "model.language_model.layers.0.self_attn.q_b_proj.weight",
+      "shape": [
+        16384,
+        2048
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 33554432,
+      "multiplicity": 78
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.self_attn.q_b_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.0.self_attn.q_b_proj.weight_scale_inv",
+      "shape": [
+        16384,
+        64
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 79
+    },
+    {
+      "part": "routed",
+      "namePattern": "model.language_model\\.layers.#.mlp\\.experts.#.down_proj.weight",
+      "sample": "model.language_model.layers.12.mlp.experts.138.down_proj.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 19200
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.mlp\\.experts.#.down_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.12.mlp.experts.138.down_proj.weight_scale_inv",
+      "shape": [
+        6144,
+        64
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 393216,
+      "multiplicity": 19456
+    },
+    {
+      "part": "routed",
+      "namePattern": "model.language_model\\.layers.#.mlp\\.experts.#.gate_proj.weight",
+      "sample": "model.language_model.layers.12.mlp.experts.138.gate_proj.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 19200
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.mlp\\.experts.#.gate_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.12.mlp.experts.138.gate_proj.weight_scale_inv",
+      "shape": [
+        2048,
+        192
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 393216,
+      "multiplicity": 19456
+    },
+    {
+      "part": "routed",
+      "namePattern": "model.language_model\\.layers.#.mlp\\.experts.#.up_proj.weight",
+      "sample": "model.language_model.layers.12.mlp.experts.138.up_proj.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 19200
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.mlp\\.experts.#.up_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.12.mlp.experts.138.up_proj.weight_scale_inv",
+      "shape": [
+        2048,
+        192
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 393216,
+      "multiplicity": 19456
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.mlp.gate.e_score_correction_bias",
+      "sample": "model.language_model.layers.10.mlp.gate.e_score_correction_bias",
+      "shape": [
+        256
+      ],
+      "dtype": "F32",
+      "logicalPerTensor": 256,
+      "multiplicity": 76
+    },
+    {
+      "part": "router",
+      "namePattern": "model.language_model\\.layers.#.mlp.gate.weight",
+      "sample": "model.language_model.layers.10.mlp.gate.weight",
+      "shape": [
+        256,
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1572864,
+      "multiplicity": 75
+    },
+    {
+      "part": "shared",
+      "namePattern": "model.language_model\\.layers.#.mlp.shared_experts.down_proj.weight",
+      "sample": "model.language_model.layers.10.mlp.shared_experts.down_proj.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 75
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.mlp.shared_experts.down_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.10.mlp.shared_experts.down_proj.weight_scale_inv",
+      "shape": [
+        6144,
+        64
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 393216,
+      "multiplicity": 76
+    },
+    {
+      "part": "shared",
+      "namePattern": "model.language_model\\.layers.#.mlp.shared_experts.gate_proj.weight",
+      "sample": "model.language_model.layers.10.mlp.shared_experts.gate_proj.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 75
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.mlp.shared_experts.gate_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.10.mlp.shared_experts.gate_proj.weight_scale_inv",
+      "shape": [
+        2048,
+        192
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 393216,
+      "multiplicity": 76
+    },
+    {
+      "part": "shared",
+      "namePattern": "model.language_model\\.layers.#.mlp.shared_experts.up_proj.weight",
+      "sample": "model.language_model.layers.10.mlp.shared_experts.up_proj.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 75
+    },
+    {
+      "part": "buffer",
+      "namePattern": "model.language_model\\.layers.#.mlp.shared_experts.up_proj.weight_scale_inv",
+      "sample": "model.language_model.layers.10.mlp.shared_experts.up_proj.weight_scale_inv",
+      "shape": [
+        2048,
+        192
+      ],
+      "dtype": "U8",
+      "logicalPerTensor": 393216,
+      "multiplicity": 76
+    },
+    {
+      "part": "other",
+      "namePattern": "model.language_model.norm.weight",
+      "sample": "model.language_model.norm.weight",
+      "shape": [
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 6144,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.attn.k_norm.weight",
+      "sample": "model.visual.blocks.0.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.attn.proj.bias",
+      "sample": "model.visual.blocks.0.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.attn.proj.weight",
+      "sample": "model.visual.blocks.0.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.attn.q_norm.weight",
+      "sample": "model.visual.blocks.0.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.attn.qkv.bias",
+      "sample": "model.visual.blocks.0.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.attn.qkv.weight",
+      "sample": "model.visual.blocks.0.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.0.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.0.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.0.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.0.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.0.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.0.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.norm1.weight",
+      "sample": "model.visual.blocks.0.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.0.norm2.weight",
+      "sample": "model.visual.blocks.0.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.attn.k_norm.weight",
+      "sample": "model.visual.blocks.1.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.attn.proj.bias",
+      "sample": "model.visual.blocks.1.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.attn.proj.weight",
+      "sample": "model.visual.blocks.1.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.attn.q_norm.weight",
+      "sample": "model.visual.blocks.1.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.attn.qkv.bias",
+      "sample": "model.visual.blocks.1.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.attn.qkv.weight",
+      "sample": "model.visual.blocks.1.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.1.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.1.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.1.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.1.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.1.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.1.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.norm1.weight",
+      "sample": "model.visual.blocks.1.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.1.norm2.weight",
+      "sample": "model.visual.blocks.1.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.attn.k_norm.weight",
+      "sample": "model.visual.blocks.10.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.attn.proj.bias",
+      "sample": "model.visual.blocks.10.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.attn.proj.weight",
+      "sample": "model.visual.blocks.10.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.attn.q_norm.weight",
+      "sample": "model.visual.blocks.10.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.attn.qkv.bias",
+      "sample": "model.visual.blocks.10.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.attn.qkv.weight",
+      "sample": "model.visual.blocks.10.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.10.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.10.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.10.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.10.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.10.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.10.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.norm1.weight",
+      "sample": "model.visual.blocks.10.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.10.norm2.weight",
+      "sample": "model.visual.blocks.10.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.attn.k_norm.weight",
+      "sample": "model.visual.blocks.11.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.attn.proj.bias",
+      "sample": "model.visual.blocks.11.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.attn.proj.weight",
+      "sample": "model.visual.blocks.11.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.attn.q_norm.weight",
+      "sample": "model.visual.blocks.11.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.attn.qkv.bias",
+      "sample": "model.visual.blocks.11.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.attn.qkv.weight",
+      "sample": "model.visual.blocks.11.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.11.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.11.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.11.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.11.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.11.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.11.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.norm1.weight",
+      "sample": "model.visual.blocks.11.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.11.norm2.weight",
+      "sample": "model.visual.blocks.11.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.attn.k_norm.weight",
+      "sample": "model.visual.blocks.12.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.attn.proj.bias",
+      "sample": "model.visual.blocks.12.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.attn.proj.weight",
+      "sample": "model.visual.blocks.12.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.attn.q_norm.weight",
+      "sample": "model.visual.blocks.12.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.attn.qkv.bias",
+      "sample": "model.visual.blocks.12.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.attn.qkv.weight",
+      "sample": "model.visual.blocks.12.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.12.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.12.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.12.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.12.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.12.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.12.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.norm1.weight",
+      "sample": "model.visual.blocks.12.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.12.norm2.weight",
+      "sample": "model.visual.blocks.12.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.attn.k_norm.weight",
+      "sample": "model.visual.blocks.13.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.attn.proj.bias",
+      "sample": "model.visual.blocks.13.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.attn.proj.weight",
+      "sample": "model.visual.blocks.13.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.attn.q_norm.weight",
+      "sample": "model.visual.blocks.13.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.attn.qkv.bias",
+      "sample": "model.visual.blocks.13.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.attn.qkv.weight",
+      "sample": "model.visual.blocks.13.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.13.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.13.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.13.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.13.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.13.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.13.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.norm1.weight",
+      "sample": "model.visual.blocks.13.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.13.norm2.weight",
+      "sample": "model.visual.blocks.13.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.attn.k_norm.weight",
+      "sample": "model.visual.blocks.14.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.attn.proj.bias",
+      "sample": "model.visual.blocks.14.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.attn.proj.weight",
+      "sample": "model.visual.blocks.14.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.attn.q_norm.weight",
+      "sample": "model.visual.blocks.14.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.attn.qkv.bias",
+      "sample": "model.visual.blocks.14.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.attn.qkv.weight",
+      "sample": "model.visual.blocks.14.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.14.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.14.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.14.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.14.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.14.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.14.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.norm1.weight",
+      "sample": "model.visual.blocks.14.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.14.norm2.weight",
+      "sample": "model.visual.blocks.14.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.attn.k_norm.weight",
+      "sample": "model.visual.blocks.15.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.attn.proj.bias",
+      "sample": "model.visual.blocks.15.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.attn.proj.weight",
+      "sample": "model.visual.blocks.15.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.attn.q_norm.weight",
+      "sample": "model.visual.blocks.15.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.attn.qkv.bias",
+      "sample": "model.visual.blocks.15.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.attn.qkv.weight",
+      "sample": "model.visual.blocks.15.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.15.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.15.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.15.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.15.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.15.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.15.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.norm1.weight",
+      "sample": "model.visual.blocks.15.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.15.norm2.weight",
+      "sample": "model.visual.blocks.15.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.attn.k_norm.weight",
+      "sample": "model.visual.blocks.16.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.attn.proj.bias",
+      "sample": "model.visual.blocks.16.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.attn.proj.weight",
+      "sample": "model.visual.blocks.16.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.attn.q_norm.weight",
+      "sample": "model.visual.blocks.16.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.attn.qkv.bias",
+      "sample": "model.visual.blocks.16.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.attn.qkv.weight",
+      "sample": "model.visual.blocks.16.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.16.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.16.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.16.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.16.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.16.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.16.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.norm1.weight",
+      "sample": "model.visual.blocks.16.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.16.norm2.weight",
+      "sample": "model.visual.blocks.16.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.attn.k_norm.weight",
+      "sample": "model.visual.blocks.17.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.attn.proj.bias",
+      "sample": "model.visual.blocks.17.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.attn.proj.weight",
+      "sample": "model.visual.blocks.17.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.attn.q_norm.weight",
+      "sample": "model.visual.blocks.17.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.attn.qkv.bias",
+      "sample": "model.visual.blocks.17.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.attn.qkv.weight",
+      "sample": "model.visual.blocks.17.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.17.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.17.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.17.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.17.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.17.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.17.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.norm1.weight",
+      "sample": "model.visual.blocks.17.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.17.norm2.weight",
+      "sample": "model.visual.blocks.17.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.attn.k_norm.weight",
+      "sample": "model.visual.blocks.18.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.attn.proj.bias",
+      "sample": "model.visual.blocks.18.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.attn.proj.weight",
+      "sample": "model.visual.blocks.18.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.attn.q_norm.weight",
+      "sample": "model.visual.blocks.18.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.attn.qkv.bias",
+      "sample": "model.visual.blocks.18.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.attn.qkv.weight",
+      "sample": "model.visual.blocks.18.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.18.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.18.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.18.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.18.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.18.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.18.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.norm1.weight",
+      "sample": "model.visual.blocks.18.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.18.norm2.weight",
+      "sample": "model.visual.blocks.18.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.attn.k_norm.weight",
+      "sample": "model.visual.blocks.19.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.attn.proj.bias",
+      "sample": "model.visual.blocks.19.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.attn.proj.weight",
+      "sample": "model.visual.blocks.19.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.attn.q_norm.weight",
+      "sample": "model.visual.blocks.19.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.attn.qkv.bias",
+      "sample": "model.visual.blocks.19.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.attn.qkv.weight",
+      "sample": "model.visual.blocks.19.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.19.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.19.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.19.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.19.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.19.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.19.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.norm1.weight",
+      "sample": "model.visual.blocks.19.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.19.norm2.weight",
+      "sample": "model.visual.blocks.19.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.attn.k_norm.weight",
+      "sample": "model.visual.blocks.2.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.attn.proj.bias",
+      "sample": "model.visual.blocks.2.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.attn.proj.weight",
+      "sample": "model.visual.blocks.2.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.attn.q_norm.weight",
+      "sample": "model.visual.blocks.2.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.attn.qkv.bias",
+      "sample": "model.visual.blocks.2.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.attn.qkv.weight",
+      "sample": "model.visual.blocks.2.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.2.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.2.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.2.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.2.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.2.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.2.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.norm1.weight",
+      "sample": "model.visual.blocks.2.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.2.norm2.weight",
+      "sample": "model.visual.blocks.2.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.attn.k_norm.weight",
+      "sample": "model.visual.blocks.20.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.attn.proj.bias",
+      "sample": "model.visual.blocks.20.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.attn.proj.weight",
+      "sample": "model.visual.blocks.20.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.attn.q_norm.weight",
+      "sample": "model.visual.blocks.20.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.attn.qkv.bias",
+      "sample": "model.visual.blocks.20.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.attn.qkv.weight",
+      "sample": "model.visual.blocks.20.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.20.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.20.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.20.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.20.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.20.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.20.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.norm1.weight",
+      "sample": "model.visual.blocks.20.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.20.norm2.weight",
+      "sample": "model.visual.blocks.20.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.attn.k_norm.weight",
+      "sample": "model.visual.blocks.21.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.attn.proj.bias",
+      "sample": "model.visual.blocks.21.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.attn.proj.weight",
+      "sample": "model.visual.blocks.21.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.attn.q_norm.weight",
+      "sample": "model.visual.blocks.21.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.attn.qkv.bias",
+      "sample": "model.visual.blocks.21.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.attn.qkv.weight",
+      "sample": "model.visual.blocks.21.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.21.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.21.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.21.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.21.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.21.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.21.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.norm1.weight",
+      "sample": "model.visual.blocks.21.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.21.norm2.weight",
+      "sample": "model.visual.blocks.21.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.attn.k_norm.weight",
+      "sample": "model.visual.blocks.22.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.attn.proj.bias",
+      "sample": "model.visual.blocks.22.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.attn.proj.weight",
+      "sample": "model.visual.blocks.22.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.attn.q_norm.weight",
+      "sample": "model.visual.blocks.22.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.attn.qkv.bias",
+      "sample": "model.visual.blocks.22.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.attn.qkv.weight",
+      "sample": "model.visual.blocks.22.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.22.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.22.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.22.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.22.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.22.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.22.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.norm1.weight",
+      "sample": "model.visual.blocks.22.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.22.norm2.weight",
+      "sample": "model.visual.blocks.22.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.attn.k_norm.weight",
+      "sample": "model.visual.blocks.23.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.attn.proj.bias",
+      "sample": "model.visual.blocks.23.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.attn.proj.weight",
+      "sample": "model.visual.blocks.23.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.attn.q_norm.weight",
+      "sample": "model.visual.blocks.23.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.attn.qkv.bias",
+      "sample": "model.visual.blocks.23.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.attn.qkv.weight",
+      "sample": "model.visual.blocks.23.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.23.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.23.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.23.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.23.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.23.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.23.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.norm1.weight",
+      "sample": "model.visual.blocks.23.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.23.norm2.weight",
+      "sample": "model.visual.blocks.23.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.attn.k_norm.weight",
+      "sample": "model.visual.blocks.3.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.attn.proj.bias",
+      "sample": "model.visual.blocks.3.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.attn.proj.weight",
+      "sample": "model.visual.blocks.3.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.attn.q_norm.weight",
+      "sample": "model.visual.blocks.3.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.attn.qkv.bias",
+      "sample": "model.visual.blocks.3.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.attn.qkv.weight",
+      "sample": "model.visual.blocks.3.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.3.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.3.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.3.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.3.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.3.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.3.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.norm1.weight",
+      "sample": "model.visual.blocks.3.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.3.norm2.weight",
+      "sample": "model.visual.blocks.3.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.attn.k_norm.weight",
+      "sample": "model.visual.blocks.4.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.attn.proj.bias",
+      "sample": "model.visual.blocks.4.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.attn.proj.weight",
+      "sample": "model.visual.blocks.4.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.attn.q_norm.weight",
+      "sample": "model.visual.blocks.4.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.attn.qkv.bias",
+      "sample": "model.visual.blocks.4.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.attn.qkv.weight",
+      "sample": "model.visual.blocks.4.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.4.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.4.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.4.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.4.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.4.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.4.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.norm1.weight",
+      "sample": "model.visual.blocks.4.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.4.norm2.weight",
+      "sample": "model.visual.blocks.4.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.attn.k_norm.weight",
+      "sample": "model.visual.blocks.5.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.attn.proj.bias",
+      "sample": "model.visual.blocks.5.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.attn.proj.weight",
+      "sample": "model.visual.blocks.5.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.attn.q_norm.weight",
+      "sample": "model.visual.blocks.5.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.attn.qkv.bias",
+      "sample": "model.visual.blocks.5.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.attn.qkv.weight",
+      "sample": "model.visual.blocks.5.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.5.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.5.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.5.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.5.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.5.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.5.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.norm1.weight",
+      "sample": "model.visual.blocks.5.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.5.norm2.weight",
+      "sample": "model.visual.blocks.5.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.attn.k_norm.weight",
+      "sample": "model.visual.blocks.6.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.attn.proj.bias",
+      "sample": "model.visual.blocks.6.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.attn.proj.weight",
+      "sample": "model.visual.blocks.6.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.attn.q_norm.weight",
+      "sample": "model.visual.blocks.6.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.attn.qkv.bias",
+      "sample": "model.visual.blocks.6.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.attn.qkv.weight",
+      "sample": "model.visual.blocks.6.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.6.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.6.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.6.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.6.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.6.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.6.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.norm1.weight",
+      "sample": "model.visual.blocks.6.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.6.norm2.weight",
+      "sample": "model.visual.blocks.6.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.attn.k_norm.weight",
+      "sample": "model.visual.blocks.7.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.attn.proj.bias",
+      "sample": "model.visual.blocks.7.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.attn.proj.weight",
+      "sample": "model.visual.blocks.7.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.attn.q_norm.weight",
+      "sample": "model.visual.blocks.7.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.attn.qkv.bias",
+      "sample": "model.visual.blocks.7.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.attn.qkv.weight",
+      "sample": "model.visual.blocks.7.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.7.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.7.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.7.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.7.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.7.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.7.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.norm1.weight",
+      "sample": "model.visual.blocks.7.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.7.norm2.weight",
+      "sample": "model.visual.blocks.7.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.attn.k_norm.weight",
+      "sample": "model.visual.blocks.8.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.attn.proj.bias",
+      "sample": "model.visual.blocks.8.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.attn.proj.weight",
+      "sample": "model.visual.blocks.8.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.attn.q_norm.weight",
+      "sample": "model.visual.blocks.8.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.attn.qkv.bias",
+      "sample": "model.visual.blocks.8.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.attn.qkv.weight",
+      "sample": "model.visual.blocks.8.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.8.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.8.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.8.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.8.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.8.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.8.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.norm1.weight",
+      "sample": "model.visual.blocks.8.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.8.norm2.weight",
+      "sample": "model.visual.blocks.8.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.attn.k_norm.weight",
+      "sample": "model.visual.blocks.9.attn.k_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.attn.proj.bias",
+      "sample": "model.visual.blocks.9.attn.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.attn.proj.weight",
+      "sample": "model.visual.blocks.9.attn.proj.weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1048576,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.attn.q_norm.weight",
+      "sample": "model.visual.blocks.9.attn.q_norm.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 64,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.attn.qkv.bias",
+      "sample": "model.visual.blocks.9.attn.qkv.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3072,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.attn.qkv.weight",
+      "sample": "model.visual.blocks.9.attn.qkv.weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 3145728,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.mlp.down_proj.bias",
+      "sample": "model.visual.blocks.9.mlp.down_proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.mlp.down_proj.weight",
+      "sample": "model.visual.blocks.9.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.mlp.gate_proj.bias",
+      "sample": "model.visual.blocks.9.mlp.gate_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.mlp.gate_proj.weight",
+      "sample": "model.visual.blocks.9.mlp.gate_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.mlp.up_proj.bias",
+      "sample": "model.visual.blocks.9.mlp.up_proj.bias",
+      "shape": [
+        4096
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4096,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.mlp.up_proj.weight",
+      "sample": "model.visual.blocks.9.mlp.up_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 4194304,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.norm1.weight",
+      "sample": "model.visual.blocks.9.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.blocks.9.norm2.weight",
+      "sample": "model.visual.blocks.9.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.downsample.bias",
+      "sample": "model.visual.downsample.bias",
+      "shape": [
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 6144,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.downsample.weight",
+      "sample": "model.visual.downsample.weight",
+      "shape": [
+        6144,
+        1024,
+        2,
+        2
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 25165824,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.merger.down_proj.weight",
+      "sample": "model.visual.merger.down_proj.weight",
+      "shape": [
+        6144,
+        10240
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 62914560,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.merger.gate_proj.weight",
+      "sample": "model.visual.merger.gate_proj.weight",
+      "shape": [
+        10240,
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 62914560,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.merger.post_projection_norm.bias",
+      "sample": "model.visual.merger.post_projection_norm.bias",
+      "shape": [
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 6144,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.merger.post_projection_norm.weight",
+      "sample": "model.visual.merger.post_projection_norm.weight",
+      "shape": [
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 6144,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.merger.proj.weight",
+      "sample": "model.visual.merger.proj.weight",
+      "shape": [
+        6144,
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 37748736,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.merger.up_proj.weight",
+      "sample": "model.visual.merger.up_proj.weight",
+      "shape": [
+        10240,
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 62914560,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.patch_embed.proj.bias",
+      "sample": "model.visual.patch_embed.proj.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.patch_embed.proj.weight",
+      "sample": "model.visual.patch_embed.proj.weight",
+      "shape": [
+        1024,
+        3,
+        2,
+        14,
+        14
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1204224,
+      "multiplicity": 1
+    },
+    {
+      "part": "vision",
+      "namePattern": "model.visual.post_layernorm.weight",
+      "sample": "model.visual.post_layernorm.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1024,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.mlp\\.experts.#.down_proj.weight",
+      "sample": "model.language_model.layers.78.mlp.experts.226.down_proj.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 256
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.mlp\\.experts.#.gate_proj.weight",
+      "sample": "model.language_model.layers.78.mlp.experts.226.gate_proj.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 256
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.mlp\\.experts.#.up_proj.weight",
+      "sample": "model.language_model.layers.78.mlp.experts.226.up_proj.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 256
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.mlp.gate.weight",
+      "sample": "model.language_model.layers.78.mlp.gate.weight",
+      "shape": [
+        256,
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 1572864,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.mlp.shared_experts.down_proj.weight",
+      "sample": "model.language_model.layers.78.mlp.shared_experts.down_proj.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.mlp.shared_experts.gate_proj.weight",
+      "sample": "model.language_model.layers.78.mlp.shared_experts.gate_proj.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.mlp.shared_experts.up_proj.weight",
+      "sample": "model.language_model.layers.78.mlp.shared_experts.up_proj.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.post_attention_layernorm.weight",
+      "sample": "model.language_model.layers.78.post_attention_layernorm.weight",
+      "shape": [
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 6144,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.self_attn.indexer.k_norm.bias",
+      "sample": "model.language_model.layers.78.self_attn.indexer.k_norm.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 128,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.self_attn.indexer.k_norm.weight",
+      "sample": "model.language_model.layers.78.self_attn.indexer.k_norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 128,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.self_attn.indexer.weights_proj.weight",
+      "sample": "model.language_model.layers.78.self_attn.indexer.weights_proj.weight",
+      "shape": [
+        32,
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 196608,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.self_attn.indexer.wk.weight",
+      "sample": "model.language_model.layers.78.self_attn.indexer.wk.weight",
+      "shape": [
+        128,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 786432,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.self_attn.indexer.wq_b.weight",
+      "sample": "model.language_model.layers.78.self_attn.indexer.wq_b.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 8388608,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.self_attn.kv_a_layernorm.weight",
+      "sample": "model.language_model.layers.78.self_attn.kv_a_layernorm.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 512,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.self_attn.kv_a_proj_with_mqa.weight",
+      "sample": "model.language_model.layers.78.self_attn.kv_a_proj_with_mqa.weight",
+      "shape": [
+        576,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 3538944,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.self_attn.kv_b_proj.weight",
+      "sample": "model.language_model.layers.78.self_attn.kv_b_proj.weight",
+      "shape": [
+        28672,
+        512
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 14680064,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.self_attn.o_proj.weight",
+      "sample": "model.language_model.layers.78.self_attn.o_proj.weight",
+      "shape": [
+        6144,
+        16384
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 100663296,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.self_attn.q_a_layernorm.weight",
+      "sample": "model.language_model.layers.78.self_attn.q_a_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 2048,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.self_attn.q_a_proj.weight",
+      "sample": "model.language_model.layers.78.self_attn.q_a_proj.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 12582912,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.self_attn.q_b_proj.weight",
+      "sample": "model.language_model.layers.78.self_attn.q_b_proj.weight",
+      "shape": [
+        16384,
+        2048
+      ],
+      "dtype": "F8_E4M3",
+      "logicalPerTensor": 33554432,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.shared_head.norm.weight",
+      "sample": "model.language_model.layers.78.shared_head.norm.weight",
+      "shape": [
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 6144,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.eh_proj.weight",
+      "sample": "model.language_model.layers.78.eh_proj.weight",
+      "shape": [
+        6144,
+        12288
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 75497472,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.enorm.weight",
+      "sample": "model.language_model.layers.78.enorm.weight",
+      "shape": [
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 6144,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.hnorm.weight",
+      "sample": "model.language_model.layers.78.hnorm.weight",
+      "shape": [
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 6144,
+      "multiplicity": 1
+    },
+    {
+      "part": "mtp",
+      "namePattern": "model.language_model\\.layers.#.input_layernorm.weight",
+      "sample": "model.language_model.layers.78.input_layernorm.weight",
+      "shape": [
+        6144
+      ],
+      "dtype": "BF16",
+      "logicalPerTensor": 6144,
+      "multiplicity": 1
+    }
+  ],
+  "method": "归一化层与专家编号形成形状类，读取6个原始safetensors文件头；按完整名字分类，78号附加层不并入主干。样本同类尺寸一致；未读取全部282个文件头。",
+  "allStoredElements": 777461679106,
+  "apiStoredElements": 753985860610,
+  "scope": "API元素数与含尺度的索引形状口径不同；主干逻辑参数排除尺度，禁止把API总数当主干。"
+}

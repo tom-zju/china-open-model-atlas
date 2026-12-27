@@ -18,9 +18,9 @@ async function main(){
     if(!/^https?:/.test(url))assert(fs.existsSync(path.join(root,url)),'Missing page asset '+url);
   }
   const sandbox={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'data.js'),'utf8'),sandbox);
-  assert(sandbox.window.ATLAS.models.length===35,'Model snapshot incomplete');
+  assert(sandbox.window.ATLAS.models.length===36,'Model snapshot incomplete');
   assert(fs.readFileSync(path.join(root,'_headers'),'utf8').includes("script-src 'self'"),'Deployment headers missing');
-  console.log('PASS: release whitelist, checksums, scripts, linked assets, 35-model data snapshot and absence of local paths.');
+  console.log('PASS: release whitelist, checksums, scripts, linked assets, 36-model data snapshot and absence of local paths.');
   if(!process.argv.includes('--browser'))return;
   let playwright;
   try{playwright=require('playwright');}catch{
@@ -123,6 +123,17 @@ async function main(){
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'V6 decision mobile overflow');
     await page.screenshot({path:path.join(shots,'decision-mobile.png'),fullPage:true});
     await page.setViewportSize({width:1440,height:1000});
+    await page.goto(`${url}/#overview?model=qwen4`);
+    assert(await page.locator('[data-evo-stop="qwen4"]').count()===1,'Qwen4 absent from primary evolution map');
+    assert(await page.locator('[data-evo-stop="glm54"]').count()===1,'GLM-5.4 absent from primary evolution map');
+    await page.goto(`${url}/#architecture?model=glm54&term=loop&dimension=execution`);
+    await page.waitForSelector('#arch-term-loop[open]');
+    assert((await page.locator('#arch-term-loop').innerText()).includes('106'),'Loop execution depth missing');
+    const loopImage=page.locator('#arch-term-loop .term-original-figure img');await loopImage.scrollIntoViewIfNeeded();await loopImage.evaluate(img=>img.decode());assert(await loopImage.evaluate(img=>img.naturalWidth>0),'GLM official architecture image broken');
+    await page.goto(`${url}/#deployment?deployModel=glm54&hardware=b300`);
+    await page.waitForSelector('.v5-no-plan');
+    assert((await page.locator('.v5-no-plan').innerText()).includes('模型已发布'),'Released GLM-5.4 misclassified as unreleased');
+    assert(await page.locator('.v5-hero').count()===0,'Loop deployment reused invalid recommendation');
     await page.goto(`${url}/#lineage?model=kimi-k3`);
     await page.locator('[data-lineage-node="kimi-k3"] [data-lineage-term="stable-latent-moe"]').click();
     await page.waitForSelector('#arch-term-stable-latent-moe[open]');

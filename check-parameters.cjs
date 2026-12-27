@@ -5,7 +5,7 @@ vm.runInNewContext(fs.readFileSync(path.join(root,'parameter-display.js'),'utf8'
 const A=context.window.ATLAS,audit=read('evidence/parameter-review-2026-12-07.json'),find=id=>A.models.find(m=>m.id===id);
 const near=(x,y)=>assert(Math.abs(x-y)<1e-6,`${x} != ${y}`);
 assert.equal(audit.models.length,A.models.length);
-assert.equal(new Set(audit.models.map(m=>m.id)).size,35);
+assert.equal(new Set(audit.models.map(m=>m.id)).size,36);
 assert.equal(A.parameterReview.updated,audit.reviewedOn);
 for(const m of A.models){
   const record=audit.models.find(r=>r.id===m.id);assert(record,m.id);
@@ -15,7 +15,7 @@ for(const m of A.models){
   if(m.experts)assert(m.topK>0&&m.topK<=m.experts,m.id);
   assert.equal(record.applied.totalB,m.total);assert.equal(record.applied.activeB,m.active);
   assert.equal(record.applied.memoryB,m.memory??null);assert.equal(record.applied.auxB,m.aux??null);
-  assert.equal(record.displayBasis,m.parameterBasis);assert.equal(m.parameterReviewedOn,audit.reviewedOn);
+  assert.equal(record.displayBasis,m.parameterBasis);assert.equal(m.parameterReviewedOn,record.reviewedOn);
   assert(m.parameterNote&&m.parameterScaleSource.startsWith('https://')&&m.parameterReviewSource.endsWith('#'+m.id),m.id);
   assert.equal(record.cardSnapshot.status,200,m.id+' model card');
   assert(/^[a-f0-9]{64}$/.test(record.cardSnapshot.sha256));
@@ -61,4 +61,5 @@ for(const id of ['qwen-next','qwen35','qwen38next','qwen4'])assert.equal(find(id
 assert.equal(find('qwen38next').aux,4);assert.equal(find('ds-v41').activePrefill,8);assert.equal(find('ds-v41').active,16);assert.equal(find('ds-v41').memory,196);
 assert.equal(find('ds-v32').parameterBasis,'family-reference');assert.equal(context.window.PARAMETER_DISPLAY.marker(find('ds-v32')),'*');
 assert.equal(find('minimaxm4').releaseStatus,'weights-pending');assert(!find('minimaxm4').breakdown);
-console.log('PASS parameters: all 35 source/config records, Dense and MoE conventions, independent GLM counts, metadata cross-checks and auxiliary boundaries.');
+const loop=read('evidence/glm54-parameter-review.json');near(loop.calculatedMain.total,find('glm54').breakdown.total);assert.equal(loop.headerCaptures.length,6);assert(loop.headerCaptures.every(h=>h.status===200));assert.equal(find('glm54').loop.executionLayers,106);assert(find('glm54').parameterNote.includes('唯一权重'));assert.equal(find('glm54').breakdown.activationComplete,false);
+console.log('PASS parameters: all 36 source/config records, Dense and MoE conventions, independent GLM counts, metadata cross-checks and auxiliary boundaries.');

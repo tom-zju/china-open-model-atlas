@@ -6,6 +6,7 @@ const settings=h=>({input:8192,output:1024,rate:1,concurrency:16,concurrencyMode
 assert.equal(E.roofline([{computeMs:10,memoryMs:1},{computeMs:1,memoryMs:10}]),20);
 near(E.selectedMean(4,2),1.75);
 for(const m of D.models)for(const h of D.hardware){const s=settings(h),r=E.solve(m,h,arch(m),s,{}, {full:true});assert(r.ok);
+ if(m.structureLimited){assert(r.pending);assert.equal(r.winner,null);continue;}
  if(m.pending){assert(r.pending);assert.equal(r.winner,null);assert(E.solve(m,h,arch(m),{...s,allowHypothesis:true}).architecture.assumed);continue;}
  assert(r.winner,m.id+'/'+h.id);assert.equal(r.counts.prunedP,false);assert.equal(r.counts.prunedD,false);assert.equal(r.counts.pairs,r.counts.pSLO*r.counts.dSLO);assert.equal(r.architecture.parameters.source,'tensor-'+m.id);
  for(const z of [...r.stageCandidates.p,...r.stageCandidates.d]){assert(z.rankGB<=z.availableGB);near(z.rankGB,z.weightGB+z.cacheGB+z.activationGB+z.bufferGB+z.runtimeGB);near(z.operatorMs,E.roofline(z.blocks));assert(z.operatorMs+1e-8>=Math.max(z.computeMs,z.memoryMs));assert(z.avgServiceMs<=z.serviceMs+1e-8);assert(z.firstServiceMs<=z.avgServiceMs+1e-8);near(z.avgExposedCommMs,Math.max(0,z.communicationMs-Math.min(z.communicationMs*r.assumptions.overlap/100,z.avgOperatorMs)));assert.equal(z.G,z.TP*z.DP*z.CP);assert.equal(z.EP*z.EDP,z.G);assert.equal(r.architecture.experts%z.EP,0);assert.equal(z.cards,z.G*z.PP);assert(z.activeDP<=z.DP);}

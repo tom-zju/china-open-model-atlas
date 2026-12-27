@@ -1,5 +1,5 @@
 window.ATLAS = {
-  "updated": "2026-12-06",
+  "updated": "2026-12-25",
   "families": [
     {
       "id": "deepseek",
@@ -1815,6 +1815,109 @@ window.ATLAS = {
       "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#glm53flash",
       "parameterNote": "总量与每 token 激活量采用官方披露口径；模块合计按公开配置及权重形状另行核算，完整词嵌入、输出头、辅助模块边界可能与披露口径不同。两套数值不强行对齐。",
       "parameterScaleSource": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/README.md"
+    },
+    {
+      "id": "glm54",
+      "family": "glm",
+      "name": "GLM-5.4",
+      "hf": "zai-org/GLM-5.4",
+      "date": "2026-12",
+      "dateType": "权重仓库创建月份",
+      "datePrecision": "月",
+      "total": 744,
+      "active": 40,
+      "context": 1048576,
+      "kind": "架构",
+      "attention": "MLA + DSA",
+      "headline": "Loop Transformer · 权重复用",
+      "change": "26层Prelude → 28层Loop执行两遍 → 24层Coda；第二遍复用第一遍的latent KV与Top-K，并结合128-token局部窗口。",
+      "impact": "78层独立权重形成106层逻辑执行深度；总参数不因重复执行翻倍，单token计算与状态需按循环路径单列。",
+      "parent": "glm5",
+      "license": "GLM-5.4 License",
+      "source": "https://github.com/zai-org/GLM-5",
+      "cardSource": "https://huggingface.co/zai-org/GLM-5.4/blob/main/README.md",
+      "configSource": "https://huggingface.co/zai-org/GLM-5.4/blob/main/config.json",
+      "layers": 78,
+      "hidden": 6144,
+      "experts": 256,
+      "topK": 8,
+      "shared": 1,
+      "configContext": 1048576,
+      "moe": true,
+      "multimodal": true,
+      "loop": {
+        "prelude": 26,
+        "region": 28,
+        "cycles": 2,
+        "coda": 24,
+        "executionLayers": 106,
+        "window": 128,
+        "topK": 2048,
+        "figure": "paper-glm54-loop.png"
+      },
+      "aux": 9.95292032,
+      "auxName": "附加预测层（形状核算）",
+      "visionB": 0.65590784,
+      "breakdown": {
+        "complete": true,
+        "parts": [
+          {
+            "key": "attention",
+            "total": 13.068542208,
+            "active": 13.068542208
+          },
+          {
+            "key": "dense",
+            "total": 0.679477248,
+            "active": 0.679477248
+          },
+          {
+            "key": "routed",
+            "total": 724.7757312,
+            "active": 22.6492416
+          },
+          {
+            "key": "shared",
+            "total": 2.8311552,
+            "active": 2.8311552
+          },
+          {
+            "key": "router",
+            "total": 0.1179648,
+            "active": 0.1179648
+          },
+          {
+            "key": "embedding",
+            "total": 1.90316544,
+            "active": 1.90316544
+          },
+          {
+            "key": "other",
+            "total": 0.000976898,
+            "active": 0.000976898
+          }
+        ],
+        "total": 743.377012994,
+        "active": 41.250523394,
+        "activationComplete": false,
+        "method": "按权重形状核算",
+        "note": "官方模型表披露 744B / 激活40B。按权重形状核算主干743.377B，排除约0.656B视觉与9.953B附加预测层及量化尺度。78个独立主干层中的28层执行两遍，逻辑执行深度106层；权重复用不增加存储参数，却增加计算。模块激活估算按唯一权重的Top-K口径，不代表循环两遍的FLOPs。",
+        "weightIndexSource": "https://huggingface.co/zai-org/GLM-5.4/blob/main/model.safetensors.index.json",
+        "verification": {
+          "tensors": 118980,
+          "shapeClasses": 418,
+          "headerShards": 6
+        }
+      },
+      "weightIndexSource": "https://huggingface.co/zai-org/GLM-5.4/blob/main/model.safetensors.index.json",
+      "parameterStatus": "main-estimated",
+      "parameterStatusNote": "独立主干权重已核算，循环执行工作量单列。",
+      "parameterBasis": "official",
+      "parameterBasisLabel": "官方披露",
+      "parameterReviewedOn": "2026-12-25",
+      "parameterReviewSource": "https://github.com/tom-zju/china-open-model-atlas/blob/main/docs/PARAMETER-REVIEW.md#glm54",
+      "parameterNote": "官方模型表披露 744B / 激活40B。按权重形状核算主干743.377B，排除约0.656B视觉与9.953B附加预测层及量化尺度。78个独立主干层中的28层执行两遍，逻辑执行深度106层；权重复用不增加存储参数，却增加计算。模块激活估算按唯一权重的Top-K口径，不代表循环两遍的FLOPs。",
+      "parameterScaleSource": "https://github.com/zai-org/GLM-5/blob/main/README.md"
     },
     {
       "id": "qwen7",

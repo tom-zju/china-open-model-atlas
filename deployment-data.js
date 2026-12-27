@@ -313,6 +313,15 @@ window.DEPLOYMENT_DATA = {
       "sha256": "a68094632ef141fb9e08c729888001eae42aefbab40331437b2781e620bdfeab",
       "gitBlob": "7d8d842023de8cff1bef57e3fbe4240b6ef6c223",
       "retrievedAt": "2026-12-06T21:27:37.619Z"
+    },
+    {
+      "id": "glm54-card",
+      "title": "GLM-5.4模型卡 / Loop配置",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "type": "official-model-card",
+      "retrievedAt": "2026-12-25",
+      "sha256": "9e1834d1203a2ccc2a19932bb89132d61256e4ab0130838bf6c2c09c6aaa4078",
+      "quote": "GLM-5.4 is our first flagship model built on the Loop Transformer architecture. 官方独立模型表744B-A40B。配置26+28×2+24，78层独立权重、106层逻辑执行。部署计算尚未覆盖Loop，不借用5.3 Flash方案。"
     }
   ],
   "models": [
@@ -352,6 +361,21 @@ window.DEPLOYMENT_DATA = {
       "context": 1048576,
       "extras": "原生 MXFP4；非路由、尺度、视觉编码器等以完整 checkpoint 为准。",
       "notes": "最新 Pro 权重。K3 的速度数据不能转移到 K3.1。"
+    },
+    {
+      "id": "glm54",
+      "family": "glm",
+      "name": "GLM-5.4 · Loop Transformer",
+      "repo": "zai-org/GLM-5.4",
+      "totalB": 744,
+      "activeB": 40,
+      "payloadBytes": 780221386756,
+      "shards": 282,
+      "tensors": 118980,
+      "context": 1048576,
+      "source": "glm54-card",
+      "structureLimited": true,
+      "notes": "模型与Loop配置已发布；当前部署引擎未建模循环两遍的逐层缓存和执行，不复用GLM-5.3 Flash结果。"
     },
     {
       "family": "glm",

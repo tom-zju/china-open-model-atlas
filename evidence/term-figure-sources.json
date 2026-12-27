@@ -503,6 +503,23 @@
       "sha256": "487c293639a03917f1e8a03b5ed93a0043adf1ac850b53c090d6434604ae2f06",
       "capture": "SVG rasterization",
       "sourceDocumentSha256": "055e55679d06de5b5841535daf793b145f9717788fe3d6ad506b53d0604c4e78"
+    },
+    {
+      "file": "paper-glm54-loop.png",
+      "source": "https://github.com/zai-org/GLM-5/blob/main/resources/model_54.png",
+      "figure": "官方模型卡 · Loop Architecture",
+      "author": "Z.AI / GLM团队",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "loop"
+      ],
+      "dimensions": [
+        1280,
+        960
+      ],
+      "bytes": 222273,
+      "sha256": "3821845a24ba0c58993f04996727a6e1bcd7157289badcd1f728d2bf26043f54"
     }
   ]
 }

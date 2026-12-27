@@ -395,6 +395,20 @@ window.DEPLOYMENT_THEORY_DATA = {
       "kind": "assumed",
       "source": "m4-report",
       "assumed": true
+    },
+    "glm54": {
+      "hidden": 6144,
+      "layers": 78,
+      "heads": 64,
+      "experts": 256,
+      "topK": 8,
+      "expertHidden": 6144,
+      "kind": "loop",
+      "source": "glm54-card",
+      "structureLimited": true,
+      "loopLayers": 28,
+      "loopCycles": 2,
+      "parameters": null
     }
   },
   "sources": [

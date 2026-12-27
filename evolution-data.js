@@ -5,13 +5,13 @@
     {id:'experts',number:'02',title:'专家与容量',question:'参数变大，为什么单次计算仍然有限？',summary:'通过路由激活部分专家，分别理解总容量、激活规模与专家选择比例。',spotlight:'ds-v2',terms:['moe','routed-expert','shared-expert','stable-latent-moe']},
     {id:'context',number:'03',title:'长上下文',question:'怎样降低缓存与历史信息读取的开销？',summary:'KV 压缩、滑动窗口和稀疏读取从不同方向处理长序列成本。',spotlight:'ds-v32',terms:['mla','dsa','csa','hca','csa2','swa','msa','msa2']},
     {id:'hybrid',number:'04',title:'混合注意力',question:'为什么把不同注意力放进同一主干？',summary:'线性状态与全局读取组合使用；门控调节信息流，具体配比与实现因模型而异。',spotlight:'kimi-linear',terms:['kda','gdn','lightning','gated','gated-mla','qsa','linear']},
-    {id:'systems',number:'05',title:'残差与记忆',question:'创新如何扩展到层间传递、执行路径与存储？',summary:'观察 mHC、AttnRes、CED、条件记忆和缓存卸载。它们作用于不同层次，可以协同组合。',spotlight:'ds-v41',terms:['mhc','attnres','gated-residual','ced','engram','ngram','mflashkv']}
+    {id:'systems',number:'05',title:'残差与记忆',question:'创新如何扩展到层间传递、执行路径与存储？',summary:'观察 mHC、AttnRes、CED、Loop、条件记忆和缓存卸载。它们作用于不同层次，可以协同组合。',spotlight:'ds-v41',terms:['mhc','attnres','gated-residual','ced','loop','engram','ngram','mflashkv']}
   ];
   const critical={
     deepseek:['ds-llm','ds-v2','ds-v3','ds-v32','ds-v4','ds-v41'],
     kimi:['moonlight','kimi-k2','kimi-linear','kimi-k3'],
-    glm:['glm130','chatglm2','glm45','glm5'],
-    qwen:['qwen7','qwen25','qwen3','qwen-next','qwen38next'],
+    glm:['glm130','chatglm2','glm45','glm5','glm54'],
+    qwen:['qwen7','qwen25','qwen3','qwen-next','qwen38next','qwen4'],
     minimax:['minimax01','minimaxm2','minimaxm3','minimaxm4'],
     mimo:['mimo7','mimoflash']
   };
@@ -20,7 +20,7 @@
   const captions={
     'ds-llm':'稠密主干起点','ds-moe':'细粒度专家探索','ds-v2':'压缩 KV · 细粒度专家','ds-v3':'专家扩容 · 辅助预测','ds-r1':'推理后训练','ds-v32':'按需选择上下文','ds-v4':'压缩注意力 · mHC','ds-v4-pro':'同系列大规模分支','ds-v41':'分阶段计算 · 条件记忆',
     'moonlight':'小型 MoE · 优化器探索','kimi-k2':'扩展万亿级专家容量','kimi-linear':'线性状态 + 全局读取','kimi-k25':'视觉与文本继续预训练','kimi-k3':'潜在专家 · 注意力残差',
-    'glm130':'早期 GLM 主干','chatglm2':'共享 KV · 小型对话','glm4':'Dense 路线延续','glm45':'从 Dense 扩展到 MoE','glm5':'扩容专家 · 稀疏索引','glm53flash':'混合注意力 · mHC',
+    'glm130':'早期 GLM 主干','chatglm2':'共享 KV · 小型对话','glm4':'Dense 路线延续','glm45':'从 Dense 扩展到 MoE','glm5':'扩容专家 · 稀疏索引','glm53flash':'混合注意力 · mHC','glm54':'循环权重 · KV与索引复用',
     'qwen7':'早期 Dense 代表','qwen25':'GQA · 成熟 Dense 代表','qwen3':'Dense / MoE 双路线','qwen3-8b':'同系列 Dense 分支','qwen-next':'门控混合 · 超稀疏专家','qwen35':'扩展视觉语言主干','qwen38next':'稀疏读取 · 门控 · 记忆','qwen4':'紧凑主干 · 独立记忆',
     'minimax01':'线性与全局注意力组合','minimaxm1':'长上下文推理训练','minimaxm2':'紧凑激活的专家路线','minimaxm3':'原生多模态 · 稀疏读取','minimaxm4':'稀疏注意力与 SSD 协同',
     'mimo7':'7B 推理训练起点','mimoflash':'局部窗口 + 全局读取'
@@ -34,6 +34,8 @@
     {from:'minimax01',to:'minimaxm1',kind:'training',label:'M1 · 推理训练',source:'https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/blob/main/README.md',explanation:'M1 延续 Text-01 的混合注意力路线，强化推理训练。'}
   ];
   const narratives={
+    glm54:{problem:'扩展有效计算深度时，独立权重容量与缓存开销会增加。',mechanism:'Loop Transformer将中间28层执行两遍，第二遍复用第一遍的latent KV与Top-K，结合本遍128-token窗口。',effect:'26+28+24=78层独立权重；26+28×2+24=106层逻辑执行。官方744B-A40B与形状核算口径分别保留。',cost:'权重复用不等于计算免费；两遍局部缓存、索引共享及融合gate需按实际路径预算。'},
+    qwen4:{problem:'将混合注意力与记忆容量路线扩展到紧凑模型。',mechanism:'GDN + QSA、四分支Gated Residual、N-gram与MTP沿Qwen3.8-Flash-Next架构路线延续。',effect:'官方35B主模型、3B激活，另有20B N-gram和2B MTP；30个线性层与10个全局层按配置分列。',cost:'额外记忆和MTP不进入主干分母；缓存、查表、残差与路由通信仍需分别预算。'},
     'ds-v2':{problem:'专家容量与长上下文缓存都会增加部署压力。',mechanism:'将 KV 联合压缩为潜在表示，并使用细粒度路由专家与共享专家。',effect:'缓存表示与专家计算分别优化；容量和每 token 激活需要分开看。',cost:'需要适配潜在投影、缓存布局及专家路由，不能由参数量直接推出速度。'},
     'ds-v3':{problem:'扩大模型容量时，需要控制单次专家计算，并兼顾训练与推理组织。',mechanism:'延续 MLA 与细粒度 MoE，扩大专家容量；辅助预测模块单列。',effect:'总容量与激活规模不同步增长，注意力路线仍然延续 MLA。',cost:'全部专家权重仍需要存储；MTP 与主干的参数统计边界不同。'},
     'ds-v32':{problem:'长序列中的历史信息读取与注意力计算开销增加。',mechanism:'在 MLA 基础上加入 DSA，用轻量索引选择相关上下文。',effect:'上下文选择变得稀疏；它与 MoE 的专家选择属于不同维度。',cost:'索引器和稀疏读取需要额外实现，收益取决于序列长度与运行条件。'},

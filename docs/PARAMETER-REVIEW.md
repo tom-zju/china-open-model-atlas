@@ -439,3 +439,17 @@ GLM-4 官方模型 API 的 safetensors 总数为 9,399,951,392 个 BF16 元素�
 ## 核查限制
 
 这是来源与结构一致性核查，不是所有 checkpoint 的完整权重认证。GLM-130B 使用归一化配置估算；ChatGLM2 缺独立 safetensors 总数。V3.2 的系列标称仍待独立数字披露；MiniMax M4 无公开权重配置。其余已发布模型的拆分沿用已有的配置与抽样张量形状证据，并复核与当前配置一致；没有将抽样验证描述为全量张量验证。
+
+
+<a id="glm54"></a>
+### GLM-5.4（2026-12-25 补充核验）
+
+官方名称为 GLM-5.4，未找到 GLM-5.4 Flash 的官方权重仓库。[官方模型表](https://github.com/zai-org/GLM-5/blob/main/README.md)披露 744B-A40B；[模型卡](https://huggingface.co/zai-org/GLM-5.4)说明 Loop Transformer。
+
+78 个独立主干层分为 Prelude 26、Loop 28、Coda 24；Loop 两遍共享权重，逻辑执行深度为 106 层。第二遍使用第一遍的 latent KV 与 Top-K，并读取本遍的 128-token SWA。两遍执行不增加同一组权重的存储参数，但增加计算与状态。
+
+按公开索引及 6 个抽样 safetensors 文件头的形状类核算，主干为 743.377012994B；另有约 0.655907840B 视觉模块与 9.952920320B 附加预测层。模型中第 78 号附加层不计入 0–77 主干；量化尺度和校正缓冲不算可学习参数。核算没有读取全部 282 个文件头，同类形状复用属于明确方法边界。
+
+完整矩阵加 Top-K 的唯一权重激活估算为 41.250523394B，与官方 40B 分别展示。循环路径的实际 FLOPs 不能由这个数直接推导；激活组成条暂不作为完整阶段结果展示。
+
+配置与来源：[config.json](https://huggingface.co/zai-org/GLM-5.4/blob/main/config.json)；[权重索引](https://huggingface.co/zai-org/GLM-5.4/blob/main/model.safetensors.index.json)；[核算记录](../evidence/glm54-parameter-review.json)。此前 35 个节点的核验日期保持原值，本节点独立记录本次核验。

@@ -2,6 +2,7 @@
   'use strict';
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const sources={
+    glm54:{name:'GLM-5.4官方模型卡与配置',url:'https://huggingface.co/zai-org/GLM-5.4',location:'Loop Architecture / text_config · 独立权重与循环执行'},
     transformer:{name:'Attention Is All You Need',url:'https://arxiv.org/abs/1706.03762',location:'§3.2 / §3.3 · 多头注意力与前馈网络'},
     gqa:{name:'GQA',url:'https://arxiv.org/html/2305.13245v3#S2.F2',location:'Figure 2 · MHA / GQA / MQA 头组织'},
     v4:{name:'DeepSeek-V4 技术报告',url:'https://arxiv.org/html/2606.19348v1',location:'§2.3 · CSA / HCA；Figures 3–4'},
@@ -221,6 +222,7 @@
     reading:'先区分提示批量处理与生成路径，再追踪最终编码器状态如何形成解码器的全局 KV。逐层局部 SWA 不由这条全局共享路径取代。',
     boundary:'CED 是模型结构，服务 P/D 分离是硬件与调度安排。不能声称 prefill 完全跳过所有解码器工作，也不能把层相关投影说成天然同一份 KV。报告名称为 CED；没有独立 CED2 依据。'
   });
+  add('loop','Loop Transformer：78层权重，106层执行。','loop','glm54','GLM-5.4将26层Prelude、28层Loop和24层Coda组织为两遍共享Loop执行。第二遍复用第一遍latent KV与Top-K，使用本遍查询和128-token SWA窗口；Damp Gate融合循环前后表示。',['独立主干权重层 = 26 + 28 + 24 = 78','逻辑执行层 = 26 + 28 × 2 + 24 = 106'],'沿图中Prelude → Pass1 → Pass2 → Coda读取；绿色是第一遍缓存复用，黑色是隐藏状态路径。','GLM-5.4为官方名称；未找到GLM-5.4 Flash。两遍计算不增加共享权重参数，仍增加计算和局部状态。',[]);
   const preciseSteps={
     csa:['以两路投影、可学习通道权重与位置偏置做重叠压缩；每项利用 2m 个源条目，条目总数约 N/m。','独立索引 K / Q 在压缩条目上评分和 Top-K，输出地址；主体以自身查询重新计算注意力权重。','主体同时读取近期未压缩窗口。压缩 KV、索引状态、尾部压缩缓冲与局部窗口都贡献成本。'],
     hca:['以更大的 m′ 做非重叠的可学习压缩，形成较少的历史 KV 条目。','主体对所有因果可见压缩条目执行稠密注意力，没有独立索引器或 Top-K。','将压缩历史与近期未压缩 SWA 一起读取；缓存仍随压缩条目增长，不能说是固定状态。'],

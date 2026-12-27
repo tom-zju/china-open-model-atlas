@@ -1,0 +1,13 @@
+{
+  "reviewedOn": "2026-12-25",
+  "models": [
+    "Qwen/Qwen4-35B-A3B",
+    "Qwen/Qwen4-35B-A3B-FP8"
+  ],
+  "officialGithub": "https://github.com/QwenLM/Qwen4",
+  "githubReadmeSha256": "c1a8aadd4c0ee4f95ee8b0ed0f653d7aedf8608c72e3bc41bfdda90dd6f4690d",
+  "cardSha256": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42",
+  "configSha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+  "claim": "2026-12-04官方News；35B-A3B，20B N-gram和2B MTP分列。FP8不作为新的架构节点。",
+  "change": "既有节点保留，加入关键演进首页。"
+}

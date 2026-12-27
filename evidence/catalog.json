@@ -207,8 +207,8 @@
     },
     {
       "path": "evidence/README.md",
-      "bytes": 1116,
-      "sha256": "05e860683c6afdef17f49784cc1a7aba3d47a405b37292d5e6f67cae674bc3b6"
+      "bytes": 1420,
+      "sha256": "d8436595fae90b9faa9cd8d9afea187151cee71a67418e1bb084d8f716eb0e85"
     },
     {
       "path": "evidence/configs/deepseek-ai__DeepSeek-R1__config.json",
@@ -217,8 +217,18 @@
     },
     {
       "path": "evidence/parameter-review-2026-12-07.json",
-      "bytes": 85809,
-      "sha256": "5f07cc66acf039b4a360260ed92bd426ce5ff3b118bff2c18cab3dd7f36690f8"
+      "bytes": 88047,
+      "sha256": "c5b21b673955a9b2b9cf2f7f60d74df9a451257195cf9bb9b73b70a3379dba30"
+    },
+    {
+      "path": "evidence/configs/zai-org__GLM-5.4__config.json",
+      "bytes": 56725,
+      "sha256": "373d86231c3e19337c4bb57c3482efc528404b27e43b3335ef8f583d6718fd1f"
+    },
+    {
+      "path": "evidence/glm54-parameter-review.json",
+      "bytes": 125587,
+      "sha256": "6c2984d1d0cf550c5a8941860925e089270504abceaeb89f7cf8f4f41f71e3f9"
     }
   ],
   "references": {

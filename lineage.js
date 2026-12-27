@@ -40,7 +40,7 @@
         if(m.memory)copy=m.id==='ds-v41'?'按词元模式稀疏查询；196B 记忆在 552B 主干之外单列。':c.why;
         if(m.memory&&oldKnown&&c.title===old.title&&m.memory!==previous.memory){status='记忆规模变化';priority=40;}
       }
-      if(dimension.id==='execution')copy='20 层因果编码器 + 20 层解码器；预填充 8B，生成 16B。';
+      if(dimension.id==='execution')copy=c.why;
       if(dimension.id==='residual')copy=term(c.title==='mHC'?'mhc':c.title==='AttnRes'?'attnres':'gated-residual')?.summary||copy;
       const ids=window.ARCHITECTURE_TERMS.forModule(m,dimension.id).filter(id=>id!=='kv-cache'||category==='system');
       const oldIds=oldKnown?window.ARCHITECTURE_TERMS.forModule(previous,dimension.id):[];

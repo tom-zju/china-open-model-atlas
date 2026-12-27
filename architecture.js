@@ -17,7 +17,7 @@
   const layout={
     deepseek:[['ds-llm'],['ds-moe'],['ds-v2'],['ds-v3','ds-r1'],['ds-v32'],['ds-v4','ds-v4-pro'],['ds-v41']],
     kimi:[['moonlight'],['kimi-k2'],['kimi-linear'],['kimi-k25'],['kimi-k3']],
-    glm:[['glm130'],['chatglm2'],['glm4'],['glm45'],['glm5'],['glm53flash']],
+    glm:[['glm130'],['chatglm2'],['glm4'],['glm45'],['glm5'],['glm53flash'],['glm54']],
     qwen:[['qwen7'],['qwen25'],['qwen3','qwen3-8b'],['qwen-next'],['qwen35'],['qwen38next'],['qwen4']],
     minimax:[['minimax01','minimaxm1'],['minimaxm2'],['minimaxm3'],['minimaxm4']],
     mimo:[['mimo7'],['mimoflash']]
@@ -80,9 +80,11 @@
       return {title,sub:'残差组织变化',why:title==='mHC'?'通过受约束的多通道混合组织残差信息，改善扩展后的传递稳定性。':title==='AttnRes'?'以注意力方式组织层间残差信息，改变各层贡献的聚合。':'以门控方式调节残差路径的信息传递。'};
     }
     if(id==='execution'){
+      if(m.loop)return {title:'Loop Transformer',sub:`${m.layers}层权重 / ${m.loop.executionLayers}层执行`,why:`${m.loop.prelude}层Prelude → ${m.loop.region}层Loop × ${m.loop.cycles} → ${m.loop.coda}层Coda；第二遍复用权重、latent KV与Top-K并读取本遍局部窗口。权重数量与计算深度分开统计。`};
       if(m.id==='ds-v41')return {title:'CED · 编码 / 解码',sub:'预填充 8B / 生成 16B',why:'20 层因果编码器与 20 层解码器分阶段执行，输入和生成采用不同激活规模。'};
       return {title:m.id==='glm130'?'GLM 主干':'单主干语言输出',sub:'通用执行示意',why:'这里表示常规输入处理与逐 token 语言输出的执行概念，不替代该模型的真实逐层实现。',illustrative:true};
     }
+    if(m.loop)return {title:'MTP',sub:`附加预测层 ${param(m.aux)} / 视觉 ${param(m.visionB)}`,why:'按完整权重名字与文件头核算，附加预测层和视觉编码器不计入主干。循环层的第二次计算不是新增权重。'};
     if(m.memory)return {title:m.memoryName,sub:`额外记忆 ${param(m.memory)}${m.aux?` · ${m.auxName} ${param(m.aux)}`:''}`,why:'条件记忆单列在主干之外；总量、激活计算与记忆查询采用不同统计边界。'};
     const item=auxiliary[m.id];
     return item?{title:item[0],sub:item[0]==='未单列'?'不代表不存在':m.aux?`附加 ${param(m.aux)}`:m.multimodal?'模态 / 系统扩展':'辅助机制单列',why:item[1],unknown:item[0]==='未单列'}:{title:'未单列',sub:'不代表不存在',why:'本节点资料尚未单列辅助模块或条件记忆；不把未核验信息填成零。',unknown:true};

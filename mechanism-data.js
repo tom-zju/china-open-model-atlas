@@ -24,9 +24,9 @@
  const journeys=[
  {family:'deepseek',models:['ds-v2','ds-v32','ds-v4','ds-v41'],changes:['压缩每token KV表示','在MLA上增加稀疏选择','转向CSA与HCA混合压缩','共享缓存/索引，配合CED'],note:'压缩特征、选择历史、跨层复用和分阶段执行是不同层次。'},
  {family:'kimi',models:['kimi-k2','kimi-linear','kimi-k3'],changes:['MLA全局注意力','加入KDA递归层，与MLA混合','KDA + Gated MLA，其他模块另列'],note:'线性状态与全局latent KV共存，不能按纯线性模型估算整套缓存。'},
- {family:'qwen',models:['qwen7','qwen25','qwen-next','qwen38next'],changes:['MHA独立KV头','GQA分组共享KV','GDN + Gated Attention','GDN保留，全局部分采用QSA'],note:'GDN控制递归更新；Gated Attention调节注意力输出，门控作用位置不同。'},
+ {family:'qwen',models:['qwen7','qwen25','qwen-next','qwen38next','qwen4'],changes:['MHA独立KV头','GQA分组共享KV','GDN + Gated Attention','GDN保留，全局部分采用QSA','紧凑35B-A3B延续GDN + QSA，门控残差与N-gram单列'],note:'GDN控制递归更新；Gated Attention调节注意力输出，门控作用位置不同。Qwen4为已发布的紧凑架构代表，FP8是同尺寸量化变体。'},
  {family:'minimax',models:['minimax01','minimaxm2','minimaxm3','minimaxm4'],changes:['Lightning + Softmax混合','转向GQA路线','采用MSA稀疏读取','MSA2与MFlashKV存储协同'],note:'技术路线会切换，并非所有后代都沿用线性注意力。M4权重待发布。'},
- {family:'glm',models:['chatglm2','glm45','glm5','glm53flash'],changes:['MQA共享KV','GQA分组共享','MLA + DSA','线性 + 稀疏分支'],note:'未明确披露命名时保留类别，不把“线性/稀疏”自动标成GDN、KDA或QSA。'},
+ {family:'glm',models:['chatglm2','glm45','glm5','glm53flash','glm54'],changes:['MQA共享KV','GQA分组共享','MLA + DSA','线性 + 稀疏分支','Loop复用28层权重；第二遍复用latent KV与Top-K并结合局部窗口'],note:'GLM-5.4是Loop旗舰，GLM-5.3 Flash为另一架构分支；78层独立权重与106层执行分别统计。未明确披露命名时保留类别，不把“线性/稀疏”自动标成GDN、KDA或QSA。'},
  {family:'mimo',models:['mimo7','mimoflash'],changes:['GQA','SWA + Global混合'],note:'窗口层与全局层分别核算。本路线基于原历史图谱快照，不替代部署页的最新权重取证。'}
  ];
  window.MECHANISM_DATA={groups,mechanisms,journeys,version:1,verifiedOn:window.ATLAS.updated};

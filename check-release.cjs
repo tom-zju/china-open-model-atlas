@@ -134,6 +134,22 @@ async function main(){
     await page.waitForSelector('.v5-no-plan');
     assert((await page.locator('.v5-no-plan').innerText()).includes('模型已发布'),'Released GLM-5.4 misclassified as unreleased');
     assert(await page.locator('.v5-hero').count()===0,'Loop deployment reused invalid recommendation');
+    for(const [id,search,family] of [['qwen4','Qwen4','qwen'],['glm54','GLM-5.4','glm'],['minimaxm4','MiniMax M4','minimax']]){
+      await page.goto(`${url}/#overview?model=${id}`);await page.waitForSelector('#main h1');
+      assert(await page.locator(`[data-evo-stop="${id}"]`).count()===1,id+' key evolution missing');
+      await page.locator('[data-evo-scope="full"]').click();
+      assert(await page.locator(`[data-evo-stop="${id}"]`).count()===1,id+' full evolution missing');
+      await page.goto(`${url}/#lineage?model=${id}`);await page.waitForSelector('#main h1');
+      assert(await page.locator(`[data-lineage-node="${id}"]`).count()===1,id+' lineage missing');
+      await page.goto(`${url}/#spectrum?model=${id}`);await page.waitForSelector('#scatter-table');
+      assert(await page.locator(`#scatter-table tr[data-scatter-model="${id}"]`).count()===1,id+' scale spectrum missing');
+      await page.goto(`${url}/#sources?model=${id}`);await page.waitForSelector('#main h1');
+      assert((await page.locator('.sources-grid').innerText()).includes(search),id+' source entry missing');
+      await page.locator('#global-search').fill(search);
+      assert(await page.locator(`.search-result[data-model="${id}"]`).count()===1,id+' search entry missing');
+      await page.goto(`${url}/#mechanisms?model=${id}&journey=${family}`);await page.waitForSelector('.mech-journey');
+      assert(await page.locator(`.mech-journey [data-mech-architecture^="${id}|"]`).count()===1,id+' mechanism family route missing');
+    }
     await page.goto(`${url}/#lineage?model=kimi-k3`);
     await page.locator('[data-lineage-node="kimi-k3"] [data-lineage-term="stable-latent-moe"]').click();
     await page.waitForSelector('#arch-term-stable-latent-moe[open]');

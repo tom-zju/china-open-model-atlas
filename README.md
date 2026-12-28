@@ -72,7 +72,7 @@
 ## 核心内容
 
 - **看演进**：六个家族、36 个代表节点，串联版本与技术路线。
-- **懂架构**：架构全景、40 个术语与两代模型对比；论文原图配中文逐步解读，关键机制可展开教学图和公式。
+- **懂架构**：架构全景、43 个术语与两代模型对比；论文原图配中文逐步解读，关键机制可展开教学图和公式。
 - **比机制**：15 个注意力机制，最多同时对比 6 项。
 - **查参数**：总量、激活规模、模块组成与专家激活比例。
 - **做部署**：按硬件与负载推导卡数、并行组合和 PD 策略，解释选择理由与条件变化，导出设备分组和计算记录。
@@ -119,7 +119,8 @@ MODEL_ATLAS_PORT=4180 npm start
 
 - [机制对比与教学计算](docs/MECHANISM-METHODOLOGY.md)
 - [五个术语图解与论文依据](docs/ARCHITECTURE-SAMPLES.md)
-- [40 个术语的选图与质量核查](docs/ARCHITECTURE-FIGURE-QUALITY.md)
+- [43 个术语的选图与质量核查](docs/ARCHITECTURE-FIGURE-QUALITY.md)
+- [索引共享、池化与候选池](docs/INDEXING-LINEAGE.md)
 - [部署数据与容量口径](docs/DEPLOYMENT-METHODOLOGY.md)
 - [部署理论计算](docs/DEPLOYMENT-THEORY-METHODOLOGY.md)
 - [部署决策与算子预算](docs/DEPLOYMENT-V5-METHODOLOGY.md)

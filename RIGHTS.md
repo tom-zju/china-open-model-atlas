@@ -17,3 +17,5 @@
 这些原图的权利归原论文作者与相应权利人，本项目未据此向使用者授予额外再利用许可。需要单独使用原图时应查阅原文许可。来源、图号、尺寸、文件及源文档校验记录见 [图示来源记录](evidence/term-figure-sources.json)，逐术语的选图与解读范围见 [图示质量核查](docs/ARCHITECTURE-FIGURE-QUALITY.md)。
 
 `paper-glm54-loop.png` 是 Z.AI 在 GLM-5 官方仓库与 GLM-5.4 模型卡公布的 Loop Architecture 原图，来源为 [model_54.png](https://github.com/zai-org/GLM-5/blob/main/resources/model_54.png)。用于解释循环执行和缓存复用，内容未改写，权利归原作者。它是官方模型结构图，未标作独立论文图。
+
+`paper-indexshare-review.png` 引用 IndexCache 论文（Yushi Bai 等，arXiv:2603.12201v1）的完整 Figure 2 与图注，原图内容未改写；用于解释 GLM 官方称为 IndexShare 的采用关系。原论文和采用名称分别标注，中文读图说明单列；原图权利归论文作者及相关权利人。

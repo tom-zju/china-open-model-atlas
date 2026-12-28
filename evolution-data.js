@@ -5,7 +5,7 @@
     {id:'experts',number:'02',title:'专家与容量',question:'参数变大，为什么单次计算仍然有限？',summary:'通过路由激活部分专家，分别理解总容量、激活规模与专家选择比例。',spotlight:'ds-v2',terms:['moe','routed-expert','shared-expert','stable-latent-moe']},
     {id:'context',number:'03',title:'长上下文',question:'怎样降低缓存与历史信息读取的开销？',summary:'KV 压缩、滑动窗口和稀疏读取从不同方向处理长序列成本。',spotlight:'ds-v32',terms:['mla','dsa','csa','hca','csa2','swa','msa','msa2']},
     {id:'hybrid',number:'04',title:'混合注意力',question:'为什么把不同注意力放进同一主干？',summary:'线性状态与全局读取组合使用；门控调节信息流，具体配比与实现因模型而异。',spotlight:'kimi-linear',terms:['kda','gdn','lightning','gated','gated-mla','qsa','linear']},
-    {id:'systems',number:'05',title:'残差与记忆',question:'创新如何扩展到层间传递、执行路径与存储？',summary:'观察 mHC、AttnRes、CED、Loop、条件记忆和缓存卸载。它们作用于不同层次，可以协同组合。',spotlight:'ds-v41',terms:['mhc','attnres','gated-residual','ced','loop','engram','ngram','mflashkv']}
+    {id:'systems',number:'05',title:'残差与记忆',question:'创新如何扩展到层间传递、执行路径与存储？',summary:'观察 mHC、AttnRes、CED、Loop、索引复用、条件记忆和缓存卸载。它们作用于不同层次，可以协同组合。',spotlight:'ds-v41',terms:['mhc','attnres','gated-residual','ced','loop','indexshare','index-pooling','candidate-pool','engram','ngram','mflashkv']}
   ];
   const critical={
     deepseek:['ds-llm','ds-v2','ds-v3','ds-v32','ds-v4','ds-v41'],

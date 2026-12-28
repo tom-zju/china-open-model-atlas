@@ -169,6 +169,22 @@
       "location": "Model Summary · MoonViT 与 400M 视觉参数",
       "status": 200,
       "sha256": "539eebd7c2c044f91fbb559c1965be8bee712212804e1cc0bdc384854172f56f"
+    },
+    {
+      "id": "indexshare",
+      "name": "IndexCache / GLM IndexShare",
+      "url": "https://arxiv.org/abs/2603.12201",
+      "location": "Figure 2 / GLM-5.2 adoption",
+      "status": 200,
+      "sha256": "fc2112da624ec7852e20fc83df36cafe1f32e58b5aa9c44b840f0bf157c9beb2"
+    },
+    {
+      "id": "indexpool",
+      "name": "GLM-5.3-Flash config",
+      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/config.json",
+      "location": "index_kpool / compression / tail",
+      "status": 200,
+      "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f"
     }
   ]
 }

@@ -143,6 +143,15 @@ charts.mflashkv=heading('MFlashKV：提前选块，让搬运有机会离开关�
  arr(700,486,847,486)+box(854,439,286,89,'n 层 Attention',['未就绪则仍需等待'])+
  txt(60,626,'减少 HBM 驻留量不等于删除完整逻辑 KV；命中率、带宽和并发决定等待。',22,green)+
  footer(['提前量可隐藏部分传输，但不能保证任意 SSD 上无延迟；这不是 M4 完整拓扑图。','M4 模型权重发布状态与后端支持单独核验；本图只解释机制和必要条件。']);
+charts['index-pooling']=heading('索引池化：压缩索引键，保留独立主体 KV','GLM-5.3 Flash 配置 r = 4；学习门控与池内位置项示意，不称作官方 IndexPool 论文方法。')+
+ box(60,205,320,135,'历史索引 K',['连续 4 个位置形成一个池','主干每个稀疏层独立索引'])+
+ arr(385,270,418,270)+box(425,205,335,135,'学习到的索引压缩',['gate + 池内位置项 → Softmax','按通道加权形成 pooled K'])+
+ arr(765,270,795,270)+box(802,205,338,135,'当前索引 Q 评分 / 选池',['选择压缩索引条目','展开成主体 token 地址'])+
+ box(60,437,700,124,'原始主体 KV · 另一条历史数据路径',['索引压缩不直接替代主体 KV；历史缓存仍需单列','未完成的近期尾部按照配置保留'])+
+ route('M970 345 V421 H986')+box(802,437,338,124,'主体注意力重新计算',['读取选中池内 token + 尾部','本层 Q / 权重 / 输出独立'])+
+ arr(765,500,795,500)+
+ txt(60,628,'索引键池化 ≠ 跨层 Top-K 共享 ≠ 候选池内重新索引',25,green)+
+ footer(['配置：index_kpool=4，compress=true，always_select_tail=true；indexer_types 全为 full。','MTP 迭代共享开关不等于主干跨层 IndexShare。粒度、尾部与池内权重按版本核验。']);
 for(const [id,body] of Object.entries(charts)){
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc"><title id="title">${esc(id)} 中文机制解读</title><desc id="desc">依据论文或模型卡绘制，区分数据生成、读取、复用与适用范围。示例不替代模型配置。</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="${green}"/></marker></defs><rect width="1200" height="800" fill="#fcfcf8"/><g font-family="Microsoft YaHei,PingFang SC,Arial,sans-serif">${txt(60,49,'MODEL ATLAS / '+id.toUpperCase()+' / 独立教学图',16,green)}${body}</g></svg>`;
  fs.writeFileSync(path.join(root,`term-${id}.svg`),svg+'\n');

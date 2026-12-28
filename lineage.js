@@ -48,7 +48,9 @@
       let links=ids;
       if(dimension.id==='experts')links=c.title==='Stable LatentMoE'?['stable-latent-moe']:c.title==='Dense FFN'?['dense-ffn']:['moe'];
       if(dimension.id==='attention'&&newIds.length&&oldKnown)links=newIds;
-      features.push({dimension:dimension.id,category,title:c.title,copy,status,priority,terms:links});
+      const indexing=dimension.id==='attention'?(window.ARCHITECTURE_INDEXING?.forModel(m)||[]):[];
+      if(indexing.length&&status==='机制延续'){status='索引配置披露';priority=85;}
+      features.push({dimension:dimension.id,category,title:c.title,copy,status,priority,terms:links,indexing});
     }
     const primary=features.filter(f=>f.priority>0).sort((a,b)=>b.priority-a.priority).slice(0,3);
     // A continuation still gets a readable summary without inventing an upgrade.
@@ -57,7 +59,7 @@
   }
   function feature(m,f){
     const category=categories.find(c=>c.id===f.category);
-    return `<div class="lineage-feature ${f.priority?'is-change':'is-continuation'}" data-lineage-category="${f.category}" data-lineage-status="${f.status}" style="--module-color:${category.color}"><div class="lineage-feature-meta"><span>${category.label}</span><span>${f.status}</span></div><strong>${esc(f.title)}</strong><p>${esc(f.copy)}</p>${f.terms.length?`<div class="lineage-term-links">${f.terms.map(id=>`<button class="lineage-term-link" data-lineage-term="${id}" data-lineage-model="${m.id}" data-lineage-dimension="${f.dimension}" title="${esc(term(id)?.chinese||id)} · 查看原理" aria-label="${esc(m.name)}：查看 ${esc(term(id)?.label||id)} 原理">${esc(term(id)?.label||id)} ↗</button>`).join('')}</div>`:`<button class="lineage-term-link" data-lineage-architecture="${m.id}" data-lineage-dimension="${f.dimension}">查看架构说明 ↗</button>`}</div>`;
+    return `<div class="lineage-feature ${f.priority?'is-change':'is-continuation'}" data-lineage-category="${f.category}" data-lineage-status="${f.status}" style="--module-color:${category.color}"><div class="lineage-feature-meta"><span>${category.label}</span><span>${f.status}</span></div><strong>${esc(f.title)}</strong><p>${esc(f.copy)}</p>${f.terms.length?`<div class="lineage-term-links">${f.terms.filter(id=>!f.indexing.some(x=>x.id===id)).map(id=>`<button class="lineage-term-link" data-lineage-term="${id}" data-lineage-model="${m.id}" data-lineage-dimension="${f.dimension}" title="${esc(term(id)?.chinese||id)} · 查看原理" aria-label="${esc(m.name)}：查看 ${esc(term(id)?.label||id)} 原理">${esc(term(id)?.label||id)} ↗</button>`).join('')}</div>`:`<button class="lineage-term-link" data-lineage-architecture="${m.id}" data-lineage-dimension="${f.dimension}">查看架构说明 ↗</button>`}${f.indexing.length?`<div class="lineage-indexing"><h4>索引、选择与复用</h4>${f.indexing.map(x=>`<article data-lineage-indexing="${x.id}"><b>${esc(x.title)}</b><p>${esc(x.copy)}</p><div class="lineage-term-links"><button class="lineage-term-link" data-lineage-term="${x.id}" data-lineage-model="${m.id}" data-lineage-dimension="attention">${esc(term(x.id)?.label||x.title)} 图解 ↗</button><a class="source-link" href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">官方依据 ↗</a></div></article>`).join('')}</div>`:''}</div>`;
   }
   function card(m,index,selectedId){
     const p=profile(m),changed=p.rest.filter(f=>f.priority>0).length,continued=p.rest.length-changed;

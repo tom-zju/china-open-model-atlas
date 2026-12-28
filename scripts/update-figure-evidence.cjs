@@ -9,11 +9,12 @@ const samplePath=path.join(root,'architecture-samples.js');let samplesSource=fs.
 for(const [file,[w,h]] of Object.entries(dimensions))samplesSource=samplesSource.replace(new RegExp("file:'"+file+"',width:\\d+,height:\\d+"),"file:'"+file+"',width:"+w+",height:"+h);
 fs.writeFileSync(samplePath,samplesSource);
 const c={window:{},document:{addEventListener(){}}};
-for(const f of ['architecture-principles.js','architecture-samples.js','architecture-figures.js','architecture-catalog.js','architecture-terms.js'])vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),c);
+for(const f of ['architecture-principles.js','architecture-samples.js','architecture-figures.js','architecture-catalog.js','architecture-indexing.js','architecture-terms.js'])vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),c);
 const registry=c.window.ARCHITECTURE_FIGURES.registry,samples=c.window.ARCHITECTURE_SAMPLES;
 const evidencePath=path.join(root,'evidence/term-figure-sources.json'),evidence=JSON.parse(fs.readFileSync(evidencePath,'utf8'));
 const figures=new Map(evidence.figures.map(f=>[f.file,f]));
 const provenance={
+ 'paper-indexshare-review.png':['indexing/paper.pdf','PDF Figure 2 / page 3'],
  'paper-csa-review.png':['quality-review/csa.svg','SVG rasterization'],
  'paper-hca-review.png':['quality-review/hca.svg','SVG rasterization'],
  'paper-csa2-review.png':['v41.pdf','PDF Figure 4 / page 10'],
@@ -52,7 +53,7 @@ const reviewPath=path.join(root,'evidence/glossary-source-review.json'),review=J
 const attnres=review.sources.find(s=>s.id==='attnres');Object.assign(attnres,c.window.ARCHITECTURE_CATALOG.sources.attnres,{status:200,sha256:sha(fs.readFileSync(path.join(research,'attnres.pdf'))),contentType:'application/pdf'});
 fs.writeFileSync(reviewPath,JSON.stringify(review,null,2)+'\n');
 const terms=c.window.ARCHITECTURE_TERMS.definitions;
-const lines=['# 架构术语图示质量核查','',`覆盖 ${terms.length} 个术语：34 个使用论文或官方结构图作为主图，6 个使用专门的中文教学图。共引用 28 个不同原始图文件，并为 16 个机制绘制针对性的中文图。`,'',
+const lines=['# 架构术语图示质量核查','',`覆盖 ${terms.length} 个术语：36 个使用论文或官方结构图作为主图，7 个使用专门的中文教学图。共引用 29 个不同原始图文件，并为 17 个机制绘制针对性的中文图。`,'',
  '## 选图原则','',
  '优先论文与技术报告原图，保留图内文字与结构；从 PDF 引用时同时保留完整图注，中文逐步解读在图外单列。概念类术语没有统一“官方架构图”时，用明确注明简化范围的教学图。整体架构图用于局部模块时，标明应阅读的区域与版本，不冒充该术语的完整独立结构图。没有采用来源不清或仅有漂亮装饰的网络二手图。','',
  '## 本次重点修正','',
@@ -63,7 +64,7 @@ for(const t of terms){const s=samples.samples[t.id],f=registry[t.id],p=c.window.
  const focus=s?s.paper.figureNote:f?f.focus:p.reading;
  lines.push(`| ${t.label.replaceAll('|','/')} | ${primary} | ${focus.replaceAll('|','/')} |`);
 }
-lines.push('','## 验证范围','','逐图检查论文截图的完整性、标题与图注、中文字与连线；检查全部 40 个网页术语入口、主图与补充图加载、390 / 768 / 1440 像素布局、深色主题与已有交互。针对 16 张独立 SVG 检查文字边界并查看渲染后的图。技术断言覆盖 CSA 重叠压缩、HCA 非重叠且无选择器、CSA2 所有权与 CED 局部窗口重放。','',
+lines.push('','## 验证范围','','逐图检查论文截图的完整性、标题与图注、中文字与连线；检查全部 43 个网页术语入口、主图与补充图加载、390 / 768 / 1440 像素布局、深色主题与已有交互。针对 17 张独立 SVG 检查文字边界并查看渲染后的图。技术断言覆盖 CSA 重叠压缩、HCA 非重叠且无选择器、CSA2 所有权与 CED 局部窗口重放。','',
  '本记录不证明理论加速幅度、模型能力排名或所有推理后端均实现这些模块。论文图不改写，教学简化与具体模型配置分别标注。原图字节、尺寸、哈希及下载源文档哈希见 [term-figure-sources.json](../evidence/term-figure-sources.json)。','');
 fs.writeFileSync(path.join(root,'docs/ARCHITECTURE-FIGURE-QUALITY.md'),lines.join('\n'));
 console.log(`Recorded ${figures.size} paper figure files and ${terms.length} term decisions.`);

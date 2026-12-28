@@ -4,7 +4,7 @@ async function main(){
  fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({channel:'msedge',headless:true});
  try {
   const page=await browser.newPage({viewport:{width:1200,height:800},deviceScaleFactor:1});const problems=[];
-  const names=fs.readdirSync(root).filter(n=>/^term-(?:csa|hca|csa2|ced|global|sparse|dense-ffn|softmax|qk-norm|kv-cache|moonvit|gated-mla|stable-latent-moe|gated-residual|ngram|mflashkv)\.svg$/.test(n));
+  const names=fs.readdirSync(root).filter(n=>/^term-(?:csa|hca|csa2|ced|global|sparse|dense-ffn|softmax|qk-norm|kv-cache|moonvit|gated-mla|stable-latent-moe|gated-residual|ngram|mflashkv|index-pooling)\.svg$/.test(n));
   for(const name of names){
    await page.setContent('<style>body{margin:0}</style>'+fs.readFileSync(path.join(root,name),'utf8'));
    await page.evaluate(()=>document.fonts.ready);

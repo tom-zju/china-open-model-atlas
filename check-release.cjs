@@ -134,6 +134,19 @@ async function main(){
     await page.waitForSelector('.v5-no-plan');
     assert((await page.locator('.v5-no-plan').innerText()).includes('模型已发布'),'Released GLM-5.4 misclassified as unreleased');
     assert(await page.locator('.v5-hero').count()===0,'Loop deployment reused invalid recommendation');
+    for(const [model,term] of [['glm54','indexshare'],['glm53flash','index-pooling'],['ds-v41','candidate-pool']]){
+      await page.goto(`${url}/#lineage?model=${model}`);await page.waitForSelector(`[data-lineage-node="${model}"]`);
+      const node=page.locator(`[data-lineage-node="${model}"]`);
+      assert(await node.locator(`[data-lineage-indexing="${term}"]`).count()===1,model+' indexing annotation missing');
+      await node.locator(`[data-lineage-indexing="${term}"] [data-lineage-term="${term}"]`).click();
+      await page.waitForSelector(`#arch-term-${term}[open]`);
+      const img=page.locator(`#arch-term-${term} img`).first();await img.scrollIntoViewIfNeeded();await img.evaluate(x=>x.decode());
+      assert(await img.evaluate(x=>x.naturalWidth>0),term+' indexing figure broken');
+      await page.reload();await page.waitForSelector(`#arch-term-${term}[open]`);
+      await page.locator('[data-lineage-return]').click();await page.waitForSelector(`[data-lineage-node="${model}"]`);
+    }
+    await page.goto(`${url}/#lineage?model=glm53flash`);await page.waitForSelector('[data-lineage-node="glm53flash"]');
+    assert(await page.locator('[data-lineage-node="glm53flash"] [data-lineage-indexing="indexshare"]').count()===0,'Flash incorrectly labeled as cross-layer IndexShare');
     for(const [id,search,family] of [['qwen4','Qwen4','qwen'],['glm54','GLM-5.4','glm'],['minimaxm4','MiniMax M4','minimax']]){
       await page.goto(`${url}/#overview?model=${id}`);await page.waitForSelector('#main h1');
       assert(await page.locator(`[data-evo-stop="${id}"]`).count()===1,id+' key evolution missing');

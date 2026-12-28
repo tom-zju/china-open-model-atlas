@@ -1,0 +1,61 @@
+{
+  "reviewedOn": "2026-12-25",
+  "paper": {
+    "title": "IndexCache: Accelerating Sparse Attention via Cross-Layer Index Reuse",
+    "url": "https://arxiv.org/abs/2603.12201",
+    "sha256": "fc2112da624ec7852e20fc83df36cafe1f32e58b5aa9c44b840f0bf157c9beb2",
+    "figure": 2,
+    "page": 3
+  },
+  "adoption": {
+    "url": "https://github.com/zai-org/GLM-5#glm-52",
+    "sha256": "eeebaa20bca0ce546c49d2b6db4c7e501117d60fdd665629f0ff8bebf4d9d90c",
+    "quote": "GLM-5.2 Improved Architecture: IndexShare, every four sparse attention layers."
+  },
+  "configChecks": [
+    {
+      "file": "evidence/configs/zai-org__GLM-5.3-Flash__config.json",
+      "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+      "index_kpool": 4,
+      "index_kpool_compress": true,
+      "tail": true,
+      "indexer_types": {
+        "full": 45
+      },
+      "index_share_for_mtp_iteration": true
+    },
+    {
+      "file": "evidence/configs/zai-org__GLM-5.4__config.json",
+      "sha256": "373d86231c3e19337c4bb57c3482efc528404b27e43b3335ef8f583d6718fd1f",
+      "index_kpool": null,
+      "index_kpool_compress": null,
+      "tail": null,
+      "indexer_types": {
+        "shared": 57,
+        "full": 21
+      },
+      "index_share_for_mtp_iteration": true
+    }
+  ],
+  "implementationSources": [
+    {
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/main/python/sglang/srt/layers/attention/dsa/dsa_indexer_kpool.py",
+      "status": 200,
+      "sha256": "73cd4632288ecb24245cfc722900001a4e3b932bc41ad890adbbc2da13bbb78b",
+      "bytes": 87170
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/main/python/sglang/srt/layers/attention/dsa/kpool_fp8_index.py",
+      "status": 200,
+      "sha256": "1fe7f38320da6d8fcd8d90a0b1164172705d9558428091706195b630f85b5e0a",
+      "bytes": 68141
+    }
+  ],
+  "distinctions": [
+    "Top-K地址复用不等于主体KV共享",
+    "GLM5.3Flash全full索引器不标为主干跨层IndexShare",
+    "MTP迭代共享开关不代替主干层安排",
+    "DeepSeek候选池是后续搜索域，不是索引键池化"
+  ],
+  "scope": "原始论文、官方采用说明、公开模型配置与实现分列；不倒推早期模型，未重新估计部署性能。"
+}

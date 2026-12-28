@@ -25,6 +25,9 @@
     ['softmax','Softmax Attention','Softmax Attention','Softmax 注意力','权重归一化','通过 Softmax 把注意力分数归一化为读取权重。','由查询和键计算分数，再经 Softmax 归一化并加权读取值。MiniMax 的早期混合路线把这类注意力与 Lightning Attention 搭配。','Softmax 描述归一化方式；实际复杂度还取决于读取范围、稀疏性和计算实现。','minimax01'],
     ['qk-norm','QK-Norm','Query-Key Normalization','查询与键归一化','注意力数值处理','归一化 Q 与 K，调节注意力分数的数值行为。','Qwen3 在注意力路径中加入 QK-Norm；它是查询与键的处理步骤，可以与 GQA 等组织方式组合。','它不是新的 KV 共享方式，也不直接说明缓存规模变小。','qwen3'],
     ['ced','CED','Causal Encoder-Decoder','因果编码器／解码器','计算路径','将因果编码与解码分开，输入和生成采用不同执行路径。','DeepSeek V4.1 使用 20 层因果编码器和 20 层解码器，解码器全局 KV 来自最终编码器状态；预填充激活 8B，生成激活 16B。','CED 是执行架构，不是注意力类型；阶段收益与输入输出比例相关，不能给所有阶段统一一个激活量。','ds-v41'],
+    ['indexshare','IndexShare','IndexCache / Cross-Layer Index Reuse','跨层索引选择复用','索引与复用','部分层产生 Top-K，后续层复用地址。','IndexCache论文将层分成Full与Shared，后者复用最近Full的Top-K；GLM官方采用名称为IndexShare。','复用的是读取地址，主体权重与输出仍由本层计算；不同模型的共享层安排分别核验。','glm54'],
+    ['index-pooling','索引池化','Index Key Pooling / Compression','索引键池化与压缩','索引与复用','沿历史位置压缩索引键，以池为单位选择。','GLM-5.3 Flash配置index_kpool=4并启用压缩与尾部保留；索引键与主体KV是不同对象。','不将IndexPool当作未经证实的官方方法名；池化不等于跨层Top-K共享或DeepSeek候选池。','glm53flash'],
+    ['candidate-pool','候选池','Hierarchical Sparse Indexer Candidate Pool','分层稀疏索引候选池','索引与复用','先缩小搜索域，后续索引器仍可重新选择。','DeepSeek-V4.1首个Full建候选池，后续Reindex在池内选Top-K；Reuse继续复用选择。','候选池比最终Top-K集合更大；首个Full仍扫描完整可见历史；该安排不等于GLM索引池化。','ds-v41'],
     ['loop','Loop Transformer','Loop Transformer','循环复用主干','计算路径','循环执行一组共享权重，增加有效深度。','GLM-5.4按26层Prelude、28层Loop两遍、24层Coda执行；第二遍复用第一遍latent KV与Top-K，结合本遍局部窗口。','循环增加计算与状态，不增加同一组权重的存储参数；不能把两遍计算当作一遍部署。','glm54'],
     ['glm','GLM 主干','General Language Model','GLM 预训练与主干','预训练与主干','以自回归空白填充组织预训练任务。','早期 GLM 将可见上下文与待生成片段按任务要求组织，形成不同于单纯从左到右语言建模的训练与注意力安排。','GLM 描述主干与预训练路线，不能据此推定 MHA、MQA 或 GQA 的 KV 头组织。','glm130'],
     ['dense-ffn','Dense FFN','Dense Feed-Forward Network','稠密前馈网络','前馈与专家','使用固定的稠密网络变换每个 token 的特征。','前馈网络先扩展特征，再经过非线性或门控，最后投影回主干；具体激活函数与中间维度按版本配置。','MoE 模型也可能保留 Dense 层或 Dense MTP；不能仅凭整个模型标签判断每个子模块。','qwen3-8b'],
@@ -61,7 +64,7 @@
   const normalized=Object.fromEntries(Object.entries(attentionTerms).map(([key,value])=>[key.replace(/\s/g,''),value]));
   const dimensionIds=['attention','experts','residual','execution','auxiliary'];
   function forModule(m,dimension){
-    if(dimension==='attention'){const ids=normalized[m.attention.replace(/\s/g,'')]||[];return ids.some(id=>!['linear','sparse','glm'].includes(id))?[...ids,'kv-cache']:ids;}
+    if(dimension==='attention'){const ids=normalized[m.attention.replace(/\s/g,'')]||[];const result=ids.some(id=>!['linear','sparse','glm'].includes(id))?[...ids,'kv-cache']:ids;return [...new Set([...result,...(window.ARCHITECTURE_INDEXING?.terms(m)||[])])];}
     if(dimension==='execution')return m.loop?['loop']:m.id==='ds-v41'?['ced']:[];
     const c=window.ARCHITECTURE.cell(m,dimension);
     if(dimension==='experts'){

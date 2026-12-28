@@ -1,6 +1,6 @@
 # 架构术语图示质量核查
 
-覆盖 40 个术语：34 个使用论文或官方结构图作为主图，6 个使用专门的中文教学图。共引用 28 个不同原始图文件，并为 16 个机制绘制针对性的中文图。
+覆盖 43 个术语：36 个使用论文或官方结构图作为主图，7 个使用专门的中文教学图。共引用 29 个不同原始图文件，并为 17 个机制绘制针对性的中文图。
 
 ## 选图原则
 
@@ -43,6 +43,9 @@
 | Softmax Attention | 独立中文教学图 | 权重和为 1 针对同一次查询的候选集合，不代表所有 token 或所有层共用一组权重。 |
 | QK-Norm | 独立中文教学图 | 图中的归一化位于分数计算前。L2Norm 与 RMSNorm 的定义不同，不能把所有 QK-Norm 都称作单位长度向量。 |
 | CED | [Figure 3 · PDF 第 7 页](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=7) | 左侧是 20 层因果编码器，右侧是 20 层解码器；长箭头标出全局 KV 来源。 |
+| IndexShare | [Figure 2 · IndexCache论文第3页](https://arxiv.org/pdf/2603.12201v1#page=3) | 左侧每层重算索引，右侧在F/S分支中生成或复用Top-K；主注意力与FFN在分支外。 |
+| 索引池化 | 独立中文教学图 | 先看历史索引K进入压缩池，主体KV走另一条保存与读取路径；池中选择不直接复用另一层的Top-K。 |
+| 候选池 | [Figure 5 · V4.1技术报告第11页](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=11) | 从左到右：首个Full形成较大的蓝色候选块集合，后续Reindex在其中选择绿色Top-K位置。 |
 | Loop Transformer | [官方模型卡 · Loop Architecture](https://github.com/zai-org/GLM-5/blob/main/resources/model_54.png) | 从左下Prelude向上，跨到右下Pass2，再到右上Coda。绿色箭头标注缓存复用。 |
 | GLM 主干 | [Figure 2 · 原始 GLM 空白填充](https://arxiv.org/html/2103.10360v2#S1.F2) | 从 (a) 遮蔽原文，读到 (b) 拆成 A/B 两部分，再看 (c) 两维位置与 (d) 掩码。 |
 | Dense FFN | 独立中文教学图 | “Dense”描述前馈权重参与方式，并不否定同模型注意力或其他模块的稀疏性。 |
@@ -63,6 +66,6 @@
 
 ## 验证范围
 
-逐图检查论文截图的完整性、标题与图注、中文字与连线；检查全部 40 个网页术语入口、主图与补充图加载、390 / 768 / 1440 像素布局、深色主题与已有交互。针对 16 张独立 SVG 检查文字边界并查看渲染后的图。技术断言覆盖 CSA 重叠压缩、HCA 非重叠且无选择器、CSA2 所有权与 CED 局部窗口重放。
+逐图检查论文截图的完整性、标题与图注、中文字与连线；检查全部 43 个网页术语入口、主图与补充图加载、390 / 768 / 1440 像素布局、深色主题与已有交互。针对 17 张独立 SVG 检查文字边界并查看渲染后的图。技术断言覆盖 CSA 重叠压缩、HCA 非重叠且无选择器、CSA2 所有权与 CED 局部窗口重放。
 
 本记录不证明理论加速幅度、模型能力排名或所有推理后端均实现这些模块。论文图不改写，教学简化与具体模型配置分别标注。原图字节、尺寸、哈希及下载源文档哈希见 [term-figure-sources.json](../evidence/term-figure-sources.json)。

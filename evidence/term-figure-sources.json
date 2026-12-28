@@ -143,7 +143,8 @@
       "license": "Rights remain with the original authors; explanatory figure quotation only",
       "presentation": "Original figure content retained; Chinese interpretation is separate",
       "usedBy": [
-        "csa2"
+        "csa2",
+        "candidate-pool"
       ],
       "dimensions": [
         1408,
@@ -520,6 +521,25 @@
       ],
       "bytes": 222273,
       "sha256": "3821845a24ba0c58993f04996727a6e1bcd7157289badcd1f728d2bf26043f54"
+    },
+    {
+      "file": "paper-indexshare-review.png",
+      "source": "https://arxiv.org/pdf/2603.12201v1#page=3",
+      "figure": "Figure 2 · IndexCache论文第3页",
+      "author": "Yushi Bai、Qian Dong、Ting Jiang 等",
+      "license": "Rights remain with the original authors; explanatory figure quotation only",
+      "presentation": "Original figure content retained; Chinese interpretation is separate",
+      "usedBy": [
+        "indexshare"
+      ],
+      "dimensions": [
+        1234,
+        692
+      ],
+      "bytes": 209626,
+      "sha256": "2a9e59a1c2b7925a493e01bd1fb56ebb66c87a415a5807bc7d07ee61c457586b",
+      "capture": "PDF Figure 2 / page 3",
+      "sourceDocumentSha256": "fc2112da624ec7852e20fc83df36cafe1f32e58b5aa9c44b840f0bf157c9beb2"
     }
   ]
 }

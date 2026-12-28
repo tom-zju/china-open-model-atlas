@@ -67,7 +67,8 @@
         'Lightning + Softmax':'线性注意力与 Softmax 全局注意力混合。',
         'SWA + Global':'局部滑动窗口与全局注意力交替。'
       };
-      return {title:attentionTitle,sub:m.layers?`${m.layers} 层主干`:'机制已披露',why:descriptions[attentionTitle]||m.change};
+      const indexing=window.ARCHITECTURE_INDEXING?.forModel(m)||[];
+      return {title:attentionTitle,sub:(m.layers?`${m.layers} 层主干`:'机制已披露')+(indexing.length?' · '+indexing.map(x=>x.short).join(' / '):''),why:(descriptions[attentionTitle]||m.change)+(indexing.length?' '+indexing.map(x=>x.copy).join(' '):''),indexing};
     }
     if(id==='experts'){
       const title=!m.moe?'Dense FFN':m.id==='kimi-k3'?'Stable LatentMoE':m.family==='deepseek'?'细粒度 MoE':'MoE';
@@ -89,7 +90,7 @@
     const item=auxiliary[m.id];
     return item?{title:item[0],sub:item[0]==='未单列'?'不代表不存在':m.aux?`附加 ${param(m.aux)}`:m.multimodal?'模态 / 系统扩展':'辅助机制单列',why:item[1],unknown:item[0]==='未单列'}:{title:'未单列',sub:'不代表不存在',why:'本节点资料尚未单列辅助模块或条件记忆；不把未核验信息填成零。',unknown:true};
   }
-  const signature=(c,id)=>c.title+(id==='experts'?'|'+c.sub:'');
+  const signature=(c,id)=>c.title+(id==='experts'?'|'+c.sub:'')+(id==='attention'?'|'+(c.indexing||[]).map(x=>x.id).join(','):'');
   const sharedModel=m=>m.kind==='训练'&&m.parent?find(m.parent)||m:m;
   function changeFor(m,id){
     if(m.kind==='训练')return false;

@@ -2,6 +2,8 @@
   'use strict';
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const sources={
+    indexshare:{name:'IndexCache论文 / GLM IndexShare采用说明',url:'https://arxiv.org/abs/2603.12201',location:'Figure 2 / §3 · Full产生与Shared复用；GLM官方GLM-5.2说明采用'},
+    indexpool:{name:'GLM-5.3-Flash公开配置与SGLang索引器',url:'https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/config.json',location:'index_kpool=4、压缩与尾部保留；主体KV与索引键分开'},
     glm54:{name:'GLM-5.4官方模型卡与配置',url:'https://huggingface.co/zai-org/GLM-5.4',location:'Loop Architecture / text_config · 独立权重与循环执行'},
     transformer:{name:'Attention Is All You Need',url:'https://arxiv.org/abs/1706.03762',location:'§3.2 / §3.3 · 多头注意力与前馈网络'},
     gqa:{name:'GQA',url:'https://arxiv.org/html/2305.13245v3#S2.F2',location:'Figure 2 · MHA / GQA / MQA 头组织'},
@@ -223,6 +225,9 @@
     boundary:'CED 是模型结构，服务 P/D 分离是硬件与调度安排。不能声称 prefill 完全跳过所有解码器工作，也不能把层相关投影说成天然同一份 KV。报告名称为 CED；没有独立 CED2 依据。'
   });
   add('loop','Loop Transformer：78层权重，106层执行。','loop','glm54','GLM-5.4将26层Prelude、28层Loop和24层Coda组织为两遍共享Loop执行。第二遍复用第一遍latent KV与Top-K，使用本遍查询和128-token SWA窗口；Damp Gate融合循环前后表示。',['独立主干权重层 = 26 + 28 + 24 = 78','逻辑执行层 = 26 + 28 × 2 + 24 = 106'],'沿图中Prelude → Pass1 → Pass2 → Coda读取；绿色是第一遍缓存复用，黑色是隐藏状态路径。','GLM-5.4为官方名称；未找到GLM-5.4 Flash。两遍计算不增加共享权重参数，仍增加计算和局部状态。',[]);
+  add('indexshare','IndexShare：复用地址，主体读取仍独立。','indexshare','indexshare','IndexCache将层分为Full与Shared：Full运行自己的索引器，保存Top-K；Shared复用最近Full的选择。GLM官方在GLM-5.2中将采用方案称为IndexShare。GLM-5.4配置分列21个full与57个shared独立主干层；Loop第二遍复用属于另一个执行轴。',['Full：I_l = Indexer_l(x)；T_l = TopK(I_l)','Shared：T_l = T_cache；主体o_l = Attention_l(Q_l,K_l,V_l; T_l)'],'左侧标准DSA每层重选；右侧F分支产生并覆盖索引，S分支直接复用；主体Attention和FFN仍逐层执行。','原始论文名称为IndexCache，GLM采用名为IndexShare。GLM-5.2每四层共享的安排不倒推给GLM-5原始权重或GLM-5.3 Flash；论文速度数字绑定实验，不作为固定加速倍数。',[]);
+  add('index-pooling','索引池化：压缩的是索引键，主体KV另读。','index-pooling','indexpool','GLM-5.3 Flash将连续历史位置按index_kpool=4组织为池，启用学习门控与池内位置项的索引键压缩，并保留近期尾部。查询对压缩索引键评分、选池，再展开为主体token地址；主体仍在所选token KV上计算注意力。',['索引池宽r=4：k_pool = Σ softmax(gate+pool_position) ⊙ k_index（简化）','选池 → 展开token地址 / 保留尾部 → 主体注意力'],'先看历史索引K进入压缩池，主体KV走另一条保存与读取路径；池中选择不直接复用另一层的Top-K。','这不是官方命名为IndexPool的独立论文方法。细节以公开配置和实现为准；当前Flash的indexer_types全为full，index_share_for_mtp_iteration不等于主干跨层共享。不同模型池化公式和粒度不能混用。',[]);
+  add('candidate-pool','候选池：先限制搜索域，再让后续层重选。','candidate-pool','v41','DeepSeek-V4.1 CED解码器首个Full对完整可见主KV位置评分，同时选出自己的Top-512。按块最大索引分数选择最多2048块，每块8位置，构成最多16384位置的候选池。后续Reindex只在该池评分并选自己的Top-512，Reuse不再评分。',['候选池C = 2048块 × 8位置 ≤ 16384位置','后续T_l = Top512(score_l(C))；T_l ⊆ C'],'绿色方格为最终选中位置，蓝色块表示候选范围；不同Reindex可以在相同池内选出不同Top-K。','该分层候选池用于V4.1解码器，首个Full仍扫全历史。16384是搜索域上限，不是主体最终读取量；它不等于GLM索引键池化或直接跨层复用Top-K。',[]);
   const preciseSteps={
     csa:['以两路投影、可学习通道权重与位置偏置做重叠压缩；每项利用 2m 个源条目，条目总数约 N/m。','独立索引 K / Q 在压缩条目上评分和 Top-K，输出地址；主体以自身查询重新计算注意力权重。','主体同时读取近期未压缩窗口。压缩 KV、索引状态、尾部压缩缓冲与局部窗口都贡献成本。'],
     hca:['以更大的 m′ 做非重叠的可学习压缩，形成较少的历史 KV 条目。','主体对所有因果可见压缩条目执行稠密注意力，没有独立索引器或 Top-K。','将压缩历史与近期未压缩 SWA 一起读取；缓存仍随压缩条目增长，不能说是固定状态。'],
